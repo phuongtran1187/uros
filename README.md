@@ -19,5 +19,4 @@ Status: **skeleton.** Only the plan, the docs and the design-system parts carrie
 ## Read first
 
 - [`docs/project-overview-pdr.md`](docs/project-overview-pdr.md) — vision, goals, scope
-- [`plans/20261212-uros-overall-scope/plan.md`](plans/20261212-uros-overall-scope/plan.md) — architecture and roadmap (local only)
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — mobile decisions, tokens, invariants (backend sections still being updated, see the plan)
