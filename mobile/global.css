@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:             9 9 11;
+    --surface-1:      24 24 27;
+    --surface-2:      39 39 42;
+    --surface-3:      63 63 70;
+    --hairline:       63 63 70;
+    --fg:             250 250 250;
+    --fg-secondary:   161 161 170;
+    --fg-tertiary:    113 113 122;
+    --fg-disabled:    82 82 91;
+    --fg-inverse:     9 9 11;
+    --brand:          255 45 135;
+    --brand-hover:    255 90 142;
+    --brand-pressed:  231 31 115;
+    --brand-disabled: 255 137 174;
+    --on-brand:       255 255 255;
+    --brand-ring:     rgba(255, 45, 135, 0.24);
+    --brand-weak:     rgba(255, 45, 135, 0.12);
+    --pnl-gain:       16 185 129;
+    --pnl-loss:       244 63 94;
+    --pnl-gain-fg:    52 211 153;
+    --pnl-loss-fg:    251 113 133;
+    --warning:        245 158 11;
+    --info:           59 130 246;
+    --gridline:       rgba(255, 255, 255, 0.04);
+  }
+}
