@@ -1,10 +1,10 @@
 # urOS — project overview (PDR)
 
-Last updated: 12 Dec 2026. Status: draft for owner review.
+Last updated: 12 Dec 2026. Status: draft for owner review. Roadmap reordered 12 Dec 2026: Python MCP first (see §9).
 
 urOS is a personal OS, second brain and assistant. It is built for one person first (the owner), and it is also a way to learn mobile, backend and AI integration by building something real.
 
-Related: [`ARCHITECTURE.md`](../ARCHITECTURE.md) (mobile decisions, tokens, invariants) and the plan [`plans/20261212-uros-overall-scope/`](../plans/20261212-uros-overall-scope/plan.md) (architecture, roadmap).
+Related: [`ARCHITECTURE.md`](../ARCHITECTURE.md) (mobile decisions, tokens, invariants) and the plan [`plans/20261212-uros-overall-scope/`](../plans/20261212-uros-overall-scope/plan.md) (architecture, roadmap; `plans/` is local only, not tracked in git).
 
 ---
 
@@ -44,7 +44,7 @@ Related: [`ARCHITECTURE.md`](../ARCHITECTURE.md) (mobile decisions, tokens, inva
 
 ## 5. Principles
 
-1. **Go owns the data.** Only the Go backend writes data. Python and the app go through its API. One place for rules (validation, money, FX).
+1. **Go owns the data.** Only the Go backend writes data. Python and the app go through its API. One place for rules (validation, money, FX). Transition: until the Go backend exists (phase 2), the Python MCP server (phase 1) reads and writes the vault directly, behind a storage interface, exactly like `personal-os-mcp` does today. Phase 3 swaps that storage for the Go API.
 2. **Contract first.** One schema folder defines domain types, view specs and components. Go, Python and TypeScript are generated or checked from it.
 3. **Pure components.** Catalog components get props and emit actions. They do not fetch data or know about features.
 4. **AI output is untrusted input.** Every AI-made view spec, card or lesson is validated against the schema by Go before it is stored or shown. Unknown block → text fallback.
@@ -129,7 +129,7 @@ Priority: **P1** = in the first usable version of that module, **P2** = soon aft
 | Layer | What to learn |
 |---|---|
 | **Go backend** | `net/http` (stdlib router), project layout, interfaces as storage ports, errors, `context`, table tests and golden tests, file I/O + YAML that keeps comments, `fsnotify`, goroutines for the index, JSON Schema validation, later SQLite (`sqlc`, migrations) then Postgres. |
-| **Python AI service** | FastAPI, async/await, Pydantic, Claude API (tool use, streaming, prompt caching, structured output), MCP with FastMCP, scheduling jobs, cost control, eval of prompts. |
+| **Python AI service** (first) | Python basics through a real port (phase 1): uv packaging, typing, dataclasses/Pydantic, pathlib and file I/O, YAML round-trip, pytest + golden tests, Protocols as storage ports; then FastAPI, async/await, Claude API (tool use, streaming, prompt caching, structured output), MCP with FastMCP, scheduling jobs, cost control, eval of prompts. |
 | **React Native app** | Expo Router, TanStack Query, a server-driven renderer, typed component catalogs, forms, push notifications, secure storage, offline cache, iOS widgets. |
 | **Contract** | JSON Schema, code generation for three languages, versioning a public contract. |
 | **Infra** | Tailscale, HTTPS on a private network, launchd services on macOS, logs and simple metrics, backups. |
@@ -138,5 +138,16 @@ Priority: **P1** = in the first usable version of that module, **P2** = soon aft
 
 - Owner logs ≥90% of spending through urOS (chat or form) for a month.
 - Home is opened daily; at most 3 push notifications/day on average, and fewer than 1 in 5 cards dismissed as useless.
-- Vault stays valid: Obsidian dashboards still work, `personal-os-mcp` fixtures still pass during the transition.
+- Vault stays valid: Obsidian dashboards still work; the Python MCP server passes parity tests against `personal-os-mcp` before it replaces it.
 - Each phase ends with a short journal entry: what was learned.
+
+## 9. Roadmap order
+
+Owner decision (12 Dec 2026): learn Python first. Details in the plan.
+
+1. **Python MCP over the vault** — rewrite `personal-os-mcp` in Python (FastMCP) in `ai-python/`; same tools, same note formats, parity tests; it replaces the TypeScript server.
+2. **Go backend** — finance over the vault, REST API on the tailnet.
+3. **Python MCP over Go** — Go gains planner/habit endpoints; the Python storage adapter switches from the vault to the Go API; Go becomes the only programmatic writer.
+4. **RN renderer + Home/Finance.**
+5. **In-app chat + proactive cards.**
+6. **Planner, Learning, Calendar.**
