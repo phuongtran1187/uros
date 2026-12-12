@@ -109,7 +109,8 @@ Priority: **P1** = in the first usable version of that module, **P2** = soon aft
 
 | Feature | Priority |
 |---|---|
-| Agenda and day view of events (source TBD, read-only first) | P2 |
+| Agenda and day view of events (vault notes by default; optional Apple Calendar and Google Calendar when connected) | P2 |
+| Create events in the app (vault or a connected calendar) | P2 |
 | Task due dates shown on the calendar | P2 |
 | Create events from chat | P3 |
 
