@@ -53,3 +53,6 @@ __pycache__/
 .env
 .env.*
 *.db
+
+# Plans and reports stay local (private)
+plans/
