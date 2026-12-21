@@ -41,14 +41,14 @@ def days_between(from_: str, to: str) -> int:
 
 
 def month_range(month: str) -> tuple[str, str]:
+    """First and last day of a "YYYY-MM" month: "2026-02" -> ("2026-02-01", "2026-02-28")."""
+    bad = UserError(f'month must be YYYY-MM, got "{month}"')
     if not ISO_MONTH.fullmatch(month):
-        raise UserError(f'month must be YYYY-MM, got "{month}"')
-
+        raise bad
     y, m = (int(x) for x in month.split("-"))
-    year_add, m0 = divmod(m, 12)
-    next_first = date(y + year_add, m0 + 1, 1)
-    last = (next_first - timedelta(days=1)).day
-
+    if y < 1 or not 1 <= m <= 12:  # "2026-13", "2026-00", "0000-01"
+        raise bad
+    _, last = calendar.monthrange(y, m)
     return f"{month}-01", f"{month}-{last:02d}"
 
 

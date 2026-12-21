@@ -87,15 +87,13 @@ def test_days_between() -> None:  # ported from test/subscriptions.test.ts
         ("2026-02", ("2026-02-01", "2026-02-28")),
         ("2024-02", ("2024-02-01", "2024-02-29")),  # leap year
         ("2026-12", ("2026-12-01", "2026-12-31")),  # year end
-        ("2026-13", ("2026-13-01", "2026-13-31")),  # parity with TS (JS Date rolls over)
-        ("2026-00", ("2026-00-01", "2026-00-31")),  # parity with TS
     ],
 )
 def test_month_range(month: str, want: tuple[str, str]) -> None:
     assert month_range(month) == want
 
 
-@pytest.mark.parametrize("bad", ["2026-1", "2026/11", "2026-11-01", "", "٢٠٢٦-١١"])
+@pytest.mark.parametrize("bad", ["2026-1", "2026/11", "2026-11-01", "", "٢٠٢٦-١١", "2026-13", "2026-00", "0000-01"])
 def test_month_range_bad_shape(bad: str) -> None:
     with pytest.raises(UserError) as exc:
         month_range(bad)
