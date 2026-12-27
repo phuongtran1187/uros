@@ -74,7 +74,7 @@ def test_add_days(d: str, n: int, want: str) -> None:
     assert add_days(d, n) == want
 
 
-def test_days_between() -> None:  # ported from test/subscriptions.test.ts
+def test_days_between() -> None:
     assert days_between("2026-11-29", "2026-12-03") == 4
     assert days_between("2026-12-03", "2026-11-29") == -4
     assert days_between("2026-11-29", "2026-11-29") == 0

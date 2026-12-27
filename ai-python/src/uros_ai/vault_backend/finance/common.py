@@ -1,7 +1,6 @@
 """Shared finance helpers: reading values from notes, matching names, accounts, subscriptions."""
 
 import math
-import unicodedata
 from dataclasses import dataclass
 from typing import get_args
 
@@ -9,6 +8,7 @@ from uros_ai.backend import Cycle, Kind
 from uros_ai.vault_backend.context import Ctx
 from uros_ai.vault_backend.errors import UserError
 from uros_ai.vault_backend.lib.dates import to_iso_date
+from uros_ai.vault_backend.lib.text import same_name, str_or_none
 from uros_ai.vault_backend.scaffold.templates import FOLDERS
 from uros_ai.vault_backend.vault.paths import link_target
 from uros_ai.vault_backend.vault.settings import load_finance_settings
@@ -18,11 +18,6 @@ Incomplete = Skipped  # a note that is in the folder but can't be used, and why
 
 
 # ---------- reading values from (possibly hand-made) notes ----------
-
-
-def str_or_none(v: object) -> str | None:
-    """Trimmed text, or None for anything else (missing, blank, a number, a list)."""
-    return v.strip() if isinstance(v, str) and v.strip() else None
 
 
 def as_number(v: object) -> float | None:
@@ -47,17 +42,6 @@ def currency_of(v: object) -> str:
 
 
 # ---------- matching names ----------
-
-
-def same_name(a: str | None, b: str) -> bool:
-    """Case-insensitive name compare; a missing name never matches."""
-    return a is not None and a.lower() == b.lower()
-
-
-def name_key(name: str) -> tuple[str, str]:
-    """Sort key for names: ignores case and Vietnamese accents, so "Ăn" sorts with "an", before "Z"."""
-    no_marks = "".join(c for c in unicodedata.normalize("NFD", name) if not unicodedata.combining(c))
-    return no_marks.casefold().replace("đ", "d"), name  # đ has no accent mark to strip; name breaks ties
 
 
 def match_one(options: list[str], value: str, what: str, hint: str) -> str:

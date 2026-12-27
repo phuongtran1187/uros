@@ -33,6 +33,17 @@ TOOLS = {
     "update_subscription",
     "list_subscriptions",
     "record_subscription_payment",
+    "create_habit",
+    "archive_habit",
+    "log_habit",
+    "habit_status",
+    "create_project",
+    "update_project",
+    "list_projects",
+    "add_task",
+    "update_task",
+    "list_tasks",
+    "today_overview",
 }
 
 
@@ -55,9 +66,10 @@ async def call(client: McpClient, tool: str, /, **args: object) -> CallToolResul
     return await client.call_tool(tool, args, raise_on_error=False)
 
 
-async def test_lists_the_finance_tools(client: McpClient) -> None:
+async def test_lists_all_26_tools(client: McpClient) -> None:
     tools = {t.name: t for t in await client.list_tools()}
     assert set(tools) == TOOLS
+    assert len(TOOLS) == 26
     assert tools["list_accounts"].annotations is not None
     assert tools["list_accounts"].annotations.read_only_hint is True
     assert tools["delete_transaction"].annotations is not None
@@ -70,6 +82,10 @@ async def test_lists_the_finance_tools(client: McpClient) -> None:
         "finance_summary",
         "list_transfers",
         "list_subscriptions",
+        "habit_status",
+        "list_projects",
+        "list_tasks",
+        "today_overview",
     }
     assert destructive == {"delete_transaction", "delete_transfer"}
     assert all(t.output_schema is None for t in tools.values())
@@ -140,6 +156,27 @@ async def test_transfer_and_subscription_tools(client: McpClient) -> None:
     assert "monthly" in text(bad)
 
 
+async def test_habit_project_and_overview_tools(client: McpClient) -> None:
+    await call(client, "create_habit", name="Exercise")
+    logged = json.loads(text(await call(client, "log_habit", habits=["exercise"])))
+    assert (logged["path"], logged["changed"]) == ("Daily/2026/2026-11-29.md", True)
+    status = json.loads(text(await call(client, "habit_status", **{"from": "2026-11-29"})))
+    assert status["period"] == {"from": "2026-11-29", "to": "2026-11-29"}
+
+    await call(client, "create_project", name="Personal OS")
+    await call(client, "add_task", title="Ship it", project="personal os", due="2026-11-29", priority="high")
+    tasks = json.loads(text(await call(client, "list_tasks", status="open")))
+    assert [(t["title"], t["project"]) for t in tasks] == [("Ship it", "Personal OS")]
+
+    overview = json.loads(text(await call(client, "today_overview")))
+    assert [t["title"] for t in overview["tasks_due_today"]] == ["Ship it"]
+    assert overview["habits_done"] == ["Exercise"]
+
+    bad = await call(client, "update_task", task="Ship it", status="blocked")
+    assert bad.is_error  # not a task status: rejected by the schema
+    assert "todo" in text(bad)
+
+
 async def test_user_error_is_an_error_result(client: McpClient) -> None:
     await call(client, "add_account", name="Cash")
     result = await call(client, "add_transaction", kind="expense", amount=1, category="Nope", account="Cash")
@@ -186,6 +223,6 @@ def test_unknown_backend_exits(tmp_path: Path, capsys: pytest.CaptureFixture[str
     assert capsys.readouterr().err == '[personal-os] unknown UROS_BACKEND "go" (choose: vault)\n'
 
 
-def test_vault_backend_is_a_finance_backend(tmp_path: Path) -> None:
+def test_make_backend_gives_the_vault_backend(tmp_path: Path) -> None:
     backend = make_backend({"PERSONAL_OS_VAULT": str(tmp_path)})
     assert isinstance(backend, VaultBackend)

@@ -1,8 +1,8 @@
-"""The finance backend contract: tool inputs (Pydantic models) and the FinanceBackend protocol.
+"""The backend contract: tool inputs (Pydantic models) and one protocol per tool group.
 
 Field names, types and limits are the tool contract Claude already uses: keep them stable.
 Optional fields default to None, which means "not given".
-The tools only know FinanceBackend, so the storage behind it can change (vault files now, the Go API later).
+The tools only know these protocols, so the storage behind it can change (vault files now, the Go API later).
 """
 
 from typing import Literal, Protocol
@@ -11,7 +11,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 Kind = Literal["expense", "income"]
 Cycle = Literal["monthly", "quarterly", "yearly"]
+ProjectStatus = Literal["active", "paused", "done", "archived"]
+TaskStatus = Literal["todo", "doing", "done"]
+Priority = Literal["low", "med", "high"]
+TaskFilterStatus = Literal["todo", "doing", "done", "open", "all"]
 DATE = "YYYY-MM-DD"
+CLEARABLE_DATE = "YYYY-MM-DD, or '' to clear"
 
 
 class Args(BaseModel):
@@ -160,3 +165,98 @@ class FinanceBackend(Protocol):
     async def update_subscription(self, args: UpdateSubscriptionArgs) -> object: ...
     async def list_subscriptions(self, args: ListSubscriptionsArgs) -> object: ...
     async def record_subscription_payment(self, args: RecordSubscriptionPaymentArgs) -> object: ...
+
+
+# ---------- habits ----------
+
+
+class CreateHabitArgs(Args):
+    name: str = Field(description='e.g. "Exercise", "Learn English"')
+
+
+class ArchiveHabitArgs(Args):
+    name: str
+
+
+class LogHabitArgs(Args):
+    habit: str | None = Field(None, description="Habit name")
+    habits: list[str] | None = Field(None, description="Several habit names at once")
+    date: str | None = Field(None, description="YYYY-MM-DD, default today")
+    done: bool | None = Field(None, description="Default true; false un-checks")
+
+
+class HabitStatusArgs(Args):
+    from_: str | None = Field(None, alias="from", description=DATE)
+    to: str | None = Field(None, description="Default today")
+
+
+class HabitBackend(Protocol):
+    async def create_habit(self, args: CreateHabitArgs) -> object: ...
+    async def archive_habit(self, args: ArchiveHabitArgs) -> object: ...
+    async def log_habit(self, args: LogHabitArgs) -> object: ...
+    async def habit_status(self, args: HabitStatusArgs) -> object: ...
+
+
+# ---------- projects and tasks ----------
+
+
+class CreateProjectArgs(Args):
+    name: str
+    area: str | None = Field(None, description='Life area, e.g. "Work", "Health", "Learning"')
+    due: str | None = Field(None, description=DATE)
+    status: ProjectStatus | None = Field(None, description="Default active")
+
+
+class UpdateProjectArgs(Args):
+    name: str
+    status: ProjectStatus | None = None
+    area: str | None = Field(None, description="'' to clear")
+    start: str | None = Field(None, description=CLEARABLE_DATE)
+    due: str | None = Field(None, description=CLEARABLE_DATE)
+
+
+class ListProjectsArgs(Args):
+    status: ProjectStatus | None = None
+
+
+class AddTaskArgs(Args):
+    title: str
+    project: str | None = Field(None, description="Existing, non-archived project name")
+    due: str | None = Field(None, description=DATE)
+    priority: Priority | None = Field(None, description="Default med")
+
+
+class UpdateTaskArgs(Args):
+    task: str = Field(description="Task path or title")
+    status: TaskStatus | None = None
+    due: str | None = Field(None, description=CLEARABLE_DATE)
+    priority: Priority | None = None
+    project: str | None = Field(None, description="Non-archived project name, or '' to detach")
+    title: str | None = Field(None, description="New title")
+
+
+class ListTasksArgs(Args):
+    status: TaskFilterStatus | None = None
+    project: str | None = None
+    due_before: str | None = Field(None, description="Due strictly before this date")
+    overdue: bool | None = Field(None, description="Only open tasks due before today")
+
+
+class ProjectBackend(Protocol):
+    async def create_project(self, args: CreateProjectArgs) -> object: ...
+    async def update_project(self, args: UpdateProjectArgs) -> object: ...
+    async def list_projects(self, args: ListProjectsArgs) -> object: ...
+    async def add_task(self, args: AddTaskArgs) -> object: ...
+    async def update_task(self, args: UpdateTaskArgs) -> object: ...
+    async def list_tasks(self, args: ListTasksArgs) -> object: ...
+
+
+# ---------- overview ----------
+
+
+class OverviewBackend(Protocol):
+    async def today_overview(self) -> object: ...
+
+
+class Backend(FinanceBackend, HabitBackend, ProjectBackend, OverviewBackend, Protocol):
+    """Every tool group. The server needs one of these; each tool group only sees its own part."""

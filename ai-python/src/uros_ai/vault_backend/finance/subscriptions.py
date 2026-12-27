@@ -22,15 +22,14 @@ from uros_ai.vault_backend.finance.common import (
     Incomplete,
     Subscription,
     load_subscriptions,
-    name_key,
     resolve_account,
     resolve_category,
     resolve_subscription,
-    same_name,
 )
 from uros_ai.vault_backend.finance.service import Transaction, add_transaction, load_transactions
 from uros_ai.vault_backend.lib.dates import add_days, add_months, assert_iso_date, days_between
 from uros_ai.vault_backend.lib.money import normalize_currency, round_amount, round_half_up
+from uros_ai.vault_backend.lib.text import name_key, same_name
 from uros_ai.vault_backend.results import fields_of
 from uros_ai.vault_backend.scaffold.templates import FOLDERS
 from uros_ai.vault_backend.vault.frontmatter import new_note, set_fields

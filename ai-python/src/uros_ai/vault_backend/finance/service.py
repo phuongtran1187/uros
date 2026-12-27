@@ -32,13 +32,12 @@ from uros_ai.vault_backend.finance.common import (
     resolve_account,
     resolve_category,
     resolve_subscription,
-    same_name,
-    str_or_none,
 )
 from uros_ai.vault_backend.finance.transfers import load_transfers
 from uros_ai.vault_backend.fx.rates import FxQuote
 from uros_ai.vault_backend.lib.dates import assert_iso_date, local_time_stamp, month_range, to_iso_date
 from uros_ai.vault_backend.lib.money import normalize_currency, round_amount, round_half_up, to_vnd
+from uros_ai.vault_backend.lib.text import same_name, str_or_none
 from uros_ai.vault_backend.scaffold.templates import FOLDERS
 from uros_ai.vault_backend.vault.frontmatter import new_note, set_fields
 from uros_ai.vault_backend.vault.paths import is_note_in, link_target, safe_file_name, slugify, wiki_link

@@ -16,11 +16,11 @@ from uros_ai.backend import (
 )
 from uros_ai.vault_backend.errors import UserError
 from uros_ai.vault_backend.finance import subscriptions as subs
-from uros_ai.vault_backend.finance.common import name_key
 from uros_ai.vault_backend.finance.service import add_account, add_transaction, list_transactions, update_transaction
 from uros_ai.vault_backend.finance.subscriptions import anchor_day, due_subscriptions, next_due_after
 from uros_ai.vault_backend.fx.rates import FxQuote
 from uros_ai.vault_backend.lib.dates import add_months, days_between
+from uros_ai.vault_backend.lib.text import name_key
 from uros_ai.vault_backend.vault.frontmatter import Note
 
 # Clock (helpers.FIXED_NOW): 2026-11-29.

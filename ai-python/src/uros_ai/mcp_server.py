@@ -13,9 +13,12 @@ from importlib.metadata import version
 
 from fastmcp import FastMCP
 
-from uros_ai.backend import FinanceBackend
+from uros_ai.backend import Backend
 from uros_ai.config import resolve_vault_root
 from uros_ai.tools.finance import register_finance_tools
+from uros_ai.tools.habits import register_habit_tools
+from uros_ai.tools.overview import register_overview_tools
+from uros_ai.tools.projects import register_project_tools
 from uros_ai.vault_backend import VaultBackend
 from uros_ai.vault_backend.context import Ctx
 from uros_ai.vault_backend.fx.rates import create_rate_to_vnd
@@ -27,10 +30,13 @@ BACKENDS = ("vault",)
 logger = logging.getLogger("uros_ai")
 
 
-def build_server(backend: FinanceBackend) -> FastMCP:
+def build_server(backend: Backend) -> FastMCP:
     """The server with every tool registered. Tests connect to it in memory."""
     mcp = FastMCP(SERVER_NAME, version=version("uros-ai"))
     register_finance_tools(mcp, backend)
+    register_habit_tools(mcp, backend)
+    register_project_tools(mcp, backend)
+    register_overview_tools(mcp, backend)
     return mcp
 
 
@@ -39,7 +45,7 @@ def _fail(message: str) -> None:
     sys.exit(1)
 
 
-def make_backend(env: Mapping[str, str] = os.environ) -> FinanceBackend:
+def make_backend(env: Mapping[str, str] = os.environ) -> Backend:
     """The backend named by UROS_BACKEND (default "vault"). Exits with a message on stderr if it can't start."""
     name = env.get("UROS_BACKEND", "").strip() or "vault"
     if name not in BACKENDS:

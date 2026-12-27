@@ -15,11 +15,10 @@ from uros_ai.vault_backend.finance.common import (
     as_number,
     currency_of,
     resolve_account,
-    same_name,
-    str_or_none,
 )
 from uros_ai.vault_backend.lib.dates import assert_iso_date, local_time_stamp, to_iso_date
 from uros_ai.vault_backend.lib.money import round_amount
+from uros_ai.vault_backend.lib.text import same_name, str_or_none
 from uros_ai.vault_backend.scaffold.templates import FOLDERS
 from uros_ai.vault_backend.vault.frontmatter import new_note
 from uros_ai.vault_backend.vault.paths import is_note_in, link_target, slugify, wiki_link

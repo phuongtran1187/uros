@@ -3,27 +3,38 @@
 from uros_ai.backend import (
     AddAccountArgs,
     AddSubscriptionArgs,
+    AddTaskArgs,
     AddTransactionArgs,
     AddTransferArgs,
+    ArchiveHabitArgs,
+    CreateHabitArgs,
+    CreateProjectArgs,
     DeleteTransactionArgs,
     DeleteTransferArgs,
     FinanceSummaryArgs,
+    HabitStatusArgs,
     ListAccountsArgs,
+    ListProjectsArgs,
     ListSubscriptionsArgs,
+    ListTasksArgs,
     ListTransactionsArgs,
     ListTransfersArgs,
+    LogHabitArgs,
     RecordSubscriptionPaymentArgs,
     UpdateAccountArgs,
+    UpdateProjectArgs,
     UpdateSubscriptionArgs,
+    UpdateTaskArgs,
     UpdateTransactionArgs,
 )
+from uros_ai.vault_backend import habits, overview, projects
 from uros_ai.vault_backend.context import Ctx
 from uros_ai.vault_backend.finance import service, subscriptions, transfers
 from uros_ai.vault_backend.results import to_json
 
 
 class VaultBackend:
-    """FinanceBackend over vault files. It satisfies the protocol by shape; it does not inherit from it."""
+    """Every backend protocol over vault files. It satisfies the protocol by shape; it does not inherit from it."""
 
     def __init__(self, ctx: Ctx) -> None:
         self.ctx = ctx
@@ -72,3 +83,36 @@ class VaultBackend:
 
     async def record_subscription_payment(self, args: RecordSubscriptionPaymentArgs) -> object:
         return to_json(await subscriptions.record_subscription_payment(self.ctx, args))
+
+    async def create_habit(self, args: CreateHabitArgs) -> object:
+        return to_json(await habits.create_habit(self.ctx, args))
+
+    async def archive_habit(self, args: ArchiveHabitArgs) -> object:
+        return to_json(await habits.archive_habit(self.ctx, args))
+
+    async def log_habit(self, args: LogHabitArgs) -> object:
+        return to_json(await habits.log_habit(self.ctx, args))
+
+    async def habit_status(self, args: HabitStatusArgs) -> object:
+        return to_json(await habits.habit_status(self.ctx, args))
+
+    async def create_project(self, args: CreateProjectArgs) -> object:
+        return to_json(await projects.create_project(self.ctx, args))
+
+    async def update_project(self, args: UpdateProjectArgs) -> object:
+        return to_json(await projects.update_project(self.ctx, args))
+
+    async def list_projects(self, args: ListProjectsArgs) -> object:
+        return to_json(await projects.list_projects(self.ctx, args))
+
+    async def add_task(self, args: AddTaskArgs) -> object:
+        return to_json(await projects.add_task(self.ctx, args))
+
+    async def update_task(self, args: UpdateTaskArgs) -> object:
+        return to_json(await projects.update_task(self.ctx, args))
+
+    async def list_tasks(self, args: ListTasksArgs) -> object:
+        return to_json(await projects.list_tasks(self.ctx, args))
+
+    async def today_overview(self) -> object:
+        return to_json(await overview.today_overview(self.ctx))
