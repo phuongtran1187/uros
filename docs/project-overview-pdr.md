@@ -1,6 +1,6 @@
 # urOS — project overview (PDR)
 
-Last updated: 12 Dec 2026. Status: draft for owner review. Roadmap reordered 12 Dec 2026: Python MCP first (see §9).
+Last updated: 27 Dec 2026. Status: draft for owner review. Roadmap reordered 12 Dec 2026: Python MCP first (see §9).
 
 urOS is a personal OS, second brain and assistant. It is built for one person first (the owner), and it is also a way to learn mobile, backend and AI integration by building something real.
 
@@ -21,7 +21,7 @@ Related: [`ARCHITECTURE.md`](../ARCHITECTURE.md) (mobile decisions, tokens, inva
 2. **Own the data.** Data stays on the owner's laptop, in plain files first. No third-party backend.
 3. **Assistant with hands.** Chat in the app can read and change data through the same tools Claude Code uses (MCP).
 4. **Proactive, not noisy.** Scheduled jobs create Home cards and a few push notifications, with quiet hours and limits.
-5. **Server-driven screens.** The backend decides what a screen shows; the app renders it from a fixed, typed component catalog. New lesson types or card types need no app release when they reuse the catalog.
+5. **Server-driven screens.** The backend decides what a screen shows; the app renders it from a fixed, typed component catalog ([`component-library.md`](component-library.md)). New lesson types or card types need no app release when they reuse the catalog.
 6. **Learn by building.** Each layer has explicit learning goals (§7). When "fastest" and "teaches more" conflict, the plan says which one it picks and why.
 
 ## 3. Non-goals (for now)
@@ -31,6 +31,7 @@ Related: [`ARCHITECTURE.md`](../ARCHITECTURE.md) (mobile decisions, tokens, inva
 - Bank sync or automatic transaction import from banks.
 - Offline writes from the phone. Offline is read-only cache in v1.
 - Android polish. iOS first; Android must build but is not tuned.
+- A separate web app. The web version is the same Expo codebase, served on the tailnet; it must work well in a desktop browser but gets no web-only features.
 - Replacing Obsidian. The vault stays readable and editable by hand.
 - A general no-code UI builder. The catalog is small and owned by code.
 
@@ -130,7 +131,7 @@ Priority: **P1** = in the first usable version of that module, **P2** = soon aft
 |---|---|
 | **Go backend** | `net/http` (stdlib router), project layout, interfaces as storage ports, errors, `context`, table tests and golden tests, file I/O + YAML that keeps comments, `fsnotify`, goroutines for the index, JSON Schema validation, later SQLite (`sqlc`, migrations) then Postgres. |
 | **Python AI service** (first) | Python basics through a real port (phase 1): uv packaging, typing, dataclasses/Pydantic, pathlib and file I/O, YAML round-trip, pytest + golden tests, Protocols as storage ports; then FastAPI, async/await, Claude API (tool use, streaming, prompt caching, structured output), MCP with FastMCP, scheduling jobs, cost control, eval of prompts. |
-| **React Native app** | Expo Router, TanStack Query, a server-driven renderer, typed component catalogs, forms, push notifications, secure storage, offline cache, iOS widgets. |
+| **React Native app** | Expo Router, TanStack Query, a server-driven renderer, typed component catalogs, a cross-platform (iOS + web) component library built by atomic levels ([`component-library.md`](component-library.md)), forms, push notifications, secure storage, offline cache, iOS widgets. |
 | **Contract** | JSON Schema, code generation for three languages, versioning a public contract. |
 | **Infra** | Tailscale, HTTPS on a private network, launchd services on macOS, logs and simple metrics, backups. |
 

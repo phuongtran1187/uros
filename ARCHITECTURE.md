@@ -17,9 +17,10 @@ Last updated 18 Aug 2026.
 | Layer | Choice | Why |
 |---|---|---|
 | Runtime | Expo SDK 57, React Native 0.86, React 19.2 | — |
+| Platforms | iOS first, web (Expo Router's web output), Android builds | one codebase and one component library; see [`docs/component-library.md`](docs/component-library.md) |
 | Language | TypeScript, `strict: true` | — |
 | Styling | NativeWind 4.2 + Tailwind 3.4 | Tailwind 4 needs NativeWind 5, still pre-release |
-| Components | React Native Reusables, rethemed | shadcn-for-RN; copied into the repo, not a dependency |
+| Components | React Native Reusables, rethemed | shadcn-for-RN; copied into the repo, not a dependency. Levels, rules and catalog: [`docs/component-library.md`](docs/component-library.md) |
 | Package manager | pnpm, `node-linker=hoisted` | isolated linker breaks Metro resolution |
 
 ### Mobile — decided, not yet installed
@@ -35,7 +36,7 @@ Last updated 18 Aug 2026.
 | Preferences | **react-native-mmkv** | synchronous; right for theme and density |
 | Secrets | **expo-secure-store** | auth tokens |
 | Dates | **date-fns 4** | tree-shakeable |
-| Charts | **victory-native** *(later)* | Skia-backed |
+| Charts | **react-native-svg** + **d3-scale** / **d3-shape** | same SVG on iOS, Android and web; Skia (victory-native) needs a ~3 MB CanvasKit download on web |
 | Builds | **EAS Build** | TestFlight and device installs |
 
 Deliberately **not** used: Redux, Zustand, or any global state library — TanStack Query plus React Context covers everything. No test framework yet; Maestro for critical flows once the app ships.
@@ -69,8 +70,11 @@ urOS/
 ├── widgets/                 # iOS widget extension — SEPARATE PROCESS, SwiftUI via @expo/ui
 └── src/
     ├── components/
-    │   ├── ui/              # design-system primitives — RNR installs here
-    │   └── layout/          # Screen, Section, Stack — structural, not decorative
+    │   ├── ui/              # atoms — RNR installs here
+    │   ├── patterns/        # molecules: FormField, ListRow, Stat
+    │   ├── blocks/          # organisms: FeedCard, charts, Quiz
+    │   └── layout/          # screen templates: ScreenShell, SplitView, SpecScreen
+    ├── catalog/             # view-spec registry, renderer, action dispatch
     ├── theme/               # design tokens + providers  (LEAF: imports nothing from the app)
     │   ├── palette.ts       # tier 1 primitives
     │   ├── tokens.ts        # tier 2 semantic, derived from palette
@@ -135,8 +139,9 @@ Imports flow **downward only**:
 widgets/           →  theme/ ONLY (values — never JSX, className, or hooks)
 
 App.tsx / src/app/ →  anything
-    └─ features/   →  components/ · theme/ · lib/ · hooks/ · types/
-        └─ components/ →  theme/ · lib/ · hooks/ · types/
+    └─ features/   →  catalog/ · components/ · theme/ · lib/ · hooks/ · types/
+        └─ catalog/    →  components/ · theme/ · lib/
+            └─ components/ →  theme/ · lib/ · hooks/ · types/   (inside: layout → blocks → patterns → ui)
             └─ lib/ hooks/ types/ →  theme/
                 └─ theme/  →  nothing
 ```
@@ -144,6 +149,7 @@ App.tsx / src/app/ →  anything
 Two prohibitions carry the weight:
 
 - **A feature never imports another feature.** If Home needs a balance from Finance, it imports `features/finance` (the barrel), never `features/finance/api/use-transactions`. If two features need the same thing, it isn't feature code — promote it to `components/` or `lib/`.
+- **`components/` never imports from `features/` or `catalog/`.** Inside it, each level imports only the levels below ([`docs/component-library.md`](docs/component-library.md) §3).
 - **`components/ui/` never imports from `features/`.** That inverts the dependency and makes the shared layer un-extractable. If a "shared" component needs a feature's type, it isn't shared.
 
 Enforce with `eslint-plugin-import`'s `no-restricted-paths` once the structure lands. A rule nobody *can* break beats one everybody agrees with.
@@ -272,4 +278,5 @@ Recorded so they aren't re-proposed without new information.
 - **PIN / biometric lock** on app open.
 - **Onboarding scope.**
 - **Navigation design** — mobile tab label visibility, active state style, quick-add placement, web nav layout (left rail vs top bar). These block the bottom nav; everything else can proceed.
+- **Web sign-in and lock.** Device pairing and Face ID cover the phone; the browser needs its own way to hold the token (no secure store on web) and to lock.
 - **HarmonyOS Sans licence review** before public release.

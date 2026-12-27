@@ -1,0 +1,173 @@
+# Component library
+
+How urOS builds its UI components: one library for iOS, Android and web, organised by atomic levels, with a typed catalog the backend and the AI use to compose screens.
+
+Every plan that adds or changes UI follows this file. If a plan needs to break a rule here, change this file first, with the reason.
+
+Related: [`project-overview-pdr.md`](project-overview-pdr.md) (goals 1 and 5, principles 3 and 4), [`../ARCHITECTURE.md`](../ARCHITECTURE.md) (tokens, invariants, dependency rule).
+
+---
+
+## 1. Why it exists
+
+The library serves the product goals, not the other way round:
+
+| Product goal (PDR) | What the library must give |
+|---|---|
+| One app for the day | Components for every module: Home, Finance, Planner, Learning, Calendar, You, Chat |
+| Server-driven screens | A fixed, typed **catalog** the Go backend renders screens from, so a new card or lesson type needs no app release when it reuses the catalog |
+| AI output is untrusted input | Catalog props that can be validated by a schema: typed values, semantic tones, allow-listed actions, no free styles |
+| Pure components | Props in, `onAction` out; no fetching, no feature imports |
+| Own the data, private network | Web runs from the same codebase over the tailnet; no public hosting, no second framework |
+| Learn by building | Building primitives, a renderer and a cross-platform kit is itself a learning goal |
+
+What it is **not**: a no-code UI builder (PDR non-goal). The catalog stays small and is owned by code. It grows when a real screen or spec needs something, not in advance.
+
+## 2. Platforms
+
+- **One codebase**: Expo Router with its web output (iOS, Android, web). No Next.js or Solito (ARCHITECTURE.md §7).
+- **Priority**: iOS first. Web must work and feel right in a desktop browser on the tailnet. Android must build.
+- **Same component, same API on every platform.** Platform differences live inside the component (`Platform.select`, `web:` classes) or in a `.web.tsx` / `.native.tsx` file pair, never in the caller.
+- Every component is checked on a phone width and a desktop width, in dark and light, comfortable and compact.
+
+### Platform rules
+
+| Concern | Rule |
+|---|---|
+| Input | Every gesture (swipe, long press, drag) has a button or keyboard alternative. Web adds hover, a visible focus ring and keyboard handling. |
+| Layout | Layouts change by breakpoint: bottom tab bar and one column on phones; side navigation and list + detail on wide screens. |
+| Native-only APIs | Wrapped in `lib/` with a `.web.ts` version (secure storage, biometric lock, push). Components never call them. |
+| Motion | Reanimated; every animation has a reduced-motion path (swap content without travel). |
+| Gestures | react-native-gesture-handler (works on web). |
+| Charts | `react-native-svg` + `d3-scale` / `d3-shape`. The same SVG on every platform; no Skia, so no CanvasKit download on web. |
+| Lists | FlashList for long lists. |
+| Fonts | HarmonyOS Sans loaded on every platform; each `Text` variant names its family (ARCHITECTURE.md §5). |
+
+Before adding any library, check it supports both native and web in the current Expo SDK. If it doesn't, wrap it behind a component with a `.web.tsx` version, or pick another.
+
+## 3. Levels and folders
+
+Components follow atomic design. The folder names say what is inside; the atomic level is the rule for what may import what.
+
+| Level | Folder (`mobile/src/`) | What goes here | Examples |
+|---|---|---|---|
+| Tokens | `theme/` | Palette, semantic tokens, density, providers | `palette.ts`, `tokens.ts`, `density.ts` |
+| Atoms | `components/ui/` | One element, no domain meaning. RNR components install here (path pinned by `components.json`). | Button, Text, Input, Badge, Stack |
+| Molecules | `components/patterns/` | A few atoms with one job, no layout of their own | FormField, ListRow, Stat, EmptyState |
+| Organisms | `components/blocks/` | A self-contained region of a screen; can stand alone in a spec | FeedCard, ChartBar, Quiz, List, HabitGrid |
+| Templates | `components/layout/` | Screen shapes with slots, no data | ScreenShell, SplitView, SpecScreen |
+| Catalog | `catalog/` | Registry, renderer, action dispatch, prop schemas for the components exposed to view specs | `registry.ts`, `render-node.tsx` |
+| Pages | `app/` + `features/*` | Routes and feature code: fetch data, fill a template | `features/finance/screens/` |
+
+Where a new component goes:
+
+- One job, no layout of its own → **pattern**.
+- Fills a region of a screen and makes sense alone in a spec → **block**.
+- Knows a domain type (Transaction, Habit, Lesson) → **`features/<module>/components/`**, built from patterns and blocks.
+- Unsure → start as a pattern; promote it when a second use shows it is a block.
+
+### Import rule
+
+Each level imports only from levels below it:
+
+```
+app/, features/  →  catalog/ · components/* · lib/ · hooks/ · theme/
+catalog/         →  components/* · lib/ · theme/
+layout/          →  blocks/ · patterns/ · ui/ · lib/ · theme/
+blocks/          →  patterns/ · ui/ · lib/ · theme/
+patterns/        →  ui/ · lib/ · theme/
+ui/              →  lib/ · theme/
+```
+
+`components/*` never imports `features/` or `catalog/`. Enforce with `no-restricted-paths` once the app is scaffolded.
+
+## 4. Component rules
+
+Every component in `components/`:
+
+1. **Pure.** Props in, callbacks out (`onPress`, `onChange`, `onAction`). No data fetching, no TanStack Query, no navigation calls, no feature imports. Theme and density come from their hooks (ARCHITECTURE.md §4); nothing else is read from context except the parent-to-child style contexts (`TextClassContext`).
+2. **Strings come in as props.** Components don't call i18n; the caller (or the spec) passes translated text.
+3. **Tokens only.** Semantic classes (`bg-surface-1`, `text-gain`); never hex, never raw palette names, never inline colour styles.
+4. **Variants with `cva`**, defined next to the component and exported (`buttonVariants`) so others can reuse the look without wrapping.
+5. **`className` merged last** with `cn()`, and `...props` spread, so callers can adjust layout.
+6. **Values with meaning are typed.** Money, numbers, percents, dates and durations are rendered by the `ValueText` atom through `lib/format/` (one formatter, ARCHITECTURE.md §5), with tabular digits.
+7. **Accessible.** Roles and labels set; headings have levels; touch targets ≥ 44pt (`hitSlop` on small sizes); state changes are announced; contrast checked in both themes.
+8. **Committed value vs. gesture progress.** For drag, swipe and slider components, the parent owns the committed `value`; the component owns only the in-flight progress. On release it commits or restores, and only the committed value is announced.
+9. **Resilient.** Handles long text (Vietnamese is longer than English), empty and loading states, fast repeated taps and an interrupted gesture.
+10. **Kebab-case file names**, one component family per file (`list-row.tsx`).
+
+### Interaction checklist
+
+For any component that responds to more than a tap, write these down before coding (a short comment at the top of the file or the PR description):
+
+- **State**: resting view, input, in-between states, what commits, what cancels, where focus ends up.
+- **Layout**: what stays anchored; bounds, clipping and wrapping at both ends.
+- **Motion**: separate tracking the finger from the release animation; the reduced-motion version.
+- **Alternatives**: the button or keyboard path for each gesture.
+
+Real-app recordings in [21ar/open-ui](https://github.com/21ar/open-ui) are a good reference for this step. Use them to study behaviour; use urOS tokens and original assets.
+
+## 5. The catalog: what the backend and AI can use
+
+The catalog is the vocabulary of view specs. A spec is a tree of nodes `{ id, type, v?, props, children?, action?, fallback? }`. The full format lives in `schema/`; these rules keep it safe and good-looking whoever writes the spec:
+
+| Rule | Why |
+|---|---|
+| **One JSON Schema per catalog component** in `schema/`; Zod (app) and Pydantic (Python) types generated from it; Go validates at runtime | The schema is the contract and the AI's manual: Claude gets it as structured output, Go rejects anything outside it |
+| **Typed values**: `money {amount_minor, currency}`, `number`, `percent`, `date`, `duration` | The app formats them in one place, per locale; the AI never writes "1.250.000đ" |
+| **Semantic tones only**: `neutral · brand · gain · loss · warning · info` | No hex in specs, so no off-brand screens |
+| **Icons from an allow-list** (Lucide names) | Unknown names can't break a screen |
+| **Actions are data**: `navigate`, `open_view`, `api`, `open_form`, `chat`, `report_result`, `share`, `copy` | Components only call `onAction`; one `dispatch` in the catalog does the work |
+| **Every node can carry `fallback` text**; unknown `type`/`v` renders it | New components never crash older app versions |
+| **Versioned per component** (`v`); additive props keep the version, renames and removals bump it | The backend can serve specs to an older app |
+| **Limits**: depth ≤ 8, ≤ 300 nodes, strings ≤ 20k chars, images only from allowed hosts | Bad or hostile AI output can't hang or leak |
+| **No custom styles, no client-side expressions, no generic server-defined forms** | Keeps the catalog small and the UX designed; data entry uses native forms |
+
+Not every component is in the catalog. Atoms like `Input` or `Popover`, and native forms, are app-only. A component joins the catalog when a spec needs it, with its schema, an example spec in `schema/examples/` and a preview entry.
+
+## 6. Inventory
+
+The components the PDR modules need. **[C]** = exposed in the catalog. **[W]** = web or wide screens only. Build atoms early (cheap, mostly from RNR); build patterns and blocks when a module needs them.
+
+### Atoms (`components/ui/`)
+
+Text [C] · Icon · Button [C] · IconButton · Link · Badge [C] · Chip · Avatar · Image [C] · AspectRatio · Separator [C] · Skeleton · Spinner · ProgressBar [C] · ProgressRing [C] · Stack [C] · Grid [C] · Card surface [C] · Input · Textarea · Label · Checkbox · Switch · RadioGroup · Select · ToggleGroup (segmented) · Slider · Kbd [W] · **ValueText** [C] (typed values through `lib/format`)
+
+From RNR, taken as needed and rethemed: accordion, alert, alert-dialog, avatar, badge, checkbox, collapsible, dialog, dropdown-menu, icon, input, label, popover, progress, radio-group, select, separator, skeleton, switch, tabs, textarea, toggle-group. Web-leaning ones (hover-card, menubar, tooltip, context-menu) only when a wide-screen layout needs them.
+
+### Patterns (`components/patterns/`)
+
+FormField · MoneyInput · DateField · SearchBar · FilterChips · ListRow [C] · Stat [C] · Delta · Callout [C] · EmptyState [C] · Toast · ConfirmDialog · ActionMenu (dropdown on web, action sheet on phones) · Tooltip [W] · AccordionItem · StreakDots [C] · ChartLegend · MarkdownView [C] · CodeBlock [C] · MathView [C] · AudioPlayer [C] · GradeButtons · LoadMore · ButtonRow [C] · QuickAdd [C] · Section [C]
+
+### Blocks (`components/blocks/`)
+
+List [C] · StatRow [C] · FeedCard [C] · Tabs [C] · ChartBar [C] · ChartLine [C] · ChartDonut [C] · Sparkline · HabitGrid [C] · Agenda [C] · CalendarMonth · Checklist [C] · Steps [C] · Quiz [C] · Flashcard [C] · FillBlank [C] · CodeExercise [C] · FunctionGraph [C] · ChatThread · ChatComposer · ChatPrompt [C] · Sheet · TabBar · SideNav [W] · AppHeader
+
+### Layout (`components/layout/`)
+
+ScreenShell (header, scroll, pull-to-refresh, offline banner) · TabbedScreen · SheetScreen · SpecScreen (renders a view spec) · LessonLayout · SplitView [W] (list + detail)
+
+### By module
+
+| Module | Main pieces |
+|---|---|
+| Home | FeedCard, StatRow, Checklist, ChatPrompt, Agenda |
+| Finance | Stat, ListRow → TransactionRow, ChartBar/Donut/Line, MoneyInput, FilterChips, List |
+| Planner | ListRow → TaskRow, Checklist, HabitGrid, StreakDots, Progress |
+| Learning | MarkdownView, CodeBlock, MathView, Steps, Quiz, Flashcard, FillBlank, CodeExercise, FunctionGraph, AudioPlayer, GradeButtons |
+| Calendar | Agenda, CalendarMonth |
+| You | FormField, Switch, ToggleGroup, ListRow |
+| Chat | ChatThread, ChatComposer, and any catalog block inside a reply |
+
+## 7. Preview and definition of done
+
+A dev-only route (`mobile/src/dev/`) shows every component and renders every `schema/examples/*.json` spec. It is the style guide and the visual regression check. It has switches for theme, density, language and width (phone / desktop).
+
+A component is done when:
+
+- [ ] It follows §4 and sits at the right level (§3).
+- [ ] It appears in the preview with its variants and states (empty, loading, long text, disabled, error).
+- [ ] It works on iOS and in a desktop browser: touch, mouse, keyboard, focus, screen reader, reduced motion.
+- [ ] Dark/light and comfortable/compact both look right.
+- [ ] If it is in the catalog: schema in `schema/`, example spec in `schema/examples/`, registry entry, fallback tested.
+- [ ] Typecheck and lint green.
