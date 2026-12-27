@@ -26,6 +26,13 @@ TOOLS = {
     "delete_transaction",
     "list_transactions",
     "finance_summary",
+    "add_transfer",
+    "list_transfers",
+    "delete_transfer",
+    "add_subscription",
+    "update_subscription",
+    "list_subscriptions",
+    "record_subscription_payment",
 }
 
 
@@ -55,6 +62,16 @@ async def test_lists_the_finance_tools(client: McpClient) -> None:
     assert tools["list_accounts"].annotations.read_only_hint is True
     assert tools["delete_transaction"].annotations is not None
     assert tools["delete_transaction"].annotations.destructive_hint is True
+    read_only = {n for n, t in tools.items() if t.annotations and t.annotations.read_only_hint}
+    destructive = {n for n, t in tools.items() if t.annotations and t.annotations.destructive_hint}
+    assert read_only == {
+        "list_accounts",
+        "list_transactions",
+        "finance_summary",
+        "list_transfers",
+        "list_subscriptions",
+    }
+    assert destructive == {"delete_transaction", "delete_transfer"}
     assert all(t.output_schema is None for t in tools.values())
 
 
@@ -94,6 +111,33 @@ async def test_from_alias_reaches_the_backend(client: McpClient) -> None:
         await call(client, "add_transaction", kind="expense", amount=10_000, category="Food", account="Cash", date=date)
     result = json.loads(text(await call(client, "list_transactions", **{"from": "2026-11-10"})))
     assert [t["date"] for t in result["transactions"]] == ["2026-11-20"]
+
+
+async def test_transfer_and_subscription_tools(client: McpClient) -> None:
+    await call(client, "add_account", name="ACB")
+    await call(client, "add_account", name="Visa")
+    moved = await call(client, "add_transfer", **{"from": "ACB", "to": "Visa", "amount": 500_000})
+    assert json.loads(text(moved))["from"] == "ACB"  # "from" on the way in and on the way out
+
+    await call(
+        client,
+        "add_subscription",
+        name="Claude",
+        amount=500_000,
+        account="Visa",
+        category="Bills",
+        next_due="2026-12-03",
+    )
+    paid = json.loads(text(await call(client, "record_subscription_payment", name="claude", date="2026-12-03")))
+    assert (paid["previous_next_due"], paid["next_due"]) == ("2026-12-03", "2027-01-03")
+    listed = json.loads(text(await call(client, "list_subscriptions", due_within_days=60)))
+    assert (listed["active_count"], listed["subscriptions"][0]["paid_count"]) == (1, 1)
+
+    bad = await call(
+        client, "add_subscription", name="X", amount=1, account="Visa", category="Bills", next_due="x", cycle="weekly"
+    )
+    assert bad.is_error  # "weekly" is not a cycle: rejected by the schema
+    assert "monthly" in text(bad)
 
 
 async def test_user_error_is_an_error_result(client: McpClient) -> None:

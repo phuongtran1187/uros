@@ -5,9 +5,11 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from uros_ai.vault_backend.context import Ctx
 from uros_ai.vault_backend.fx.rates import FxQuote, RateToVnd
+from uros_ai.vault_backend.results import to_json
 from uros_ai.vault_backend.scaffold.init_vault import init_vault
 from uros_ai.vault_backend.vault.store import Vault
 
@@ -45,3 +47,8 @@ def ctx_factory(tmp_path: Path) -> MakeCtx:
         return CtxFixture(ctx=ctx, root=root, fx_calls=fx_calls)
 
     return make
+
+
+def as_json(value: object) -> Any:
+    """A service result as the tool would return it, typed Any so tests can index into it."""
+    return to_json(value)

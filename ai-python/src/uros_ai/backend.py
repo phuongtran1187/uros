@@ -10,6 +10,7 @@ from typing import Literal, Protocol
 from pydantic import BaseModel, ConfigDict, Field
 
 Kind = Literal["expense", "income"]
+Cycle = Literal["monthly", "quarterly", "yearly"]
 DATE = "YYYY-MM-DD"
 
 
@@ -79,6 +80,68 @@ class FinanceSummaryArgs(Args):
     to: str | None = Field(None, description=DATE)
 
 
+class AddTransferArgs(Args):
+    from_: str = Field(alias="from", description="Source account name")
+    to: str = Field(description="Destination account name")
+    amount: float = Field(gt=0)
+    date: str | None = Field(None, description="YYYY-MM-DD, default today")
+    memo: str | None = None
+    to_amount: float | None = Field(
+        None, gt=0, description="Only for cross-currency transfers, in the destination currency"
+    )
+
+
+class ListTransfersArgs(Args):
+    from_: str | None = Field(None, alias="from", description=DATE)
+    to: str | None = Field(None, description=DATE)
+    account: str | None = None
+    limit: int | None = Field(None, gt=0, le=500, description="Default 50")
+
+
+class DeleteTransferArgs(Args):
+    path: str
+
+
+class AddSubscriptionArgs(Args):
+    name: str = Field(description='Display name, e.g. "Claude", "FPT Play"')
+    amount: float = Field(gt=0, description="Per cycle, in the subscription currency")
+    account: str = Field(description="Account it is usually paid from")
+    category: str = Field(description="Expense category from System/Config.md")
+    next_due: str = Field(description="YYYY-MM-DD of the next charge")
+    currency: str | None = Field(None, description="ISO code; defaults to the account currency")
+    cycle: Cycle | None = Field(None, description="Default monthly")
+    started: str | None = Field(None, description="YYYY-MM-DD the subscription began")
+
+
+class UpdateSubscriptionArgs(Args):
+    name: str
+    amount: float | None = Field(None, gt=0)
+    currency: str | None = None
+    cycle: Cycle | None = None
+    next_due: str | None = Field(None, description=DATE)
+    account: str | None = None
+    category: str | None = None
+    started: str | None = Field(None, description=DATE)
+    active: bool | None = None
+    cancelled_at: str | None = Field(None, description="Only with active: false (or on a cancelled subscription)")
+
+
+class ListSubscriptionsArgs(Args):
+    include_cancelled: bool | None = None
+    due_within_days: int | None = Field(None, ge=0, le=366, description="Window for due_soon, default 30")
+
+
+class RecordSubscriptionPaymentArgs(Args):
+    name: str = Field(description="Subscription name")
+    date: str | None = Field(None, description="YYYY-MM-DD, default today")
+    amount: float | None = Field(None, gt=0)
+    currency: str | None = Field(None, description="Requires amount when it differs from the subscription currency")
+    account: str | None = None
+    fx_rate: float | None = Field(None, gt=0, description="Manual VND per 1 unit; skips fetching")
+    memo: str | None = Field(None, description='Default "Subscription <name>"')
+    advance: bool | None = Field(None, description="Default true")
+
+
 class FinanceBackend(Protocol):
     """One method per finance tool. Each takes the tool's input model and returns a JSON-ready value."""
 
@@ -90,3 +153,10 @@ class FinanceBackend(Protocol):
     async def delete_transaction(self, args: DeleteTransactionArgs) -> object: ...
     async def list_transactions(self, args: ListTransactionsArgs) -> object: ...
     async def finance_summary(self, args: FinanceSummaryArgs) -> object: ...
+    async def add_transfer(self, args: AddTransferArgs) -> object: ...
+    async def list_transfers(self, args: ListTransfersArgs) -> object: ...
+    async def delete_transfer(self, args: DeleteTransferArgs) -> object: ...
+    async def add_subscription(self, args: AddSubscriptionArgs) -> object: ...
+    async def update_subscription(self, args: UpdateSubscriptionArgs) -> object: ...
+    async def list_subscriptions(self, args: ListSubscriptionsArgs) -> object: ...
+    async def record_subscription_payment(self, args: RecordSubscriptionPaymentArgs) -> object: ...

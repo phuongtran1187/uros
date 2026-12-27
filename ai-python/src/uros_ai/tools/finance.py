@@ -1,4 +1,4 @@
-"""Finance tools: accounts and transactions.
+"""Finance tools: accounts, transactions, transfers and subscriptions.
 
 Each tool takes flat parameters, so the input schema is `{"name": ..., "currency": ...}`.
 A single `args: Model` parameter would nest everything under "args".
@@ -15,14 +15,22 @@ from pydantic.fields import FieldInfo
 
 from uros_ai.backend import (
     AddAccountArgs,
+    AddSubscriptionArgs,
     AddTransactionArgs,
+    AddTransferArgs,
+    Cycle,
     DeleteTransactionArgs,
+    DeleteTransferArgs,
     FinanceBackend,
     FinanceSummaryArgs,
     Kind,
     ListAccountsArgs,
+    ListSubscriptionsArgs,
     ListTransactionsArgs,
+    ListTransfersArgs,
+    RecordSubscriptionPaymentArgs,
     UpdateAccountArgs,
+    UpdateSubscriptionArgs,
     UpdateTransactionArgs,
 )
 from uros_ai.tools.result import run
@@ -38,10 +46,12 @@ def _f(model: type[BaseModel], name: str) -> FieldInfo:
 
 A, LA, UA = AddAccountArgs, ListAccountsArgs, UpdateAccountArgs
 AT, UT, LT, FS = AddTransactionArgs, UpdateTransactionArgs, ListTransactionsArgs, FinanceSummaryArgs
+ATr, LTr = AddTransferArgs, ListTransfersArgs
+AS, US, LS, RP = AddSubscriptionArgs, UpdateSubscriptionArgs, ListSubscriptionsArgs, RecordSubscriptionPaymentArgs
 
 
 def register_finance_tools(mcp: FastMCP, backend: FinanceBackend) -> None:
-    """Add the account and transaction tools to `mcp`. The function name is the tool name."""
+    """Add the finance tools to `mcp`. The function name is the tool name."""
 
     @mcp.tool(
         description="Create a money account (cash, bank, card, e-wallet). Transactions must reference an account."
@@ -189,3 +199,144 @@ def register_finance_tools(mcp: FastMCP, backend: FinanceBackend) -> None:
     ) -> ToolResult:
         args = FS(month=month, from_=from_, to=to)
         return await run(lambda: backend.finance_summary(args))
+
+    # ---------- transfers ----------
+
+    @mcp.tool(
+        description="Move money between own accounts: credit-card payment ('trả thẻ VIB 2tr từ ACB'), "
+        "e-wallet top-up ('nạp Momo 500k'), cash withdrawal. Changes both balances; never counted as income or "
+        "expense. Amount is in the source account currency; if the accounts' currencies differ, "
+        "pass to_amount (amount received).",
+    )
+    async def add_transfer(
+        from_: Annotated[str, _f(ATr, "from_")],
+        to: Annotated[str, _f(ATr, "to")],
+        amount: Annotated[float, _f(ATr, "amount")],
+        date: Annotated[str | None, _f(ATr, "date")] = None,
+        memo: Annotated[str | None, _f(ATr, "memo")] = None,
+        to_amount: Annotated[float | None, _f(ATr, "to_amount")] = None,
+    ) -> ToolResult:
+        args = ATr(from_=from_, to=to, amount=amount, date=date, memo=memo, to_amount=to_amount)
+        return await run(lambda: backend.add_transfer(args))
+
+    @mcp.tool(
+        description="List transfers between accounts, newest first. from/to are dates; account matches either side.",
+        annotations=READ_ONLY,
+    )
+    async def list_transfers(
+        from_: Annotated[str | None, _f(LTr, "from_")] = None,
+        to: Annotated[str | None, _f(LTr, "to")] = None,
+        account: Annotated[str | None, _f(LTr, "account")] = None,
+        limit: Annotated[int | None, _f(LTr, "limit")] = None,
+    ) -> ToolResult:
+        args = LTr(from_=from_, to=to, account=account, limit=limit)
+        return await run(lambda: backend.list_transfers(args))
+
+    @mcp.tool(
+        description="Move a transfer (path from add/list) to the vault's .trash folder (recoverable).",
+        annotations=DESTRUCTIVE,
+    )
+    async def delete_transfer(path: Annotated[str, _f(DeleteTransferArgs, "path")]) -> ToolResult:
+        args = DeleteTransferArgs(path=path)
+        return await run(lambda: backend.delete_transfer(args))
+
+    # ---------- subscriptions ----------
+
+    @mcp.tool(
+        description="Track a recurring expense (streaming, software, phone plan): amount per cycle, default account "
+        "and expense category, next due date. Record each payment with record_subscription_payment.",
+    )
+    async def add_subscription(
+        name: Annotated[str, _f(AS, "name")],
+        amount: Annotated[float, _f(AS, "amount")],
+        account: Annotated[str, _f(AS, "account")],
+        category: Annotated[str, _f(AS, "category")],
+        next_due: Annotated[str, _f(AS, "next_due")],
+        currency: Annotated[str | None, _f(AS, "currency")] = None,
+        cycle: Annotated[Cycle | None, _f(AS, "cycle")] = None,
+        started: Annotated[str | None, _f(AS, "started")] = None,
+    ) -> ToolResult:
+        args = AS(
+            name=name,
+            amount=amount,
+            account=account,
+            category=category,
+            next_due=next_due,
+            currency=currency,
+            cycle=cycle,
+            started=started,
+        )
+        return await run(lambda: backend.add_subscription(args))
+
+    @mcp.tool(
+        description="Change a subscription: price, currency, cycle, next_due, default account/category. "
+        "active: false cancels it (cancelled_at defaults to today; payment history is kept), "
+        "active: true reactivates. Subscriptions can't be renamed: payments link to them by name.",
+    )
+    async def update_subscription(
+        name: Annotated[str, _f(US, "name")],
+        amount: Annotated[float | None, _f(US, "amount")] = None,
+        currency: Annotated[str | None, _f(US, "currency")] = None,
+        cycle: Annotated[Cycle | None, _f(US, "cycle")] = None,
+        next_due: Annotated[str | None, _f(US, "next_due")] = None,
+        account: Annotated[str | None, _f(US, "account")] = None,
+        category: Annotated[str | None, _f(US, "category")] = None,
+        started: Annotated[str | None, _f(US, "started")] = None,
+        active: Annotated[bool | None, _f(US, "active")] = None,
+        cancelled_at: Annotated[str | None, _f(US, "cancelled_at")] = None,
+    ) -> ToolResult:
+        args = US(
+            name=name,
+            amount=amount,
+            currency=currency,
+            cycle=cycle,
+            next_due=next_due,
+            account=account,
+            category=category,
+            started=started,
+            active=active,
+            cancelled_at=cancelled_at,
+        )
+        return await run(lambda: backend.update_subscription(args))
+
+    @mcp.tool(
+        description="List subscriptions, soonest due first, with estimated monthly/yearly cost in VND "
+        "(non-VND uses the last payment's FX rate), payments so far (count, total VND, last date), "
+        "plus overall monthly/yearly totals and overdue / due-soon lists. "
+        "Cancelled ones are hidden unless include_cancelled and never count in totals.",
+        annotations=READ_ONLY,
+    )
+    async def list_subscriptions(
+        include_cancelled: Annotated[bool | None, _f(LS, "include_cancelled")] = None,
+        due_within_days: Annotated[int | None, _f(LS, "due_within_days")] = None,
+    ) -> ToolResult:
+        args = LS(include_cancelled=include_cancelled, due_within_days=due_within_days)
+        return await run(lambda: backend.list_subscriptions(args))
+
+    @mcp.tool(
+        description="Record a subscription payment ('trả Claude tháng này'): creates the expense pre-filled from "
+        "the subscription (amount, currency, account, category, memo; FX fetched for non-VND), linked to it, "
+        "and moves next_due one cycle forward. Override amount/currency/account/fx_rate when the charge differed. "
+        "advance: false keeps next_due.",
+    )
+    async def record_subscription_payment(
+        name: Annotated[str, _f(RP, "name")],
+        date: Annotated[str | None, _f(RP, "date")] = None,
+        amount: Annotated[float | None, _f(RP, "amount")] = None,
+        currency: Annotated[str | None, _f(RP, "currency")] = None,
+        account: Annotated[str | None, _f(RP, "account")] = None,
+        fx_rate: Annotated[float | None, _f(RP, "fx_rate")] = None,
+        memo: Annotated[str | None, _f(RP, "memo")] = None,
+        advance: Annotated[bool | None, _f(RP, "advance")] = None,
+    ) -> ToolResult:
+        args = RP(
+            name=name,
+            date=date,
+            amount=amount,
+            currency=currency,
+            account=account,
+            fx_rate=fx_rate,
+            memo=memo,
+            advance=advance,
+        )
+        return await run(lambda: backend.record_subscription_payment(args))

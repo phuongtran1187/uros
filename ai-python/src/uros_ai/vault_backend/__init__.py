@@ -2,16 +2,23 @@
 
 from uros_ai.backend import (
     AddAccountArgs,
+    AddSubscriptionArgs,
     AddTransactionArgs,
+    AddTransferArgs,
     DeleteTransactionArgs,
+    DeleteTransferArgs,
     FinanceSummaryArgs,
     ListAccountsArgs,
+    ListSubscriptionsArgs,
     ListTransactionsArgs,
+    ListTransfersArgs,
+    RecordSubscriptionPaymentArgs,
     UpdateAccountArgs,
+    UpdateSubscriptionArgs,
     UpdateTransactionArgs,
 )
 from uros_ai.vault_backend.context import Ctx
-from uros_ai.vault_backend.finance import service
+from uros_ai.vault_backend.finance import service, subscriptions, transfers
 from uros_ai.vault_backend.results import to_json
 
 
@@ -44,3 +51,24 @@ class VaultBackend:
 
     async def finance_summary(self, args: FinanceSummaryArgs) -> object:
         return to_json(await service.finance_summary(self.ctx, args))
+
+    async def add_transfer(self, args: AddTransferArgs) -> object:
+        return to_json(await transfers.add_transfer(self.ctx, args))
+
+    async def list_transfers(self, args: ListTransfersArgs) -> object:
+        return to_json(await transfers.list_transfers(self.ctx, args))
+
+    async def delete_transfer(self, args: DeleteTransferArgs) -> object:
+        return to_json(await transfers.delete_transfer(self.ctx, args.path))
+
+    async def add_subscription(self, args: AddSubscriptionArgs) -> object:
+        return to_json(await subscriptions.add_subscription(self.ctx, args))
+
+    async def update_subscription(self, args: UpdateSubscriptionArgs) -> object:
+        return to_json(await subscriptions.update_subscription(self.ctx, args))
+
+    async def list_subscriptions(self, args: ListSubscriptionsArgs) -> object:
+        return to_json(await subscriptions.list_subscriptions(self.ctx, args))
+
+    async def record_subscription_payment(self, args: RecordSubscriptionPaymentArgs) -> object:
+        return to_json(await subscriptions.record_subscription_payment(self.ctx, args))
