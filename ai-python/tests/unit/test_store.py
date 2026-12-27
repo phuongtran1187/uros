@@ -67,7 +67,7 @@ async def test_failed_write_leaves_no_temp_file(vault: Vault, monkeypatch: pytes
     def broken_replace(src: object, dst: object) -> None:
         raise OSError("disk full")
 
-    monkeypatch.setattr(store.os, "replace", broken_replace)
+    monkeypatch.setattr("uros_ai.vault_backend.vault.store.os.replace", broken_replace)
     with pytest.raises(OSError, match="disk full"):
         await vault.write_text("Tasks/a.md", "x")
     assert files(vault.root / "Tasks") == []
@@ -88,7 +88,7 @@ async def test_read_times_out(vault: Vault, monkeypatch: pytest.MonkeyPatch) -> 
         return "never"
 
     monkeypatch.setattr(store, "READ_TIMEOUT_S", 0.05)
-    monkeypatch.setattr(store.asyncio, "to_thread", slow_to_thread)
+    monkeypatch.setattr("uros_ai.vault_backend.vault.store.asyncio.to_thread", slow_to_thread)
     with pytest.raises(UserError, match=r"^Reading Tasks/slow.md took over 0.05 s"):
         await vault.read_text("Tasks/slow.md")
 

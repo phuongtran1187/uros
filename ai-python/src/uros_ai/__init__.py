@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from ai-python!")
+"""urOS AI: the personal-os MCP server (`uros-mcp`) and its vault backend."""

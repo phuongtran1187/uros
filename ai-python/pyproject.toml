@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-uros-hello = "uros_ai:main"
+uros-mcp = "uros_ai.mcp_server:main"
 uros-init-vault = "uros_ai.vault_backend.scaffold.init_vault:main"
 
 [build-system]
@@ -36,6 +36,8 @@ line-length = 120
 
 [tool.mypy]
 strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
 
 [tool.pytest]
 testpaths = ["tests"]

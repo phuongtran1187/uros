@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+
 import httpx
 import pytest
 import respx
@@ -11,7 +13,7 @@ LATEST = "https://open.er-api.com/v6/latest/USD"
 
 
 @pytest.fixture
-def mock() -> respx.MockRouter:
+def mock() -> Iterator[respx.MockRouter]:
     """Fake HTTP: any request without a route fails the test, so nothing reaches the network."""
     with respx.mock(assert_all_called=False) as router:
         yield router
