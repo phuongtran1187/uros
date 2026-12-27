@@ -60,3 +60,17 @@ def test_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
         main([str(tmp_path / "nope")])
     assert exc.value.code == 1
     assert "Vault folder not found" in capsys.readouterr().err
+
+
+def test_cli_without_a_path_uses_the_env_var_or_asks_for_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PERSONAL_OS_VAULT", raising=False)
+    with pytest.raises(SystemExit) as exc:
+        main([])
+    assert exc.value.code == 1
+    assert "set PERSONAL_OS_VAULT" in capsys.readouterr().err
+
+    monkeypatch.setenv("PERSONAL_OS_VAULT", str(tmp_path))
+    main([])
+    assert capsys.readouterr().out.startswith(f"Vault: {tmp_path}\n")

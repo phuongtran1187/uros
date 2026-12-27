@@ -1,7 +1,7 @@
 """Live read-only diff: run both servers on a COPY of a real vault, call only read tools, compare.
 
     cp -R "<your vault>" /tmp/vault-copy
-    uv run python tests/parity/live_diff.py /tmp/vault-copy
+    PERSONAL_OS_MCP_DIR=<personal-os-mcp checkout> uv run python tests/parity/live_diff.py /tmp/vault-copy
 
 Both servers start over stdio, like Claude starts them. Only read-only tools are called, and the copy's
 files are hashed before and after to prove nothing was written.
@@ -23,7 +23,6 @@ from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 from mcp.types import TextContent
 
-REFERENCE = Path(os.environ.get("PERSONAL_OS_MCP_DIR", Path.home() / "Working/AnhPhuong/personal-os-mcp"))
 ICLOUD = Path.home() / "Library/Mobile Documents"
 CALLS: list[tuple[str, dict[str, Any]]] = [
     ("list_accounts", {"include_archived": True}),
@@ -74,6 +73,10 @@ def diff(a: Any, b: Any, path: str = "") -> list[str]:
 
 
 async def main(copy: Path) -> int:
+    reference = os.environ.get("PERSONAL_OS_MCP_DIR", "").strip()
+    if not reference:
+        print("set PERSONAL_OS_MCP_DIR to the personal-os-mcp checkout", file=sys.stderr)
+        return 2
     copy = copy.resolve()
     if copy.is_relative_to(ICLOUD.resolve()):
         print(f"refusing: {copy} is inside iCloud. Copy the vault somewhere else first.", file=sys.stderr)
@@ -81,7 +84,7 @@ async def main(copy: Path) -> int:
     env = {**os.environ, "PERSONAL_OS_VAULT": str(copy)}
     before = tree_hash(copy)
     ours = await call_all(StdioTransport("uv", ["run", "uros-mcp"], env=env))
-    ref = await call_all(StdioTransport("node", [str(REFERENCE / "dist/index.js")], env=env))
+    ref = await call_all(StdioTransport("node", [str(Path(reference) / "dist/index.js")], env=env))
     unchanged = tree_hash(copy) == before
 
     found = 0

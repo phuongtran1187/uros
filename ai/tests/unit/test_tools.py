@@ -217,6 +217,13 @@ def test_missing_vault_exits_with_a_message(tmp_path: Path, capsys: pytest.Captu
     assert err == f"[personal-os] vault not found: {missing} (set PERSONAL_OS_VAULT)\n"
 
 
+def test_unset_vault_exits_with_a_message(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        make_backend({})
+    assert exit_info.value.code == 1
+    assert capsys.readouterr().err == "[personal-os] PERSONAL_OS_VAULT is not set: point it at the vault folder\n"
+
+
 def test_unknown_backend_exits(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit):
         make_backend({"UROS_BACKEND": "go", "PERSONAL_OS_VAULT": str(tmp_path)})

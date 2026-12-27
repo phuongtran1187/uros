@@ -11,4 +11,4 @@ PERSONAL_OS_VAULT=/path/to/vault PERSONAL_OS_BACKUP=/path/to/backup-repo ops/bac
 git -C /path/to/backup-repo log --oneline | head
 ```
 
-Without the two variables it uses the defaults at the top of the script. Run it before any risky change to the vault (a server switch, a migration). It skips, with a message, when the vault has no notes or iCloud hasn't downloaded every file yet.
+Both variables are required (see `../.env.example`). Run it before any risky change to the vault (a server switch, a migration). It skips, with a message, when the vault has no notes or iCloud hasn't downloaded every file yet.

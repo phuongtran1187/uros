@@ -52,6 +52,7 @@ __pycache__/
 # Local config and secrets
 .env
 .env.*
+!.env.example
 *.db
 
 # Plans and reports stay local (private)

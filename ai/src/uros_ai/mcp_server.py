@@ -10,6 +10,7 @@ import sys
 from collections.abc import Mapping
 from datetime import datetime
 from importlib.metadata import version
+from typing import NoReturn
 
 from fastmcp import FastMCP
 
@@ -40,7 +41,7 @@ def build_server(backend: Backend) -> FastMCP:
     return mcp
 
 
-def _fail(message: str) -> None:
+def _fail(message: str) -> NoReturn:
     print(f"[{SERVER_NAME}] {message}", file=sys.stderr)
     sys.exit(1)
 
@@ -51,6 +52,8 @@ def make_backend(env: Mapping[str, str] = os.environ) -> Backend:
     if name not in BACKENDS:
         _fail(f'unknown UROS_BACKEND "{name}" (choose: {", ".join(BACKENDS)})')
     root = resolve_vault_root(env)
+    if root is None:
+        _fail("PERSONAL_OS_VAULT is not set: point it at the vault folder")
     if not root.is_dir():
         _fail(f"vault not found: {root} (set PERSONAL_OS_VAULT)")
     logger.info("vault: %s", root)

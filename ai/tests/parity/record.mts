@@ -5,7 +5,7 @@
  * clock and FX stub, then writes golden/<name>/results.json and a byte copy of the vault in
  * golden/<name>/vault/. It also writes golden/manifest.json (every tool's name, schema and annotations).
  *
- * Run:  ai/tests/parity/record.sh   (re-record only on purpose; never edit goldens by hand)
+ * Run:  PERSONAL_OS_MCP_DIR=<checkout> ai/tests/parity/record.sh   (on purpose only; never edit goldens by hand)
  */
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -13,7 +13,11 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ref = process.env.PERSONAL_OS_MCP_DIR ?? path.join(os.homedir(), "Working/AnhPhuong/personal-os-mcp");
+const ref = process.env.PERSONAL_OS_MCP_DIR;
+if (!ref) {
+  console.error("set PERSONAL_OS_MCP_DIR to the personal-os-mcp checkout");
+  process.exit(1);
+}
 const sdk = path.join(ref, "node_modules/@modelcontextprotocol/sdk/dist/esm");
 const load = (p: string) => import(pathToFileURL(p).href);
 

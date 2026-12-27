@@ -81,9 +81,12 @@ async def init_vault(root: str | Path) -> InitResult:
 
 
 def main(argv: list[str] | None = None) -> None:
-    """CLI: `uv run uros-init-vault [path]`. Without a path it uses PERSONAL_OS_VAULT or the iCloud vault."""
+    """CLI: `uv run uros-init-vault [path]`. Without a path it uses PERSONAL_OS_VAULT."""
     args = sys.argv[1:] if argv is None else argv
     root = Path(os.path.abspath(args[0])) if args else resolve_vault_root()
+    if root is None:
+        print("Pass the vault folder (uros-init-vault <path>) or set PERSONAL_OS_VAULT.", file=sys.stderr)
+        sys.exit(1)
     try:
         result = asyncio.run(init_vault(root))
     except (OSError, ValueError) as e:

@@ -4,8 +4,8 @@
 set -euo pipefail
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:$PATH"
 
-VAULT="${PERSONAL_OS_VAULT:-$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Phuong OS}"
-DEST="${PERSONAL_OS_BACKUP:-$HOME/Backups/phuong-os}"
+VAULT="${PERSONAL_OS_VAULT:?set PERSONAL_OS_VAULT to the vault folder}"
+DEST="${PERSONAL_OS_BACKUP:?set PERSONAL_OS_BACKUP to the backup folder (a git repo, created if missing)}"
 
 [ -d "$VAULT" ] || { echo "vault not found: $VAULT" >&2; exit 1; }
 # A vault with no notes means iCloud is mid-sync or the path is wrong; don't record that as "everything deleted".

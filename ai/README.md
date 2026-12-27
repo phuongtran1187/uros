@@ -20,6 +20,7 @@ The tools expect the urOS vault layout: `Finance/`, `Habits/`, `Daily/`, `Projec
 
 ```bash
 uv run uros-init-vault /path/to/vault     # the folder must exist; existing files are never overwritten
+                                          # without a path it uses PERSONAL_OS_VAULT
 ```
 
 Tell the server where it is with `PERSONAL_OS_VAULT`. The examples below set it once:
@@ -29,6 +30,8 @@ export PERSONAL_OS_VAULT="/path/to/vault"
 # an Obsidian vault in iCloud lives at:
 #   "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/<vault name>"
 ```
+
+To avoid typing the paths for commands you run by hand, copy `../.env.example` to `../.env` (git-ignored), fill it in, and load it with `set -a; . ../.env; set +a` or `uv run --env-file ../.env <cmd>`. The MCP server itself gets its variables from `claude mcp add -e` (below), not from `.env`.
 
 ## Try it on a dev vault
 
@@ -61,7 +64,7 @@ Then restart Claude Code sessions: a running session keeps its old server proces
 If `claude mcp list` says "Failed to connect", run the command by hand to see the error (it goes to stderr):
 
 ```bash
-uv run --directory "$PWD" uros-mcp
+PERSONAL_OS_VAULT="$PERSONAL_OS_VAULT" uv run --directory "$PWD" uros-mcp
 ```
 
 ### Rollback to the previous server
@@ -80,11 +83,11 @@ claude mcp list
 
 | Variable | Default | |
 |---|---|---|
-| `PERSONAL_OS_VAULT` | `DEFAULT_VAULT` in `src/uros_ai/config.py` | vault root; `~` allowed. Always set it |
+| `PERSONAL_OS_VAULT` | required | vault root; `~` allowed. `uros-mcp` exits with a message when it is not set |
 | `UROS_BACKEND` | `vault` | storage behind the tools; only `vault` exists today |
-| `PERSONAL_OS_MCP_DIR` | — | the `personal-os-mcp` checkout; only for re-recording goldens and the live diff |
+| `PERSONAL_OS_MCP_DIR` | required for `record.sh` and `live_diff.py` | the `personal-os-mcp` checkout |
 
-stdout carries the MCP messages only. Logs and startup errors go to stderr, prefixed `[personal-os]`. A missing vault or unknown backend exits with code 1 and a message.
+stdout carries the MCP messages only. Logs and startup errors go to stderr, prefixed `[personal-os]`. An unset or missing vault, or an unknown backend, exits with code 1 and a message.
 
 ## Develop
 
