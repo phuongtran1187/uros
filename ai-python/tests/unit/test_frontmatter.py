@@ -9,6 +9,7 @@ from uros_ai.vault_backend.vault.frontmatter import (
     stringify_note,
 )
 
+
 def test_round_trips_unknown_keys_comments_and_body() -> None:
     text = "---\n# mine\nfoo: 1\ntags:\n  - a\n---\n\nBody text\n"
     note = parse_note(text)
