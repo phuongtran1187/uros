@@ -26,7 +26,7 @@ from uros_ai.vault_backend.lib.dates import (
         ("2026-1-01", False),
         ("20261129", False),
         ("2026-11-29T10:00", False),
-        ("٢٠٢٦-١١-٢٩", False),  # Arabic digits: JS \d rejects them
+        ("٢٠٢٦-١١-٢٩", False),  # Arabic digits: only 0-9 count
         ("", False),
     ],
 )

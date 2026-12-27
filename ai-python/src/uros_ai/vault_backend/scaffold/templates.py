@@ -1,8 +1,8 @@
 """Vault scaffold content: the folder layout and the files `init_vault` creates.
 
 Folder names and property names here are the data contract with the tools and
-the Bases dashboards: change both together. The file texts are copied from the
-TS server so existing vaults and new ones look the same.
+the Bases dashboards: change both together. Existing vaults were made with
+these exact texts, so keep them byte for byte.
 """
 
 from dataclasses import astuple, dataclass

@@ -172,7 +172,7 @@ def test_edit_keeps_user_formatting() -> None:
     note = parse_note(text)
     assert note_data(note) == {"status": "active", "name": "Old", "list": ["a", "b"], "quoted": "x"}
     set_fields(note, {"status": "done", "new": "[[B|B]]"})
-    # TS rewrote this as "status: done # keep" and "[ a, b ]"; we keep the user's spacing.
+    # The user's own spacing is kept, not reformatted.
     assert stringify_note(note) == (
         '---\nstatus: done     # keep\nname: \'Old\'\nlist: [a, b]\nquoted: "x"\nnew: "[[B|B]]"\n---\nBody\n'
     )

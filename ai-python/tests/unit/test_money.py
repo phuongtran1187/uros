@@ -70,21 +70,21 @@ def test_normalize_currency_rejects(code: str) -> None:
     ("currency", "expected"),
     [
         ("VND", 0),
-        ("vnd", 0),  # Intl is case-insensitive
+        ("vnd", 0),  # any case
         ("USD", 2),
         ("EUR", 2),
         ("JPY", 0),
         ("KWD", 3),
-        ("IDR", 0),  # ICU says 0, ISO 4217 says 2: we follow ICU (TS)
+        ("IDR", 0),  # ISO 4217 says 2, but existing amounts were rounded with 0
         ("XYZ", 2),  # unknown code
-        ("12$", 2),  # garbage: TS catches the RangeError and returns 2
+        ("12$", 2),  # garbage code
     ],
 )
 def test_currency_decimals(currency: str, expected: int) -> None:
     assert currency_decimals(currency) == expected
 
 
-# Expected values come from running the TS roundAmount in Node.
+# Float traps included: 1.005 * 100 is 100.49999999999999.
 @pytest.mark.parametrize(
     ("amount", "currency", "expected"),
     [

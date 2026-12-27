@@ -11,7 +11,7 @@ from uros_ai.vault_backend.vault.paths import (
     wiki_link,
 )
 
-# Most expected values were checked against the TS server, which wrote the existing notes.
+# Slugs and file names must stay stable: existing notes were named with these rules.
 
 
 @pytest.mark.parametrize("rel", ["../x.md", "a/../../x.md", "", ".", "a/..", "..foo.md"])

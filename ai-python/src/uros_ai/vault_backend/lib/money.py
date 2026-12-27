@@ -9,15 +9,15 @@ CURRENCY_CODE = re.compile(r"[A-Z]{3}")
 def round_half_up(x: float) -> int:
     """Round .5 toward +infinity (2.5 -> 3, -2.5 -> -2).
 
-    Same as JS Math.round and the Obsidian Bases `.round()`, so VND values
-    match the TS server. Not Python's round() (half to even: round(2.5) == 2)
-    and not Decimal ROUND_HALF_UP (away from zero: -2.5 -> -3).
+    Same as the Obsidian Bases `.round()`, so VND values match the dashboards.
+    Not Python's round() (half to even: round(2.5) == 2) and not
+    Decimal ROUND_HALF_UP (away from zero: -2.5 -> -3).
     """
     return math.floor(x + 0.5)
 
 
 def num(x: float) -> int | float:
-    """Write whole floats as ints (25000.0 -> 25000), like JS numbers in YAML/JSON."""
+    """Write whole floats as ints (25000.0 -> 25000) in YAML and JSON."""
     return int(x) if x.is_integer() else x
 
 
