@@ -1,0 +1,29 @@
+filters:
+  and:
+    - file.inFolder("Projects")
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - active
+      - paused
+      - done
+      - archived
+    order:
+      - file.name
+      - note.area
+      - note.due
+  - type: table
+    name: All
+    order:
+      - file.name
+      - note.status
+      - note.area
+      - note.start
+      - note.due
+    sort:
+      - property: note.due
+        direction: ASC

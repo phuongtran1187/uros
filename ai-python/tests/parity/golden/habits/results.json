@@ -1,0 +1,454 @@
+[
+  {
+    "step": 1,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Learn English.md",
+      "name": "Learn English",
+      "key": "habit-learn-english",
+      "active": true,
+      "created": "2026-11-29",
+      "updated": [
+        "System/Templates/Daily.md",
+        "Dashboards/Habits.base",
+        ".obsidian/types.json"
+      ]
+    }
+  },
+  {
+    "step": 2,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Đọc sách.md",
+      "name": "Đọc sách",
+      "key": "habit-doc-sach",
+      "active": true,
+      "created": "2026-11-29",
+      "updated": [
+        "System/Templates/Daily.md",
+        "Dashboards/Habits.base",
+        ".obsidian/types.json"
+      ]
+    }
+  },
+  {
+    "step": 3,
+    "tool": "create_habit",
+    "error": true,
+    "result": "Habit \"Learn English\" already exists (key habit-learn-english)"
+  },
+  {
+    "step": 4,
+    "tool": "create_habit",
+    "error": true,
+    "result": "\"运动\" needs at least one letter or digit for its habit key"
+  },
+  {
+    "step": 5,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Exercise.md",
+      "name": "Exercise",
+      "key": "habit-exercise",
+      "active": true,
+      "created": "2026-11-29",
+      "updated": [
+        "System/Templates/Daily.md",
+        "Dashboards/Habits.base",
+        ".obsidian/types.json"
+      ]
+    }
+  },
+  {
+    "step": 6,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-20.md",
+      "date": "2026-11-20",
+      "done": true,
+      "habits": [
+        "Learn English"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 7,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-21.md",
+      "date": "2026-11-21",
+      "done": true,
+      "habits": [
+        "Learn English",
+        "Đọc sách"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 8,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-21.md",
+      "date": "2026-11-21",
+      "done": true,
+      "habits": [
+        "Learn English"
+      ],
+      "created": false,
+      "changed": false
+    }
+  },
+  {
+    "step": 9,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-22.md",
+      "date": "2026-11-22",
+      "done": false,
+      "habits": [
+        "Đọc sách"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 10,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-27.md",
+      "date": "2026-11-27",
+      "done": true,
+      "habits": [
+        "Exercise"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 11,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-28.md",
+      "date": "2026-11-28",
+      "done": true,
+      "habits": [
+        "Exercise"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 12,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-29.md",
+      "date": "2026-11-29",
+      "done": true,
+      "habits": [
+        "Đọc sách"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 14,
+    "tool": "log_habit",
+    "error": true,
+    "result": "Unknown habit \"Read\". Active habits: Exercise, Learn English, Đọc sách. Create one with create_habit."
+  },
+  {
+    "step": 15,
+    "tool": "log_habit",
+    "error": true,
+    "result": "Cannot log a future date (2099-01-01)"
+  },
+  {
+    "step": 16,
+    "tool": "log_habit",
+    "error": true,
+    "result": "Pass habit or habits"
+  },
+  {
+    "step": 17,
+    "tool": "habit_status",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-11-15",
+        "to": "2026-11-29"
+      },
+      "habits": [
+        {
+          "name": "Exercise",
+          "key": "habit-exercise",
+          "current_streak": 3,
+          "longest_streak": 3,
+          "done_in_range": 3,
+          "days_in_range": 4,
+          "completion_percent": 75,
+          "done_today": false
+        },
+        {
+          "name": "Learn English",
+          "key": "habit-learn-english",
+          "current_streak": 0,
+          "longest_streak": 2,
+          "done_in_range": 2,
+          "days_in_range": 10,
+          "completion_percent": 20,
+          "done_today": false
+        },
+        {
+          "name": "Đọc sách",
+          "key": "habit-doc-sach",
+          "current_streak": 1,
+          "longest_streak": 1,
+          "done_in_range": 2,
+          "days_in_range": 9,
+          "completion_percent": 22.2,
+          "done_today": true
+        }
+      ]
+    }
+  },
+  {
+    "step": 18,
+    "tool": "habit_status",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-10-31",
+        "to": "2026-11-29"
+      },
+      "habits": [
+        {
+          "name": "Exercise",
+          "key": "habit-exercise",
+          "current_streak": 3,
+          "longest_streak": 3,
+          "done_in_range": 3,
+          "days_in_range": 4,
+          "completion_percent": 75,
+          "done_today": false
+        },
+        {
+          "name": "Learn English",
+          "key": "habit-learn-english",
+          "current_streak": 0,
+          "longest_streak": 2,
+          "done_in_range": 2,
+          "days_in_range": 10,
+          "completion_percent": 20,
+          "done_today": false
+        },
+        {
+          "name": "Đọc sách",
+          "key": "habit-doc-sach",
+          "current_streak": 1,
+          "longest_streak": 1,
+          "done_in_range": 2,
+          "days_in_range": 9,
+          "completion_percent": 22.2,
+          "done_today": true
+        }
+      ]
+    }
+  },
+  {
+    "step": 19,
+    "tool": "habit_status",
+    "error": true,
+    "result": "from must be on or before to"
+  },
+  {
+    "step": 21,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-12-01.md",
+      "date": "2026-12-01",
+      "done": true,
+      "habits": [
+        "Exercise",
+        "Learn English"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 22,
+    "tool": "habit_status",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-11-25",
+        "to": "2026-12-01"
+      },
+      "habits": [
+        {
+          "name": "Exercise",
+          "key": "habit-exercise",
+          "current_streak": 1,
+          "longest_streak": 3,
+          "done_in_range": 4,
+          "days_in_range": 6,
+          "completion_percent": 66.7,
+          "done_today": true
+        },
+        {
+          "name": "Learn English",
+          "key": "habit-learn-english",
+          "current_streak": 1,
+          "longest_streak": 2,
+          "done_in_range": 1,
+          "days_in_range": 7,
+          "completion_percent": 14.3,
+          "done_today": true
+        },
+        {
+          "name": "Đọc sách",
+          "key": "habit-doc-sach",
+          "current_streak": 0,
+          "longest_streak": 1,
+          "done_in_range": 1,
+          "days_in_range": 7,
+          "completion_percent": 14.3,
+          "done_today": false
+        }
+      ]
+    }
+  },
+  {
+    "step": 23,
+    "tool": "archive_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Đọc sách.md",
+      "name": "Đọc sách",
+      "key": "habit-doc-sach",
+      "active": false,
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 24,
+    "tool": "archive_habit",
+    "error": true,
+    "result": "Unknown habit \"Nope\". Active habits: Exercise, Learn English. Create one with create_habit."
+  },
+  {
+    "step": 25,
+    "tool": "log_habit",
+    "error": true,
+    "result": "Archived habit(s): Đọc sách. Re-create to reactivate."
+  },
+  {
+    "step": 26,
+    "tool": "habit_status",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-11-02",
+        "to": "2026-12-01"
+      },
+      "habits": [
+        {
+          "name": "Exercise",
+          "key": "habit-exercise",
+          "current_streak": 1,
+          "longest_streak": 3,
+          "done_in_range": 4,
+          "days_in_range": 6,
+          "completion_percent": 66.7,
+          "done_today": true
+        },
+        {
+          "name": "Learn English",
+          "key": "habit-learn-english",
+          "current_streak": 1,
+          "longest_streak": 2,
+          "done_in_range": 3,
+          "days_in_range": 12,
+          "completion_percent": 25,
+          "done_today": true
+        }
+      ]
+    }
+  },
+  {
+    "step": 27,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Đọc sách.md",
+      "name": "Đọc sách",
+      "key": "habit-doc-sach",
+      "active": true,
+      "created": "2026-11-29",
+      "reactivated": true,
+      "updated": []
+    }
+  },
+  {
+    "step": 28,
+    "tool": "habit_status",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "habits": [
+        {
+          "name": "Exercise",
+          "key": "habit-exercise",
+          "current_streak": 0,
+          "longest_streak": 3,
+          "done_in_range": 3,
+          "days_in_range": 5,
+          "completion_percent": 60,
+          "done_today": false
+        },
+        {
+          "name": "Learn English",
+          "key": "habit-learn-english",
+          "current_streak": 0,
+          "longest_streak": 2,
+          "done_in_range": 2,
+          "days_in_range": 11,
+          "completion_percent": 18.2,
+          "done_today": false
+        },
+        {
+          "name": "Đọc sách",
+          "key": "habit-doc-sach",
+          "current_streak": 1,
+          "longest_streak": 1,
+          "done_in_range": 2,
+          "days_in_range": 10,
+          "completion_percent": 20,
+          "done_today": false
+        }
+      ]
+    }
+  }
+]

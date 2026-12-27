@@ -1,0 +1,25 @@
+{
+  "description": "today_overview on the last day of a month and the first day of the next: tasks, habits, subscriptions due, month-to-date money.",
+  "steps": [
+    {"tool": "add_account", "args": {"name": "Cash", "opening_balance": 1000000}},
+    {"tool": "add_task", "args": {"title": "Overdue", "due": "2026-11-28"}},
+    {"tool": "add_task", "args": {"title": "Today", "due": "2026-11-30", "priority": "high"}},
+    {"tool": "add_task", "args": {"title": "Later", "due": "2026-12-05"}},
+    {"tool": "create_habit", "args": {"name": "Exercise"}},
+    {"tool": "create_habit", "args": {"name": "Learn English"}},
+    {"tool": "log_habit", "args": {"habit": "Exercise", "date": "2026-11-28"}},
+    {"tool": "log_habit", "args": {"habit": "Exercise", "date": "2026-11-29"}},
+    {"tool": "add_subscription", "args": {"name": "Claude", "amount": 20, "currency": "USD", "account": "Cash", "category": "Bills", "next_due": "2026-12-02"}},
+    {"tool": "add_subscription", "args": {"name": "Netflix", "amount": 260000, "account": "Cash", "category": "Entertainment", "next_due": "2026-11-25"}},
+    {"tool": "add_subscription", "args": {"name": "Gym", "amount": 500000, "account": "Cash", "category": "Health", "next_due": "2026-12-20"}},
+    {"tool": "add_transaction", "args": {"kind": "income", "amount": 1000000, "category": "Salary", "account": "Cash", "date": "2026-11-01"}},
+    {"tool": "add_transaction", "args": {"kind": "expense", "amount": 85000, "category": "Food", "account": "Cash"}},
+    {"tool": "add_transaction", "args": {"kind": "expense", "amount": 3.5, "currency": "USD", "category": "Food", "account": "Cash", "date": "2026-10-31"}},
+    {"now": "2026-11-30T21:00:00"},
+    {"tool": "log_habit", "args": {"habit": "Exercise"}},
+    {"tool": "today_overview", "args": {}},
+    {"now": "2026-12-01T06:30:00"},
+    {"tool": "add_transaction", "args": {"kind": "expense", "amount": 40000, "category": "Transport", "account": "Cash"}},
+    {"tool": "today_overview", "args": {}}
+  ]
+}

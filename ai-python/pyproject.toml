@@ -33,6 +33,7 @@ dev = [
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["tests/parity/golden"]  # recorded vault files: only record.sh may change them
 
 [tool.mypy]
 strict = true

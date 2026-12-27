@@ -1,0 +1,26 @@
+views:
+  - type: table
+    name: Last 30 days
+    filters:
+      and:
+        - file.inFolder("Daily")
+        - 'note.date >= today() - "30d"'
+    order:
+      - note.date
+      - note.habit-exercise
+      - note.habit-learn-english
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      note.habit-exercise: Checked
+      note.habit-learn-english: Checked
+  - type: table
+    name: Habits
+    filters:
+      and:
+        - file.inFolder("Habits")
+    order:
+      - file.name
+      - note.active
+      - note.created

@@ -1,0 +1,5 @@
+{
+  "folder": "Daily",
+  "format": "YYYY/YYYY-MM-DD",
+  "template": "System/Templates/Daily"
+}

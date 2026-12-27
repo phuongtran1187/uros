@@ -1,0 +1,556 @@
+[
+  {
+    "step": 0,
+    "tool": "create_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Personal OS.md",
+      "name": "Personal OS",
+      "status": "active",
+      "area": "Learning",
+      "start": "2026-11-29",
+      "due": "2027-01-31"
+    }
+  },
+  {
+    "step": 1,
+    "tool": "create_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Nhà mới.md",
+      "name": "Nhà mới",
+      "status": "paused",
+      "start": "2026-11-29"
+    }
+  },
+  {
+    "step": 2,
+    "tool": "create_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Side.md",
+      "name": "Side",
+      "status": "active",
+      "start": "2026-11-29"
+    }
+  },
+  {
+    "step": 3,
+    "tool": "create_project",
+    "error": true,
+    "result": "Project \"personal os\" already exists"
+  },
+  {
+    "step": 4,
+    "tool": "update_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Nhà mới.md",
+      "name": "Nhà mới",
+      "status": "paused",
+      "area": "Home",
+      "start": "2026-11-01"
+    }
+  },
+  {
+    "step": 5,
+    "tool": "update_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Personal OS.md",
+      "name": "Personal OS",
+      "status": "active",
+      "start": "2026-11-29"
+    }
+  },
+  {
+    "step": 6,
+    "tool": "update_project",
+    "error": true,
+    "result": "Unknown project \"Nope\". Projects: Nhà mới, Personal OS, Side. Create one with create_project."
+  },
+  {
+    "step": 7,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Write README.md",
+      "title": "Write README",
+      "status": "todo",
+      "priority": "high",
+      "due": "2026-11-28",
+      "project": "Personal OS",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 8,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Write README 2.md",
+      "title": "Write README 2",
+      "status": "todo",
+      "priority": "med",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 9,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Đi chợ.md",
+      "title": "Đi chợ",
+      "status": "todo",
+      "priority": "med",
+      "due": "2026-11-29",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 10,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/ăn sáng.md",
+      "title": "ăn sáng",
+      "status": "todo",
+      "priority": "med",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 11,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Zalo nhóm.md",
+      "title": "Zalo nhóm",
+      "status": "todo",
+      "priority": "low",
+      "due": "2026-11-29",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 12,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Báo cáo.md",
+      "title": "Báo cáo",
+      "status": "todo",
+      "priority": "high",
+      "due": "2026-11-29",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 13,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Read spec.md.md",
+      "title": "Read spec.md",
+      "status": "todo",
+      "priority": "med",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 14,
+    "tool": "add_task",
+    "error": true,
+    "result": "Unknown project \"Unknown\". Projects: Nhà mới, Personal OS, Side. Create one with create_project."
+  },
+  {
+    "step": 15,
+    "tool": "update_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Nhà mới.md",
+      "name": "Nhà mới",
+      "status": "archived",
+      "area": "Home",
+      "start": "2026-11-01"
+    }
+  },
+  {
+    "step": 16,
+    "tool": "add_task",
+    "error": true,
+    "result": "Project \"Nhà mới\" is archived. Unarchive it with update_project first."
+  },
+  {
+    "step": 17,
+    "tool": "update_project",
+    "error": false,
+    "result": {
+      "path": "Projects/Side.md",
+      "name": "Side",
+      "status": "done",
+      "start": "2026-11-29"
+    }
+  },
+  {
+    "step": 18,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Follow-up.md",
+      "title": "Follow-up",
+      "status": "todo",
+      "priority": "med",
+      "project": "Side",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 19,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Write docs.md",
+      "title": "Write docs",
+      "status": "todo",
+      "priority": "low",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 20,
+    "tool": "update_task",
+    "error": true,
+    "result": "\"write\" matches 2 tasks: Write README (Tasks/Write README.md, todo); Write docs (Tasks/Write docs.md, todo). Pass the path instead."
+  },
+  {
+    "step": 21,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Write README.md",
+      "title": "Write README",
+      "status": "done",
+      "priority": "high",
+      "due": "2026-11-28",
+      "project": "Personal OS",
+      "created": "2026-11-29",
+      "done_at": "2026-11-29"
+    }
+  },
+  {
+    "step": 22,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Write README.md",
+      "title": "Write README",
+      "status": "doing",
+      "priority": "high",
+      "due": "2026-11-28",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 23,
+    "tool": "update_task",
+    "error": true,
+    "result": "Project \"Nhà mới\" is archived. Unarchive it with update_project first."
+  },
+  {
+    "step": 24,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Đi Chợ.md",
+      "title": "Đi Chợ",
+      "status": "todo",
+      "priority": "med",
+      "due": "2026-11-29",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 25,
+    "tool": "update_task",
+    "error": true,
+    "result": "Already exists: Tasks/Write README.md"
+  },
+  {
+    "step": 26,
+    "tool": "update_task",
+    "error": true,
+    "result": "No task matches \"nothing\". Use list_tasks to find it."
+  },
+  {
+    "step": 27,
+    "tool": "update_task",
+    "error": true,
+    "result": "task is empty; pass a task path or title"
+  },
+  {
+    "step": 28,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Read spec.md.md",
+      "title": "Read spec.md",
+      "status": "todo",
+      "priority": "high",
+      "due": "2026-12-24",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 30,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Work/Deploy v2.md",
+      "title": "Deploy v2",
+      "status": "todo",
+      "priority": "med"
+    }
+  },
+  {
+    "step": 31,
+    "tool": "list_tasks",
+    "error": false,
+    "result": [
+      {
+        "path": "Tasks/Write README.md",
+        "title": "Write README",
+        "status": "doing",
+        "priority": "high",
+        "due": "2026-11-28",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Báo cáo.md",
+        "title": "Báo cáo",
+        "status": "todo",
+        "priority": "high",
+        "due": "2026-11-29",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Đi Chợ.md",
+        "title": "Đi Chợ",
+        "status": "todo",
+        "priority": "med",
+        "due": "2026-11-29",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Zalo nhóm.md",
+        "title": "Zalo nhóm",
+        "status": "todo",
+        "priority": "low",
+        "due": "2026-11-29",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Read spec.md.md",
+        "title": "Read spec.md",
+        "status": "todo",
+        "priority": "high",
+        "due": "2026-12-24",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/ăn sáng.md",
+        "title": "ăn sáng",
+        "status": "todo",
+        "priority": "med",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Work/Deploy v2.md",
+        "title": "Deploy v2",
+        "status": "todo",
+        "priority": "med"
+      },
+      {
+        "path": "Tasks/Follow-up.md",
+        "title": "Follow-up",
+        "status": "todo",
+        "priority": "med",
+        "project": "Side",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Write docs.md",
+        "title": "Write docs",
+        "status": "todo",
+        "priority": "low",
+        "created": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "step": 32,
+    "tool": "list_tasks",
+    "error": false,
+    "result": [
+      {
+        "path": "Tasks/Write README.md",
+        "title": "Write README",
+        "status": "doing",
+        "priority": "high",
+        "due": "2026-11-28",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Báo cáo.md",
+        "title": "Báo cáo",
+        "status": "todo",
+        "priority": "high",
+        "due": "2026-11-29",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Đi Chợ.md",
+        "title": "Đi Chợ",
+        "status": "todo",
+        "priority": "med",
+        "due": "2026-11-29",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Zalo nhóm.md",
+        "title": "Zalo nhóm",
+        "status": "todo",
+        "priority": "low",
+        "due": "2026-11-29",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Read spec.md.md",
+        "title": "Read spec.md",
+        "status": "todo",
+        "priority": "high",
+        "due": "2026-12-24",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/ăn sáng.md",
+        "title": "ăn sáng",
+        "status": "todo",
+        "priority": "med",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Work/Deploy v2.md",
+        "title": "Deploy v2",
+        "status": "todo",
+        "priority": "med"
+      },
+      {
+        "path": "Tasks/Follow-up.md",
+        "title": "Follow-up",
+        "status": "todo",
+        "priority": "med",
+        "project": "Side",
+        "created": "2026-11-29"
+      },
+      {
+        "path": "Tasks/Write docs.md",
+        "title": "Write docs",
+        "status": "todo",
+        "priority": "low",
+        "created": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "step": 33,
+    "tool": "list_tasks",
+    "error": false,
+    "result": []
+  },
+  {
+    "step": 34,
+    "tool": "list_tasks",
+    "error": false,
+    "result": [
+      {
+        "path": "Tasks/Write README.md",
+        "title": "Write README",
+        "status": "doing",
+        "priority": "high",
+        "due": "2026-11-28",
+        "created": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "step": 35,
+    "tool": "list_tasks",
+    "error": false,
+    "result": [
+      {
+        "path": "Tasks/Write README.md",
+        "title": "Write README",
+        "status": "doing",
+        "priority": "high",
+        "due": "2026-11-28",
+        "created": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "step": 36,
+    "tool": "list_tasks",
+    "error": false,
+    "result": []
+  },
+  {
+    "step": 37,
+    "tool": "list_projects",
+    "error": false,
+    "result": [
+      {
+        "path": "Projects/Nhà mới.md",
+        "name": "Nhà mới",
+        "status": "archived",
+        "area": "Home",
+        "start": "2026-11-01",
+        "open_tasks": 0,
+        "done_tasks": 0
+      },
+      {
+        "path": "Projects/Personal OS.md",
+        "name": "Personal OS",
+        "status": "active",
+        "start": "2026-11-29",
+        "open_tasks": 0,
+        "done_tasks": 0
+      },
+      {
+        "path": "Projects/Side.md",
+        "name": "Side",
+        "status": "done",
+        "start": "2026-11-29",
+        "open_tasks": 1,
+        "done_tasks": 0
+      }
+    ]
+  },
+  {
+    "step": 38,
+    "tool": "list_projects",
+    "error": false,
+    "result": [
+      {
+        "path": "Projects/Nhà mới.md",
+        "name": "Nhà mới",
+        "status": "archived",
+        "area": "Home",
+        "start": "2026-11-01",
+        "open_tasks": 0,
+        "done_tasks": 0
+      }
+    ]
+  }
+]
