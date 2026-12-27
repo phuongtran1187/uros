@@ -1,0 +1,5 @@
+{
+  // Python in ai/: its uv environment, and the test folders pytest puts on sys.path (pyproject `pythonpath`).
+  "python.defaultInterpreterPath": "${workspaceFolder}/ai/.venv/bin/python",
+  "python.analysis.extraPaths": ["ai/tests", "ai/tests/parity"]
+}
