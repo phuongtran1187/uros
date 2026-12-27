@@ -16,6 +16,7 @@ dependencies = [
 
 [project.scripts]
 uros-hello = "uros_ai:main"
+uros-init-vault = "uros_ai.vault_backend.scaffold.init_vault:main"
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
@@ -38,5 +39,6 @@ strict = true
 
 [tool.pytest]
 testpaths = ["tests"]
+pythonpath = ["tests"]  # lets tests do `from helpers import ...`
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
