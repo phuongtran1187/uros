@@ -1,0 +1,381 @@
+[
+  {
+    "step": 0,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Cash.md",
+      "name": "Cash",
+      "currency": "VND",
+      "opening_balance": 1000000,
+      "archived": false
+    }
+  },
+  {
+    "step": 1,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Overdue.md",
+      "title": "Overdue",
+      "status": "todo",
+      "priority": "med",
+      "due": "2026-11-28",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 2,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Today.md",
+      "title": "Today",
+      "status": "todo",
+      "priority": "high",
+      "due": "2026-11-30",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 3,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Later.md",
+      "title": "Later",
+      "status": "todo",
+      "priority": "med",
+      "due": "2026-12-05",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 4,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Exercise.md",
+      "name": "Exercise",
+      "key": "habit-exercise",
+      "active": true,
+      "created": "2026-11-29",
+      "updated": [
+        "System/Templates/Daily.md",
+        "Dashboards/Habits.base",
+        ".obsidian/types.json"
+      ]
+    }
+  },
+  {
+    "step": 5,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Learn English.md",
+      "name": "Learn English",
+      "key": "habit-learn-english",
+      "active": true,
+      "created": "2026-11-29",
+      "updated": [
+        "System/Templates/Daily.md",
+        "Dashboards/Habits.base",
+        ".obsidian/types.json"
+      ]
+    }
+  },
+  {
+    "step": 6,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-28.md",
+      "date": "2026-11-28",
+      "done": true,
+      "habits": [
+        "Exercise"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 7,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-29.md",
+      "date": "2026-11-29",
+      "done": true,
+      "habits": [
+        "Exercise"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 8,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/Claude.md",
+      "name": "Claude",
+      "amount": 20,
+      "currency": "USD",
+      "cycle": "monthly",
+      "next_due": "2026-12-02",
+      "account": "Cash",
+      "category": "Bills",
+      "active": true,
+      "monthly_vnd_estimate": 500000,
+      "yearly_vnd_estimate": 6000000,
+      "fx_rate": 25000,
+      "fx_source": "stub 2026-11-29"
+    }
+  },
+  {
+    "step": 9,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/Netflix.md",
+      "name": "Netflix",
+      "amount": 260000,
+      "currency": "VND",
+      "cycle": "monthly",
+      "next_due": "2026-11-25",
+      "account": "Cash",
+      "category": "Entertainment",
+      "active": true,
+      "monthly_vnd_estimate": 260000,
+      "yearly_vnd_estimate": 3120000
+    }
+  },
+  {
+    "step": 10,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/Gym.md",
+      "name": "Gym",
+      "amount": 500000,
+      "currency": "VND",
+      "cycle": "monthly",
+      "next_due": "2026-12-20",
+      "account": "Cash",
+      "category": "Health",
+      "active": true,
+      "monthly_vnd_estimate": 500000,
+      "yearly_vnd_estimate": 6000000
+    }
+  },
+  {
+    "step": 11,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-01-143205-salary.md",
+      "date": "2026-11-01",
+      "kind": "income",
+      "amount": 1000000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Salary",
+      "account": "Cash",
+      "vnd": 1000000
+    }
+  },
+  {
+    "step": 12,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-29-143205-food.md",
+      "date": "2026-11-29",
+      "kind": "expense",
+      "amount": 85000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Food",
+      "account": "Cash",
+      "vnd": 85000
+    }
+  },
+  {
+    "step": 13,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/10/2026-10-31-143205-food.md",
+      "date": "2026-10-31",
+      "kind": "expense",
+      "amount": 3.5,
+      "currency": "USD",
+      "fx_rate": 25000,
+      "fx_source": "stub 2026-10-31",
+      "category": "Food",
+      "account": "Cash",
+      "vnd": 87500
+    }
+  },
+  {
+    "step": 15,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-30.md",
+      "date": "2026-11-30",
+      "done": true,
+      "habits": [
+        "Exercise"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 16,
+    "tool": "today_overview",
+    "error": false,
+    "result": {
+      "date": "2026-11-30",
+      "tasks_overdue": [
+        {
+          "path": "Tasks/Overdue.md",
+          "title": "Overdue",
+          "status": "todo",
+          "priority": "med",
+          "due": "2026-11-28",
+          "created": "2026-11-29"
+        }
+      ],
+      "tasks_due_today": [
+        {
+          "path": "Tasks/Today.md",
+          "title": "Today",
+          "status": "todo",
+          "priority": "high",
+          "due": "2026-11-30",
+          "created": "2026-11-29"
+        }
+      ],
+      "habits_pending": [
+        {
+          "name": "Learn English",
+          "current_streak": 0
+        }
+      ],
+      "habits_done": [
+        "Exercise"
+      ],
+      "subscriptions_due": [
+        {
+          "name": "Netflix",
+          "next_due": "2026-11-25",
+          "days_until_due": -5,
+          "amount": 260000,
+          "currency": "VND",
+          "account": "Cash"
+        },
+        {
+          "name": "Claude",
+          "next_due": "2026-12-02",
+          "days_until_due": 2,
+          "amount": 20,
+          "currency": "USD",
+          "account": "Cash"
+        }
+      ],
+      "month_to_date": {
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "income_vnd": 1000000,
+        "expense_vnd": 85000,
+        "net_vnd": 915000
+      }
+    }
+  },
+  {
+    "step": 18,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/12/2026-12-01-063000-transport.md",
+      "date": "2026-12-01",
+      "kind": "expense",
+      "amount": 40000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Transport",
+      "account": "Cash",
+      "vnd": 40000
+    }
+  },
+  {
+    "step": 19,
+    "tool": "today_overview",
+    "error": false,
+    "result": {
+      "date": "2026-12-01",
+      "tasks_overdue": [
+        {
+          "path": "Tasks/Overdue.md",
+          "title": "Overdue",
+          "status": "todo",
+          "priority": "med",
+          "due": "2026-11-28",
+          "created": "2026-11-29"
+        },
+        {
+          "path": "Tasks/Today.md",
+          "title": "Today",
+          "status": "todo",
+          "priority": "high",
+          "due": "2026-11-30",
+          "created": "2026-11-29"
+        }
+      ],
+      "tasks_due_today": [],
+      "habits_pending": [
+        {
+          "name": "Exercise",
+          "current_streak": 3
+        },
+        {
+          "name": "Learn English",
+          "current_streak": 0
+        }
+      ],
+      "habits_done": [],
+      "subscriptions_due": [
+        {
+          "name": "Netflix",
+          "next_due": "2026-11-25",
+          "days_until_due": -6,
+          "amount": 260000,
+          "currency": "VND",
+          "account": "Cash"
+        },
+        {
+          "name": "Claude",
+          "next_due": "2026-12-02",
+          "days_until_due": 1,
+          "amount": 20,
+          "currency": "USD",
+          "account": "Cash"
+        }
+      ],
+      "month_to_date": {
+        "from": "2026-12-01",
+        "to": "2026-12-01",
+        "income_vnd": 0,
+        "expense_vnd": 40000,
+        "net_vnd": -40000
+      }
+    }
+  }
+]

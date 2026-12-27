@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.inFolder("Tasks")
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - todo
+      - doing
+      - done
+    order:
+      - file.name
+      - note.project
+      - note.due
+      - note.priority
+  - type: table
+    name: Open
+    filters: 'status != "done"'
+    order:
+      - file.name
+      - note.project
+      - note.due
+      - note.priority
+      - note.status
+    sort:
+      - property: note.due
+        direction: ASC
+  - type: table
+    name: Overdue
+    filters:
+      and:
+        - 'status != "done"'
+        - 'due < today()'
+    order:
+      - file.name
+      - note.project
+      - note.due
+      - note.priority
+  - type: table
+    name: Done
+    filters: 'status == "done"'
+    order:
+      - file.name
+      - note.project
+      - note.done_at
+    sort:
+      - property: note.done_at
+        direction: DESC

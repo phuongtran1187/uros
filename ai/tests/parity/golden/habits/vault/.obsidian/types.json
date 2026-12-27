@@ -1,0 +1,21 @@
+{
+  "types": {
+    "date": "date",
+    "due": "date",
+    "start": "date",
+    "created": "date",
+    "done_at": "date",
+    "next_due": "date",
+    "started": "date",
+    "cancelled_at": "date",
+    "amount": "number",
+    "fx_rate": "number",
+    "to_amount": "number",
+    "opening_balance": "number",
+    "active": "checkbox",
+    "archived": "checkbox",
+    "habit-learn-english": "checkbox",
+    "habit-doc-sach": "checkbox",
+    "habit-exercise": "checkbox"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Calls where this server is stricter on purpose. Each difference is listed with its reason in test_parity.py.",
+  "steps": [
+    {"tool": "finance_summary", "args": {"month": "2026-13"}},
+    {"write": ".obsidian/types.json", "text": "[]\n"},
+    {"tool": "create_habit", "args": {"name": "Exercise"}},
+    {"tool": "add_task", "args": {"title": "A"}},
+    {"tool": "update_task", "args": {"task": "A", "title": "A2", "due": "soon"}},
+    {"tool": "list_tasks", "args": {"status": "all"}}
+  ]
+}

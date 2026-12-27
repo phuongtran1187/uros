@@ -1,0 +1,304 @@
+[
+  {
+    "step": 0,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Cash.md",
+      "name": "Cash",
+      "currency": "VND",
+      "opening_balance": 0,
+      "archived": false
+    }
+  },
+  {
+    "step": 15,
+    "tool": "list_accounts",
+    "error": false,
+    "result": [
+      {
+        "path": "Finance/Accounts/Cash.md",
+        "name": "Cash",
+        "currency": "VND",
+        "opening_balance": 0,
+        "archived": false,
+        "balance": 0
+      },
+      {
+        "path": "Finance/Accounts/Ví tay.md",
+        "name": "Ví tay",
+        "currency": "VND",
+        "opening_balance": 50000,
+        "archived": false,
+        "balance": 150000
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "tool": "list_transactions",
+    "error": false,
+    "result": {
+      "total_matched": 1,
+      "transactions": [
+        {
+          "path": "Finance/Transactions/2026/11/crlf.md",
+          "date": "2026-11-11",
+          "kind": "income",
+          "amount": 100000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "category": "Bonus",
+          "account": "Ví tay",
+          "vnd": 100000
+        }
+      ],
+      "incomplete": [
+        {
+          "path": "Finance/Transactions/2026/11/broken.md",
+          "reason": "Invalid frontmatter: Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 1:\n\ndate: [2026-11-12\n\n^\n"
+        },
+        {
+          "path": "Finance/Transactions/2026/11/manual.md",
+          "reason": "kind must be expense or income"
+        },
+        {
+          "path": "Finance/Transactions/2026/11/no-amount.md",
+          "reason": "missing or invalid amount"
+        }
+      ]
+    }
+  },
+  {
+    "step": 17,
+    "tool": "finance_summary",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "transaction_count": 1,
+      "income_vnd": 100000,
+      "expense_vnd": 0,
+      "net_vnd": 100000,
+      "expense_by_category": [],
+      "income_by_category": [
+        {
+          "category": "Bonus",
+          "vnd": 100000
+        }
+      ],
+      "by_account": [
+        {
+          "account": "Ví tay",
+          "income_vnd": 100000,
+          "expense_vnd": 0,
+          "net_vnd": 100000
+        }
+      ],
+      "top_expenses": [],
+      "incomplete": [
+        {
+          "path": "Finance/Transactions/2026/11/broken.md",
+          "reason": "Invalid frontmatter: Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 1:\n\ndate: [2026-11-12\n\n^\n"
+        },
+        {
+          "path": "Finance/Transactions/2026/11/manual.md",
+          "reason": "kind must be expense or income"
+        },
+        {
+          "path": "Finance/Transactions/2026/11/no-amount.md",
+          "reason": "missing or invalid amount"
+        }
+      ]
+    }
+  },
+  {
+    "step": 18,
+    "tool": "list_transfers",
+    "error": false,
+    "result": {
+      "total_matched": 0,
+      "transfers": [],
+      "incomplete": [
+        {
+          "path": "Finance/Transfers/2026/11/manual.md",
+          "reason": "missing from_account or to_account"
+        }
+      ]
+    }
+  },
+  {
+    "step": 19,
+    "tool": "list_subscriptions",
+    "error": false,
+    "result": {
+      "date": "2026-11-29",
+      "active_count": 1,
+      "monthly_total_vnd": 79000,
+      "yearly_total_vnd": 948000,
+      "overdue": [],
+      "due_soon": [
+        {
+          "name": "YouTube",
+          "next_due": "2026-12-01",
+          "days_until_due": 2,
+          "amount": 79000,
+          "currency": "VND",
+          "account": "Cash"
+        }
+      ],
+      "subscriptions": [
+        {
+          "path": "Finance/Subscriptions/YouTube.md",
+          "name": "YouTube",
+          "amount": 79000,
+          "currency": "VND",
+          "cycle": "monthly",
+          "next_due": "2026-12-01",
+          "account": "Cash",
+          "category": "Entertainment",
+          "active": true,
+          "days_until_due": 2,
+          "monthly_vnd_estimate": 79000,
+          "yearly_vnd_estimate": 948000,
+          "paid_count": 0,
+          "paid_total_vnd": 0,
+          "last_paid": null
+        }
+      ],
+      "incomplete": [
+        {
+          "path": "Finance/Subscriptions/Spotify.md",
+          "reason": "missing or invalid next_due"
+        }
+      ]
+    }
+  },
+  {
+    "step": 20,
+    "tool": "habit_status",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-10-31",
+        "to": "2026-11-29"
+      },
+      "habits": [
+        {
+          "name": "Thiền",
+          "key": "habit-thien",
+          "current_streak": 2,
+          "longest_streak": 2,
+          "done_in_range": 2,
+          "days_in_range": 2,
+          "completion_percent": 100,
+          "done_today": true
+        }
+      ]
+    }
+  },
+  {
+    "step": 21,
+    "tool": "list_projects",
+    "error": false,
+    "result": [
+      {
+        "path": "Projects/Garden.md",
+        "name": "Garden",
+        "status": "paused",
+        "area": "Home",
+        "open_tasks": 1,
+        "done_tasks": 0
+      }
+    ]
+  },
+  {
+    "step": 22,
+    "tool": "list_tasks",
+    "error": false,
+    "result": [
+      {
+        "path": "Tasks/Typed.md",
+        "title": "Typed",
+        "status": "doing",
+        "priority": "high",
+        "due": "2026-11-30",
+        "project": "Garden"
+      },
+      {
+        "path": "Tasks/Bare.md",
+        "title": "Bare",
+        "status": "todo",
+        "priority": "med"
+      }
+    ]
+  },
+  {
+    "step": 23,
+    "tool": "today_overview",
+    "error": false,
+    "result": {
+      "date": "2026-11-29",
+      "tasks_overdue": [],
+      "tasks_due_today": [],
+      "habits_pending": [],
+      "habits_done": [
+        "Thiền"
+      ],
+      "subscriptions_due": [
+        {
+          "name": "YouTube",
+          "next_due": "2026-12-01",
+          "days_until_due": 2,
+          "amount": 79000,
+          "currency": "VND",
+          "account": "Cash"
+        }
+      ],
+      "month_to_date": {
+        "from": "2026-11-01",
+        "to": "2026-11-29",
+        "income_vnd": 100000,
+        "expense_vnd": 0,
+        "net_vnd": 100000
+      }
+    }
+  },
+  {
+    "step": 24,
+    "tool": "log_habit",
+    "error": false,
+    "result": {
+      "path": "Daily/2026/2026-11-29.md",
+      "date": "2026-11-29",
+      "done": true,
+      "habits": [
+        "Thiền"
+      ],
+      "created": true,
+      "changed": true
+    }
+  },
+  {
+    "step": 25,
+    "tool": "update_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/Typed.md",
+      "title": "Typed",
+      "status": "done",
+      "priority": "high",
+      "due": "2026-11-30",
+      "project": "Garden",
+      "done_at": "2026-11-29"
+    }
+  },
+  {
+    "step": 26,
+    "tool": "update_transaction",
+    "error": true,
+    "result": "kind is required (transaction has none)"
+  }
+]

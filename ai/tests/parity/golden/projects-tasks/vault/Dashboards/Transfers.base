@@ -1,0 +1,32 @@
+filters:
+  and:
+    - file.inFolder("Finance/Transfers")
+views:
+  - type: table
+    name: Recent
+    order:
+      - note.date
+      - note.from_account
+      - note.to_account
+      - note.amount
+      - note.currency
+      - note.to_amount
+      - note.memo
+    sort:
+      - property: note.date
+        direction: DESC
+  - type: table
+    name: By source account
+    groupBy:
+      property: note.from_account
+      direction: ASC
+    order:
+      - note.date
+      - note.to_account
+      - note.amount
+      - note.memo
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      note.amount: Sum

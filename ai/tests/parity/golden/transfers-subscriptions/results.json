@@ -1,0 +1,917 @@
+[
+  {
+    "step": 0,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/ACB Debit.md",
+      "name": "ACB Debit",
+      "currency": "VND",
+      "opening_balance": 10000000,
+      "archived": false
+    }
+  },
+  {
+    "step": 1,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/VIB Visa Credit.md",
+      "name": "VIB Visa Credit",
+      "currency": "VND",
+      "opening_balance": -3000000,
+      "archived": false
+    }
+  },
+  {
+    "step": 2,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Wise EUR.md",
+      "name": "Wise EUR",
+      "currency": "EUR",
+      "opening_balance": 0,
+      "archived": false
+    }
+  },
+  {
+    "step": 3,
+    "tool": "add_transfer",
+    "error": false,
+    "result": {
+      "path": "Finance/Transfers/2026/11/2026-11-29-143205-tra-the-vib.md",
+      "date": "2026-11-29",
+      "from": "ACB Debit",
+      "to": "VIB Visa Credit",
+      "amount": 2000000,
+      "currency": "VND",
+      "memo": "Trả thẻ VIB"
+    }
+  },
+  {
+    "step": 4,
+    "tool": "add_transfer",
+    "error": false,
+    "result": {
+      "path": "Finance/Transfers/2026/11/2026-11-20-143205-acb-debit-to-wise-eur.md",
+      "date": "2026-11-20",
+      "from": "ACB Debit",
+      "to": "Wise EUR",
+      "amount": 2600000,
+      "currency": "VND",
+      "to_amount": 92.56
+    }
+  },
+  {
+    "step": 5,
+    "tool": "add_transfer",
+    "error": true,
+    "result": "ACB Debit is VND but Wise EUR is EUR: pass to_amount (how much EUR arrived)."
+  },
+  {
+    "step": 6,
+    "tool": "add_transfer",
+    "error": true,
+    "result": "Both accounts are VND; to_amount is only for cross-currency transfers."
+  },
+  {
+    "step": 7,
+    "tool": "add_transfer",
+    "error": true,
+    "result": "from and to must be different accounts"
+  },
+  {
+    "step": 8,
+    "tool": "add_transfer",
+    "error": true,
+    "result": "date must be YYYY-MM-DD, got \"tomorrow\""
+  },
+  {
+    "step": 9,
+    "tool": "list_transfers",
+    "error": false,
+    "result": {
+      "total_matched": 2,
+      "transfers": [
+        {
+          "path": "Finance/Transfers/2026/11/2026-11-29-143205-tra-the-vib.md",
+          "date": "2026-11-29",
+          "from": "ACB Debit",
+          "to": "VIB Visa Credit",
+          "amount": 2000000,
+          "currency": "VND",
+          "memo": "Trả thẻ VIB"
+        },
+        {
+          "path": "Finance/Transfers/2026/11/2026-11-20-143205-acb-debit-to-wise-eur.md",
+          "date": "2026-11-20",
+          "from": "ACB Debit",
+          "to": "Wise EUR",
+          "amount": 2600000,
+          "currency": "VND",
+          "to_amount": 92.56
+        }
+      ]
+    }
+  },
+  {
+    "step": 10,
+    "tool": "list_transfers",
+    "error": false,
+    "result": {
+      "total_matched": 1,
+      "transfers": [
+        {
+          "path": "Finance/Transfers/2026/11/2026-11-20-143205-acb-debit-to-wise-eur.md",
+          "date": "2026-11-20",
+          "from": "ACB Debit",
+          "to": "Wise EUR",
+          "amount": 2600000,
+          "currency": "VND",
+          "to_amount": 92.56
+        }
+      ]
+    }
+  },
+  {
+    "step": 11,
+    "tool": "list_accounts",
+    "error": false,
+    "result": [
+      {
+        "path": "Finance/Accounts/ACB Debit.md",
+        "name": "ACB Debit",
+        "currency": "VND",
+        "opening_balance": 10000000,
+        "archived": false,
+        "balance": 5400000
+      },
+      {
+        "path": "Finance/Accounts/VIB Visa Credit.md",
+        "name": "VIB Visa Credit",
+        "currency": "VND",
+        "opening_balance": -3000000,
+        "archived": false,
+        "balance": -1000000
+      },
+      {
+        "path": "Finance/Accounts/Wise EUR.md",
+        "name": "Wise EUR",
+        "currency": "EUR",
+        "opening_balance": 0,
+        "archived": false,
+        "balance": 92.56
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "tool": "update_account",
+    "error": true,
+    "result": "ACB Debit already has 2 transaction(s)/transfer(s) in VND; changing currency would corrupt its balance. Archive it and add a new account instead."
+  },
+  {
+    "step": 13,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/FPT Play.md",
+      "name": "FPT Play",
+      "amount": 130000,
+      "currency": "VND",
+      "cycle": "monthly",
+      "next_due": "2027-01-31",
+      "account": "ACB Debit",
+      "category": "Entertainment",
+      "active": true,
+      "started": "2026-10-31",
+      "monthly_vnd_estimate": 130000,
+      "yearly_vnd_estimate": 1560000
+    }
+  },
+  {
+    "step": 14,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/Claude.md",
+      "name": "Claude",
+      "amount": 20,
+      "currency": "USD",
+      "cycle": "monthly",
+      "next_due": "2026-11-30",
+      "account": "VIB Visa Credit",
+      "category": "Bills",
+      "active": true,
+      "monthly_vnd_estimate": 500000,
+      "yearly_vnd_estimate": 6000000,
+      "fx_rate": 25000,
+      "fx_source": "stub 2026-11-29"
+    }
+  },
+  {
+    "step": 15,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/Ăn sáng.md",
+      "name": "Ăn sáng",
+      "amount": 30000,
+      "currency": "VND",
+      "cycle": "quarterly",
+      "next_due": "2026-12-01",
+      "account": "ACB Debit",
+      "category": "Food",
+      "active": true,
+      "monthly_vnd_estimate": 10000,
+      "yearly_vnd_estimate": 120000
+    }
+  },
+  {
+    "step": 16,
+    "tool": "add_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/iCloud.md",
+      "name": "iCloud",
+      "amount": 1200000,
+      "currency": "VND",
+      "cycle": "yearly",
+      "next_due": "2027-02-28",
+      "account": "ACB Debit",
+      "category": "Bills",
+      "active": true,
+      "started": "2024-02-29",
+      "monthly_vnd_estimate": 100000,
+      "yearly_vnd_estimate": 1200000
+    }
+  },
+  {
+    "step": 17,
+    "tool": "add_subscription",
+    "error": true,
+    "result": "Subscription \"fpt play\" already exists"
+  },
+  {
+    "step": 18,
+    "tool": "add_subscription",
+    "error": true,
+    "result": "next_due must be YYYY-MM-DD, got \"31/12/2026\""
+  },
+  {
+    "step": 19,
+    "tool": "list_subscriptions",
+    "error": false,
+    "result": {
+      "date": "2026-11-29",
+      "active_count": 4,
+      "monthly_total_vnd": 740000,
+      "yearly_total_vnd": 8880000,
+      "overdue": [],
+      "due_soon": [
+        {
+          "name": "Claude",
+          "next_due": "2026-11-30",
+          "days_until_due": 1,
+          "amount": 20,
+          "currency": "USD",
+          "account": "VIB Visa Credit"
+        },
+        {
+          "name": "Ăn sáng",
+          "next_due": "2026-12-01",
+          "days_until_due": 2,
+          "amount": 30000,
+          "currency": "VND",
+          "account": "ACB Debit"
+        }
+      ],
+      "subscriptions": [
+        {
+          "path": "Finance/Subscriptions/Claude.md",
+          "name": "Claude",
+          "amount": 20,
+          "currency": "USD",
+          "cycle": "monthly",
+          "next_due": "2026-11-30",
+          "account": "VIB Visa Credit",
+          "category": "Bills",
+          "active": true,
+          "days_until_due": 1,
+          "monthly_vnd_estimate": 500000,
+          "yearly_vnd_estimate": 6000000,
+          "fx_rate": 25000,
+          "fx_source": "stub 2026-11-29",
+          "paid_count": 0,
+          "paid_total_vnd": 0,
+          "last_paid": null
+        },
+        {
+          "path": "Finance/Subscriptions/Ăn sáng.md",
+          "name": "Ăn sáng",
+          "amount": 30000,
+          "currency": "VND",
+          "cycle": "quarterly",
+          "next_due": "2026-12-01",
+          "account": "ACB Debit",
+          "category": "Food",
+          "active": true,
+          "days_until_due": 2,
+          "monthly_vnd_estimate": 10000,
+          "yearly_vnd_estimate": 120000,
+          "paid_count": 0,
+          "paid_total_vnd": 0,
+          "last_paid": null
+        },
+        {
+          "path": "Finance/Subscriptions/FPT Play.md",
+          "name": "FPT Play",
+          "amount": 130000,
+          "currency": "VND",
+          "cycle": "monthly",
+          "next_due": "2027-01-31",
+          "account": "ACB Debit",
+          "category": "Entertainment",
+          "active": true,
+          "started": "2026-10-31",
+          "days_until_due": 63,
+          "monthly_vnd_estimate": 130000,
+          "yearly_vnd_estimate": 1560000,
+          "paid_count": 0,
+          "paid_total_vnd": 0,
+          "last_paid": null
+        },
+        {
+          "path": "Finance/Subscriptions/iCloud.md",
+          "name": "iCloud",
+          "amount": 1200000,
+          "currency": "VND",
+          "cycle": "yearly",
+          "next_due": "2027-02-28",
+          "account": "ACB Debit",
+          "category": "Bills",
+          "active": true,
+          "started": "2024-02-29",
+          "days_until_due": 91,
+          "monthly_vnd_estimate": 100000,
+          "yearly_vnd_estimate": 1200000,
+          "paid_count": 0,
+          "paid_total_vnd": 0,
+          "last_paid": null
+        }
+      ]
+    }
+  },
+  {
+    "step": 20,
+    "tool": "record_subscription_payment",
+    "error": false,
+    "result": {
+      "transaction": {
+        "path": "Finance/Transactions/2026/11/2026-11-29-143205-subscription-claude.md",
+        "date": "2026-11-29",
+        "kind": "expense",
+        "amount": 20,
+        "currency": "USD",
+        "fx_rate": 25000,
+        "fx_source": "stub 2026-11-29",
+        "category": "Bills",
+        "account": "VIB Visa Credit",
+        "memo": "Subscription Claude",
+        "subscription": "Claude",
+        "vnd": 500000
+      },
+      "subscription": "Claude",
+      "previous_next_due": "2026-11-30",
+      "next_due": "2026-12-30"
+    }
+  },
+  {
+    "step": 21,
+    "tool": "record_subscription_payment",
+    "error": false,
+    "result": {
+      "transaction": {
+        "path": "Finance/Transactions/2026/11/2026-11-30-143205-subscription-claude.md",
+        "date": "2026-11-30",
+        "kind": "expense",
+        "amount": 20,
+        "currency": "USD",
+        "fx_rate": 25000,
+        "fx_source": "stub 2026-11-30",
+        "category": "Bills",
+        "account": "VIB Visa Credit",
+        "memo": "Subscription Claude",
+        "subscription": "Claude",
+        "vnd": 500000
+      },
+      "subscription": "Claude",
+      "previous_next_due": "2026-12-30",
+      "next_due": "2027-01-30",
+      "warnings": [
+        "next_due was 2026-12-30, a full cycle after 2026-11-30: this period may already be paid. Check list_transactions with subscription \"Claude\"."
+      ]
+    }
+  },
+  {
+    "step": 23,
+    "tool": "record_subscription_payment",
+    "error": false,
+    "result": {
+      "transaction": {
+        "path": "Finance/Transactions/2027/01/2027-01-31-080000-subscription-fpt-play.md",
+        "date": "2027-01-31",
+        "kind": "expense",
+        "amount": 130000,
+        "currency": "VND",
+        "fx_rate": 1,
+        "fx_source": "base",
+        "category": "Entertainment",
+        "account": "ACB Debit",
+        "memo": "Subscription FPT Play",
+        "subscription": "FPT Play",
+        "vnd": 130000
+      },
+      "subscription": "FPT Play",
+      "previous_next_due": "2027-01-31",
+      "next_due": "2027-02-28"
+    }
+  },
+  {
+    "step": 25,
+    "tool": "record_subscription_payment",
+    "error": false,
+    "result": {
+      "transaction": {
+        "path": "Finance/Transactions/2027/02/2027-02-28-080000-subscription-fpt-play.md",
+        "date": "2027-02-28",
+        "kind": "expense",
+        "amount": 130000,
+        "currency": "VND",
+        "fx_rate": 1,
+        "fx_source": "base",
+        "category": "Entertainment",
+        "account": "ACB Debit",
+        "memo": "Subscription FPT Play",
+        "subscription": "FPT Play",
+        "vnd": 130000
+      },
+      "subscription": "FPT Play",
+      "previous_next_due": "2027-02-28",
+      "next_due": "2027-03-31"
+    }
+  },
+  {
+    "step": 26,
+    "tool": "record_subscription_payment",
+    "error": false,
+    "result": {
+      "transaction": {
+        "path": "Finance/Transactions/2027/02/2027-02-28-080000-gia-moi.md",
+        "date": "2027-02-28",
+        "kind": "expense",
+        "amount": 150000,
+        "currency": "VND",
+        "fx_rate": 1,
+        "fx_source": "base",
+        "category": "Entertainment",
+        "account": "ACB Debit",
+        "memo": "Giá mới",
+        "subscription": "FPT Play",
+        "vnd": 150000
+      },
+      "subscription": "FPT Play",
+      "previous_next_due": "2027-03-31",
+      "next_due": "2027-03-31",
+      "warnings": [
+        "A payment for FPT Play on 2027-02-28 already exists; delete one with delete_transaction if it is a duplicate.",
+        "next_due was 2027-03-31, a full cycle after 2027-02-28: this period may already be paid. Check list_transactions with subscription \"FPT Play\"."
+      ]
+    }
+  },
+  {
+    "step": 27,
+    "tool": "record_subscription_payment",
+    "error": true,
+    "result": "FPT Play is billed in VND; pass amount together with currency USD."
+  },
+  {
+    "step": 28,
+    "tool": "record_subscription_payment",
+    "error": false,
+    "result": {
+      "transaction": {
+        "path": "Finance/Transactions/2027/02/2027-02-28-080000-subscription-icloud.md",
+        "date": "2027-02-28",
+        "kind": "expense",
+        "amount": 1200000,
+        "currency": "VND",
+        "fx_rate": 1,
+        "fx_source": "base",
+        "category": "Bills",
+        "account": "ACB Debit",
+        "memo": "Subscription iCloud",
+        "subscription": "iCloud",
+        "vnd": 1200000
+      },
+      "subscription": "iCloud",
+      "previous_next_due": "2027-02-28",
+      "next_due": "2028-02-29"
+    }
+  },
+  {
+    "step": 29,
+    "tool": "record_subscription_payment",
+    "error": true,
+    "result": "Unknown subscription \"Netflix\". Valid: Claude, FPT Play, iCloud, Ăn sáng. Create one with add_subscription."
+  },
+  {
+    "step": 30,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/12/2026-12-01-080000-food.md",
+      "date": "2026-12-01",
+      "kind": "expense",
+      "amount": 30000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Food",
+      "account": "ACB Debit",
+      "subscription": "Ăn sáng",
+      "vnd": 30000
+    }
+  },
+  {
+    "step": 31,
+    "tool": "add_transaction",
+    "error": true,
+    "result": "Only expenses can be linked to a subscription"
+  },
+  {
+    "step": 32,
+    "tool": "update_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/Ăn sáng.md",
+      "name": "Ăn sáng",
+      "amount": 35000,
+      "currency": "VND",
+      "cycle": "monthly",
+      "next_due": "2027-03-05",
+      "account": "ACB Debit",
+      "category": "Food",
+      "active": true
+    }
+  },
+  {
+    "step": 33,
+    "tool": "update_subscription",
+    "error": true,
+    "result": "cancelled_at only applies to a cancelled subscription; pass active: false with it"
+  },
+  {
+    "step": 34,
+    "tool": "update_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/iCloud.md",
+      "name": "iCloud",
+      "amount": 1200000,
+      "currency": "VND",
+      "cycle": "yearly",
+      "next_due": "2028-02-29",
+      "account": "ACB Debit",
+      "category": "Bills",
+      "active": false,
+      "started": "2024-02-29",
+      "cancelled_at": "2027-02-28"
+    }
+  },
+  {
+    "step": 35,
+    "tool": "update_subscription",
+    "error": false,
+    "result": {
+      "path": "Finance/Subscriptions/iCloud.md",
+      "name": "iCloud",
+      "amount": 1200000,
+      "currency": "VND",
+      "cycle": "yearly",
+      "next_due": "2028-02-29",
+      "account": "ACB Debit",
+      "category": "Bills",
+      "active": false,
+      "started": "2024-02-29",
+      "cancelled_at": "2027-02-10"
+    }
+  },
+  {
+    "step": 36,
+    "tool": "record_subscription_payment",
+    "error": true,
+    "result": "Subscription \"iCloud\" is cancelled. Reactivate it with update_subscription (active: true) first."
+  },
+  {
+    "step": 37,
+    "tool": "list_subscriptions",
+    "error": false,
+    "result": {
+      "date": "2027-02-28",
+      "active_count": 3,
+      "monthly_total_vnd": 665000,
+      "yearly_total_vnd": 7980000,
+      "overdue": [
+        {
+          "name": "Claude",
+          "next_due": "2027-01-30",
+          "days_until_due": -29,
+          "amount": 20,
+          "currency": "USD",
+          "account": "VIB Visa Credit"
+        }
+      ],
+      "due_soon": [
+        {
+          "name": "Ăn sáng",
+          "next_due": "2027-03-05",
+          "days_until_due": 5,
+          "amount": 35000,
+          "currency": "VND",
+          "account": "ACB Debit"
+        }
+      ],
+      "subscriptions": [
+        {
+          "path": "Finance/Subscriptions/Claude.md",
+          "name": "Claude",
+          "amount": 20,
+          "currency": "USD",
+          "cycle": "monthly",
+          "next_due": "2027-01-30",
+          "account": "VIB Visa Credit",
+          "category": "Bills",
+          "active": true,
+          "days_until_due": -29,
+          "monthly_vnd_estimate": 500000,
+          "yearly_vnd_estimate": 6000000,
+          "fx_rate": 25000,
+          "fx_source": "last payment 2026-11-30",
+          "paid_count": 2,
+          "paid_total_vnd": 1000000,
+          "last_paid": "2026-11-30"
+        },
+        {
+          "path": "Finance/Subscriptions/Ăn sáng.md",
+          "name": "Ăn sáng",
+          "amount": 35000,
+          "currency": "VND",
+          "cycle": "monthly",
+          "next_due": "2027-03-05",
+          "account": "ACB Debit",
+          "category": "Food",
+          "active": true,
+          "days_until_due": 5,
+          "monthly_vnd_estimate": 35000,
+          "yearly_vnd_estimate": 420000,
+          "paid_count": 1,
+          "paid_total_vnd": 30000,
+          "last_paid": "2026-12-01"
+        },
+        {
+          "path": "Finance/Subscriptions/FPT Play.md",
+          "name": "FPT Play",
+          "amount": 130000,
+          "currency": "VND",
+          "cycle": "monthly",
+          "next_due": "2027-03-31",
+          "account": "ACB Debit",
+          "category": "Entertainment",
+          "active": true,
+          "started": "2026-10-31",
+          "days_until_due": 31,
+          "monthly_vnd_estimate": 130000,
+          "yearly_vnd_estimate": 1560000,
+          "paid_count": 3,
+          "paid_total_vnd": 410000,
+          "last_paid": "2027-02-28"
+        },
+        {
+          "path": "Finance/Subscriptions/iCloud.md",
+          "name": "iCloud",
+          "amount": 1200000,
+          "currency": "VND",
+          "cycle": "yearly",
+          "next_due": "2028-02-29",
+          "account": "ACB Debit",
+          "category": "Bills",
+          "active": false,
+          "started": "2024-02-29",
+          "cancelled_at": "2027-02-10",
+          "monthly_vnd_estimate": 100000,
+          "yearly_vnd_estimate": 1200000,
+          "paid_count": 1,
+          "paid_total_vnd": 1200000,
+          "last_paid": "2027-02-28"
+        }
+      ]
+    }
+  },
+  {
+    "step": 38,
+    "tool": "list_transactions",
+    "error": false,
+    "result": {
+      "total_matched": 3,
+      "transactions": [
+        {
+          "path": "Finance/Transactions/2027/02/2027-02-28-080000-subscription-fpt-play.md",
+          "date": "2027-02-28",
+          "kind": "expense",
+          "amount": 130000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Entertainment",
+          "account": "ACB Debit",
+          "memo": "Subscription FPT Play",
+          "subscription": "FPT Play",
+          "vnd": 130000
+        },
+        {
+          "path": "Finance/Transactions/2027/02/2027-02-28-080000-gia-moi.md",
+          "date": "2027-02-28",
+          "kind": "expense",
+          "amount": 150000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Entertainment",
+          "account": "ACB Debit",
+          "memo": "Giá mới",
+          "subscription": "FPT Play",
+          "vnd": 150000
+        },
+        {
+          "path": "Finance/Transactions/2027/01/2027-01-31-080000-subscription-fpt-play.md",
+          "date": "2027-01-31",
+          "kind": "expense",
+          "amount": 130000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Entertainment",
+          "account": "ACB Debit",
+          "memo": "Subscription FPT Play",
+          "subscription": "FPT Play",
+          "vnd": 130000
+        }
+      ]
+    }
+  },
+  {
+    "step": 39,
+    "tool": "update_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/VIB Visa Credit.md",
+      "name": "VIB Visa Credit",
+      "currency": "VND",
+      "opening_balance": -3000000,
+      "archived": true
+    }
+  },
+  {
+    "step": 40,
+    "tool": "add_transfer",
+    "error": true,
+    "result": "Account \"VIB Visa Credit\" is archived. Unarchive it with update_account first."
+  },
+  {
+    "step": 41,
+    "tool": "delete_transfer",
+    "error": false,
+    "result": {
+      "trashed_to": ".trash/2026-11-29-143205-tra-the-vib.md"
+    }
+  },
+  {
+    "step": 42,
+    "tool": "delete_transfer",
+    "error": true,
+    "result": "Not a transfer path: Finance/Transactions/x.md"
+  },
+  {
+    "step": 43,
+    "tool": "list_accounts",
+    "error": false,
+    "result": [
+      {
+        "path": "Finance/Accounts/ACB Debit.md",
+        "name": "ACB Debit",
+        "currency": "VND",
+        "opening_balance": 10000000,
+        "archived": false,
+        "balance": 5760000
+      },
+      {
+        "path": "Finance/Accounts/VIB Visa Credit.md",
+        "name": "VIB Visa Credit",
+        "currency": "VND",
+        "opening_balance": -3000000,
+        "archived": true,
+        "balance": -4000000
+      },
+      {
+        "path": "Finance/Accounts/Wise EUR.md",
+        "name": "Wise EUR",
+        "currency": "EUR",
+        "opening_balance": 0,
+        "archived": false,
+        "balance": 92.56
+      }
+    ]
+  },
+  {
+    "step": 44,
+    "tool": "finance_summary",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2027-02-01",
+        "to": "2027-02-28"
+      },
+      "transaction_count": 3,
+      "income_vnd": 0,
+      "expense_vnd": 1480000,
+      "net_vnd": -1480000,
+      "expense_by_category": [
+        {
+          "category": "Bills",
+          "vnd": 1200000,
+          "percent": 81.1
+        },
+        {
+          "category": "Entertainment",
+          "vnd": 280000,
+          "percent": 18.9
+        }
+      ],
+      "income_by_category": [],
+      "by_account": [
+        {
+          "account": "ACB Debit",
+          "income_vnd": 0,
+          "expense_vnd": 1480000,
+          "net_vnd": -1480000
+        }
+      ],
+      "top_expenses": [
+        {
+          "path": "Finance/Transactions/2027/02/2027-02-28-080000-subscription-icloud.md",
+          "date": "2027-02-28",
+          "kind": "expense",
+          "amount": 1200000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Bills",
+          "account": "ACB Debit",
+          "memo": "Subscription iCloud",
+          "subscription": "iCloud",
+          "vnd": 1200000
+        },
+        {
+          "path": "Finance/Transactions/2027/02/2027-02-28-080000-gia-moi.md",
+          "date": "2027-02-28",
+          "kind": "expense",
+          "amount": 150000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Entertainment",
+          "account": "ACB Debit",
+          "memo": "Giá mới",
+          "subscription": "FPT Play",
+          "vnd": 150000
+        },
+        {
+          "path": "Finance/Transactions/2027/02/2027-02-28-080000-subscription-fpt-play.md",
+          "date": "2027-02-28",
+          "kind": "expense",
+          "amount": 130000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Entertainment",
+          "account": "ACB Debit",
+          "memo": "Subscription FPT Play",
+          "subscription": "FPT Play",
+          "vnd": 130000
+        }
+      ]
+    }
+  }
+]

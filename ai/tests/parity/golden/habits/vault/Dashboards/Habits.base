@@ -1,0 +1,29 @@
+# my dashboard
+views:
+  - type: table
+    name: Last 30 days
+    filters:
+      and:
+        - file.inFolder("Daily")
+        - 'note.date >= today() - "30d"'
+    order:
+      - note.date
+      - note.habit-learn-english
+      - note.habit-doc-sach
+      - note.habit-exercise
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      note.habit-learn-english: Checked
+      note.habit-doc-sach: Checked
+      note.habit-exercise: Checked
+  - type: table
+    name: Habits
+    filters:
+      and:
+        - file.inFolder("Habits")
+    order:
+      - file.name
+      - note.active
+      - note.created

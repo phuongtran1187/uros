@@ -1,0 +1,21 @@
+views:
+  - type: table
+    name: Last 30 days
+    filters:
+      and:
+        - file.inFolder("Daily")
+        - 'note.date >= today() - "30d"'
+    order:
+      - note.date
+    sort:
+      - property: note.date
+        direction: DESC
+  - type: table
+    name: Habits
+    filters:
+      and:
+        - file.inFolder("Habits")
+    order:
+      - file.name
+      - note.active
+      - note.created

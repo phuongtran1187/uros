@@ -1,0 +1,804 @@
+[
+  {
+    "step": 0,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Cash.md",
+      "name": "Cash",
+      "currency": "VND",
+      "opening_balance": 0,
+      "archived": false
+    }
+  },
+  {
+    "step": 1,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Ví Momo.md",
+      "name": "Ví Momo",
+      "currency": "VND",
+      "opening_balance": 150000,
+      "archived": false
+    }
+  },
+  {
+    "step": 2,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Wise USD.md",
+      "name": "Wise USD",
+      "currency": "USD",
+      "opening_balance": 0,
+      "archived": false
+    }
+  },
+  {
+    "step": 3,
+    "tool": "add_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Vietcombank.md",
+      "name": "Vietcombank",
+      "currency": "VND",
+      "opening_balance": 5000000,
+      "archived": false
+    }
+  },
+  {
+    "step": 4,
+    "tool": "add_account",
+    "error": true,
+    "result": "Account \"cash\" already exists"
+  },
+  {
+    "step": 5,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+      "date": "2026-11-29",
+      "kind": "expense",
+      "amount": 85000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Food",
+      "account": "Cash",
+      "memo": "Phở bò",
+      "vnd": 85000
+    }
+  },
+  {
+    "step": 6,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+      "date": "2026-11-29",
+      "kind": "expense",
+      "amount": 12.5,
+      "currency": "USD",
+      "fx_rate": 25000,
+      "fx_source": "stub 2026-11-29",
+      "category": "Shopping",
+      "account": "Wise USD",
+      "memo": "Amazon Kindle book",
+      "vnd": 312500
+    }
+  },
+  {
+    "step": 7,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-15-143205-entertainment.md",
+      "date": "2026-11-15",
+      "kind": "expense",
+      "amount": 10,
+      "currency": "USD",
+      "fx_rate": 26000.5,
+      "fx_source": "manual",
+      "category": "Entertainment",
+      "account": "Cash",
+      "vnd": 260005
+    }
+  },
+  {
+    "step": 8,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-01-143205-luong-thang-11.md",
+      "date": "2026-11-01",
+      "kind": "income",
+      "amount": 20000000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Salary",
+      "account": "Vietcombank",
+      "memo": "Lương tháng 11",
+      "vnd": 20000000
+    }
+  },
+  {
+    "step": 9,
+    "tool": "add_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/10/2026-10-31-143205-grab.md",
+      "date": "2026-10-31",
+      "kind": "expense",
+      "amount": 1235,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Transport",
+      "account": "Ví Momo",
+      "memo": "Grab",
+      "vnd": 1235
+    }
+  },
+  {
+    "step": 10,
+    "tool": "add_transaction",
+    "error": true,
+    "result": "Unknown expense category \"Nope\". Valid: Food, Transport, Housing, Bills, Shopping, Health, Entertainment, Education, Gifts, Other. Add categories in System/Config.md."
+  },
+  {
+    "step": 11,
+    "tool": "add_transaction",
+    "error": true,
+    "result": "Unknown account \"Momo\". Valid: Cash, Vietcombank, Ví Momo, Wise USD. Create one with add_account."
+  },
+  {
+    "step": 12,
+    "tool": "add_transaction",
+    "error": true,
+    "result": "Unknown income category \"Food\". Valid: Salary, Freelance, Bonus, Investment, Other. Add categories in System/Config.md."
+  },
+  {
+    "step": 13,
+    "tool": "add_transaction",
+    "error": true,
+    "result": "date must be YYYY-MM-DD, got \"29/11/2026\""
+  },
+  {
+    "step": 14,
+    "tool": "list_transactions",
+    "error": false,
+    "result": {
+      "total_matched": 5,
+      "transactions": [
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 85000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Food",
+          "account": "Cash",
+          "memo": "Phở bò",
+          "vnd": 85000
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 12.5,
+          "currency": "USD",
+          "fx_rate": 25000,
+          "fx_source": "stub 2026-11-29",
+          "category": "Shopping",
+          "account": "Wise USD",
+          "memo": "Amazon Kindle book",
+          "vnd": 312500
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-15-143205-entertainment.md",
+          "date": "2026-11-15",
+          "kind": "expense",
+          "amount": 10,
+          "currency": "USD",
+          "fx_rate": 26000.5,
+          "fx_source": "manual",
+          "category": "Entertainment",
+          "account": "Cash",
+          "vnd": 260005
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-01-143205-luong-thang-11.md",
+          "date": "2026-11-01",
+          "kind": "income",
+          "amount": 20000000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Salary",
+          "account": "Vietcombank",
+          "memo": "Lương tháng 11",
+          "vnd": 20000000
+        },
+        {
+          "path": "Finance/Transactions/2026/10/2026-10-31-143205-grab.md",
+          "date": "2026-10-31",
+          "kind": "expense",
+          "amount": 1235,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Transport",
+          "account": "Ví Momo",
+          "memo": "Grab",
+          "vnd": 1235
+        }
+      ]
+    }
+  },
+  {
+    "step": 15,
+    "tool": "list_transactions",
+    "error": false,
+    "result": {
+      "total_matched": 3,
+      "transactions": [
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 85000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Food",
+          "account": "Cash",
+          "memo": "Phở bò",
+          "vnd": 85000
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 12.5,
+          "currency": "USD",
+          "fx_rate": 25000,
+          "fx_source": "stub 2026-11-29",
+          "category": "Shopping",
+          "account": "Wise USD",
+          "memo": "Amazon Kindle book",
+          "vnd": 312500
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-15-143205-entertainment.md",
+          "date": "2026-11-15",
+          "kind": "expense",
+          "amount": 10,
+          "currency": "USD",
+          "fx_rate": 26000.5,
+          "fx_source": "manual",
+          "category": "Entertainment",
+          "account": "Cash",
+          "vnd": 260005
+        }
+      ]
+    }
+  },
+  {
+    "step": 16,
+    "tool": "list_transactions",
+    "error": false,
+    "result": {
+      "total_matched": 1,
+      "transactions": [
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 85000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Food",
+          "account": "Cash",
+          "memo": "Phở bò",
+          "vnd": 85000
+        }
+      ]
+    }
+  },
+  {
+    "step": 17,
+    "tool": "update_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+      "date": "2026-11-28",
+      "kind": "expense",
+      "amount": 90000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Food",
+      "account": "Cash",
+      "memo": "Phở gà",
+      "vnd": 90000
+    }
+  },
+  {
+    "step": 18,
+    "tool": "update_transaction",
+    "error": false,
+    "result": {
+      "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+      "date": "2026-11-29",
+      "kind": "expense",
+      "amount": 300000,
+      "currency": "VND",
+      "fx_rate": 1,
+      "fx_source": "base",
+      "category": "Shopping",
+      "account": "Wise USD",
+      "memo": "Amazon Kindle book",
+      "vnd": 300000
+    }
+  },
+  {
+    "step": 19,
+    "tool": "update_transaction",
+    "error": true,
+    "result": "Not a transaction path: System/Config.md"
+  },
+  {
+    "step": 20,
+    "tool": "update_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Cash.md",
+      "name": "Cash",
+      "currency": "VND",
+      "opening_balance": 200000,
+      "archived": false
+    }
+  },
+  {
+    "step": 21,
+    "tool": "update_account",
+    "error": true,
+    "result": "Wise USD already has 1 transaction(s)/transfer(s) in USD; changing currency would corrupt its balance. Archive it and add a new account instead."
+  },
+  {
+    "step": 22,
+    "tool": "update_account",
+    "error": true,
+    "result": "Unknown account \"Nope\". Valid: Cash, Vietcombank, Ví Momo, Wise USD. Renaming isn't supported: archive it and add a new one."
+  },
+  {
+    "step": 23,
+    "tool": "update_account",
+    "error": false,
+    "result": {
+      "path": "Finance/Accounts/Ví Momo.md",
+      "name": "Ví Momo",
+      "currency": "VND",
+      "opening_balance": 150000,
+      "archived": true
+    }
+  },
+  {
+    "step": 24,
+    "tool": "add_transaction",
+    "error": true,
+    "result": "Account \"Ví Momo\" is archived. Unarchive it with update_account first."
+  },
+  {
+    "step": 25,
+    "tool": "list_accounts",
+    "error": false,
+    "result": [
+      {
+        "path": "Finance/Accounts/Cash.md",
+        "name": "Cash",
+        "currency": "VND",
+        "opening_balance": 200000,
+        "archived": false,
+        "balance": -150005
+      },
+      {
+        "path": "Finance/Accounts/Vietcombank.md",
+        "name": "Vietcombank",
+        "currency": "VND",
+        "opening_balance": 5000000,
+        "archived": false,
+        "balance": 25000000
+      },
+      {
+        "path": "Finance/Accounts/Wise USD.md",
+        "name": "Wise USD",
+        "currency": "USD",
+        "opening_balance": 0,
+        "archived": false,
+        "balance": 0,
+        "excluded_other_currency_transactions": 1
+      }
+    ]
+  },
+  {
+    "step": 26,
+    "tool": "list_accounts",
+    "error": false,
+    "result": [
+      {
+        "path": "Finance/Accounts/Cash.md",
+        "name": "Cash",
+        "currency": "VND",
+        "opening_balance": 200000,
+        "archived": false,
+        "balance": -150005
+      },
+      {
+        "path": "Finance/Accounts/Vietcombank.md",
+        "name": "Vietcombank",
+        "currency": "VND",
+        "opening_balance": 5000000,
+        "archived": false,
+        "balance": 25000000
+      },
+      {
+        "path": "Finance/Accounts/Ví Momo.md",
+        "name": "Ví Momo",
+        "currency": "VND",
+        "opening_balance": 150000,
+        "archived": true,
+        "balance": 148765
+      },
+      {
+        "path": "Finance/Accounts/Wise USD.md",
+        "name": "Wise USD",
+        "currency": "USD",
+        "opening_balance": 0,
+        "archived": false,
+        "balance": 0,
+        "excluded_other_currency_transactions": 1
+      }
+    ]
+  },
+  {
+    "step": 27,
+    "tool": "finance_summary",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "transaction_count": 4,
+      "income_vnd": 20000000,
+      "expense_vnd": 650005,
+      "net_vnd": 19349995,
+      "expense_by_category": [
+        {
+          "category": "Shopping",
+          "vnd": 300000,
+          "percent": 46.2
+        },
+        {
+          "category": "Entertainment",
+          "vnd": 260005,
+          "percent": 40
+        },
+        {
+          "category": "Food",
+          "vnd": 90000,
+          "percent": 13.8
+        }
+      ],
+      "income_by_category": [
+        {
+          "category": "Salary",
+          "vnd": 20000000
+        }
+      ],
+      "by_account": [
+        {
+          "account": "Wise USD",
+          "income_vnd": 0,
+          "expense_vnd": 300000,
+          "net_vnd": -300000
+        },
+        {
+          "account": "Cash",
+          "income_vnd": 0,
+          "expense_vnd": 350005,
+          "net_vnd": -350005
+        },
+        {
+          "account": "Vietcombank",
+          "income_vnd": 20000000,
+          "expense_vnd": 0,
+          "net_vnd": 20000000
+        }
+      ],
+      "top_expenses": [
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 300000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Shopping",
+          "account": "Wise USD",
+          "memo": "Amazon Kindle book",
+          "vnd": 300000
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-15-143205-entertainment.md",
+          "date": "2026-11-15",
+          "kind": "expense",
+          "amount": 10,
+          "currency": "USD",
+          "fx_rate": 26000.5,
+          "fx_source": "manual",
+          "category": "Entertainment",
+          "account": "Cash",
+          "vnd": 260005
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+          "date": "2026-11-28",
+          "kind": "expense",
+          "amount": 90000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Food",
+          "account": "Cash",
+          "memo": "Phở gà",
+          "vnd": 90000
+        }
+      ]
+    }
+  },
+  {
+    "step": 28,
+    "tool": "finance_summary",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-10-01",
+        "to": "2026-10-31"
+      },
+      "transaction_count": 1,
+      "income_vnd": 0,
+      "expense_vnd": 1235,
+      "net_vnd": -1235,
+      "expense_by_category": [
+        {
+          "category": "Transport",
+          "vnd": 1235,
+          "percent": 100
+        }
+      ],
+      "income_by_category": [],
+      "by_account": [
+        {
+          "account": "Ví Momo",
+          "income_vnd": 0,
+          "expense_vnd": 1235,
+          "net_vnd": -1235
+        }
+      ],
+      "top_expenses": [
+        {
+          "path": "Finance/Transactions/2026/10/2026-10-31-143205-grab.md",
+          "date": "2026-10-31",
+          "kind": "expense",
+          "amount": 1235,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Transport",
+          "account": "Ví Momo",
+          "memo": "Grab",
+          "vnd": 1235
+        }
+      ]
+    }
+  },
+  {
+    "step": 29,
+    "tool": "finance_summary",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-10-01",
+        "to": "2026-11-30"
+      },
+      "transaction_count": 5,
+      "income_vnd": 20000000,
+      "expense_vnd": 651240,
+      "net_vnd": 19348760,
+      "expense_by_category": [
+        {
+          "category": "Shopping",
+          "vnd": 300000,
+          "percent": 46.1
+        },
+        {
+          "category": "Entertainment",
+          "vnd": 260005,
+          "percent": 39.9
+        },
+        {
+          "category": "Food",
+          "vnd": 90000,
+          "percent": 13.8
+        },
+        {
+          "category": "Transport",
+          "vnd": 1235,
+          "percent": 0.2
+        }
+      ],
+      "income_by_category": [
+        {
+          "category": "Salary",
+          "vnd": 20000000
+        }
+      ],
+      "by_account": [
+        {
+          "account": "Wise USD",
+          "income_vnd": 0,
+          "expense_vnd": 300000,
+          "net_vnd": -300000
+        },
+        {
+          "account": "Cash",
+          "income_vnd": 0,
+          "expense_vnd": 350005,
+          "net_vnd": -350005
+        },
+        {
+          "account": "Vietcombank",
+          "income_vnd": 20000000,
+          "expense_vnd": 0,
+          "net_vnd": 20000000
+        },
+        {
+          "account": "Ví Momo",
+          "income_vnd": 0,
+          "expense_vnd": 1235,
+          "net_vnd": -1235
+        }
+      ],
+      "top_expenses": [
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 300000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Shopping",
+          "account": "Wise USD",
+          "memo": "Amazon Kindle book",
+          "vnd": 300000
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-15-143205-entertainment.md",
+          "date": "2026-11-15",
+          "kind": "expense",
+          "amount": 10,
+          "currency": "USD",
+          "fx_rate": 26000.5,
+          "fx_source": "manual",
+          "category": "Entertainment",
+          "account": "Cash",
+          "vnd": 260005
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-pho-bo.md",
+          "date": "2026-11-28",
+          "kind": "expense",
+          "amount": 90000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Food",
+          "account": "Cash",
+          "memo": "Phở gà",
+          "vnd": 90000
+        },
+        {
+          "path": "Finance/Transactions/2026/10/2026-10-31-143205-grab.md",
+          "date": "2026-10-31",
+          "kind": "expense",
+          "amount": 1235,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Transport",
+          "account": "Ví Momo",
+          "memo": "Grab",
+          "vnd": 1235
+        }
+      ]
+    }
+  },
+  {
+    "step": 30,
+    "tool": "finance_summary",
+    "error": true,
+    "result": "Pass both from and to, or month"
+  },
+  {
+    "step": 31,
+    "tool": "delete_transaction",
+    "error": false,
+    "result": {
+      "trashed_to": ".trash/2026-11-29-143205-pho-bo.md"
+    }
+  },
+  {
+    "step": 32,
+    "tool": "delete_transaction",
+    "error": true,
+    "result": "Not a transaction path: Finance/Transactions/../Accounts/Cash.md"
+  },
+  {
+    "step": 33,
+    "tool": "list_transactions",
+    "error": false,
+    "result": {
+      "total_matched": 3,
+      "transactions": [
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-29-143205-amazon-kindle-book.md",
+          "date": "2026-11-29",
+          "kind": "expense",
+          "amount": 300000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Shopping",
+          "account": "Wise USD",
+          "memo": "Amazon Kindle book",
+          "vnd": 300000
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-15-143205-entertainment.md",
+          "date": "2026-11-15",
+          "kind": "expense",
+          "amount": 10,
+          "currency": "USD",
+          "fx_rate": 26000.5,
+          "fx_source": "manual",
+          "category": "Entertainment",
+          "account": "Cash",
+          "vnd": 260005
+        },
+        {
+          "path": "Finance/Transactions/2026/11/2026-11-01-143205-luong-thang-11.md",
+          "date": "2026-11-01",
+          "kind": "income",
+          "amount": 20000000,
+          "currency": "VND",
+          "fx_rate": 1,
+          "fx_source": "base",
+          "category": "Salary",
+          "account": "Vietcombank",
+          "memo": "Lương tháng 11",
+          "vnd": 20000000
+        }
+      ]
+    }
+  }
+]

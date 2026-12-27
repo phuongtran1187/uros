@@ -1,0 +1,70 @@
+[
+  {
+    "step": 0,
+    "tool": "finance_summary",
+    "error": false,
+    "result": {
+      "period": {
+        "from": "2026-13-01",
+        "to": "2026-13-31"
+      },
+      "transaction_count": 0,
+      "income_vnd": 0,
+      "expense_vnd": 0,
+      "net_vnd": 0,
+      "expense_by_category": [],
+      "income_by_category": [],
+      "by_account": [],
+      "top_expenses": []
+    }
+  },
+  {
+    "step": 2,
+    "tool": "create_habit",
+    "error": false,
+    "result": {
+      "path": "Habits/Exercise.md",
+      "name": "Exercise",
+      "key": "habit-exercise",
+      "active": true,
+      "created": "2026-11-29",
+      "updated": [
+        "System/Templates/Daily.md",
+        "Dashboards/Habits.base",
+        ".obsidian/types.json"
+      ]
+    }
+  },
+  {
+    "step": 3,
+    "tool": "add_task",
+    "error": false,
+    "result": {
+      "path": "Tasks/A.md",
+      "title": "A",
+      "status": "todo",
+      "priority": "med",
+      "created": "2026-11-29"
+    }
+  },
+  {
+    "step": 4,
+    "tool": "update_task",
+    "error": true,
+    "result": "due must be YYYY-MM-DD, got \"soon\""
+  },
+  {
+    "step": 5,
+    "tool": "list_tasks",
+    "error": false,
+    "result": [
+      {
+        "path": "Tasks/A2.md",
+        "title": "A2",
+        "status": "todo",
+        "priority": "med",
+        "created": "2026-11-29"
+      }
+    ]
+  }
+]

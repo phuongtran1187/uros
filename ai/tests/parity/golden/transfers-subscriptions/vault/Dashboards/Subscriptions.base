@@ -1,0 +1,57 @@
+formulas:
+  vnd: '(amount * if(fx_rate, fx_rate, 1)).round()'
+properties:
+  formula.vnd:
+    displayName: VND
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - file.inFolder("Finance/Subscriptions")
+        - 'active == true'
+    order:
+      - file.name
+      - note.next_due
+      - note.amount
+      - note.currency
+      - note.cycle
+      - note.account
+      - note.category
+    sort:
+      - property: note.next_due
+        direction: ASC
+  - type: table
+    name: All
+    filters:
+      and:
+        - file.inFolder("Finance/Subscriptions")
+    order:
+      - file.name
+      - note.active
+      - note.amount
+      - note.currency
+      - note.cycle
+      - note.next_due
+      - note.started
+      - note.cancelled_at
+  - type: table
+    name: Payments
+    filters:
+      and:
+        - file.inFolder("Finance/Transactions")
+        - '!subscription.isEmpty()'
+    groupBy:
+      property: note.subscription
+      direction: ASC
+    order:
+      - note.date
+      - note.amount
+      - note.currency
+      - formula.vnd
+      - note.account
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      formula.vnd: Sum

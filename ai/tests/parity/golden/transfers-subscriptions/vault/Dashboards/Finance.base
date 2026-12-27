@@ -1,0 +1,85 @@
+filters:
+  and:
+    - file.inFolder("Finance/Transactions")
+formulas:
+  vnd: '(amount * if(fx_rate, fx_rate, 1)).round()'
+  signed_vnd: 'if(kind == "income", formula.vnd, -formula.vnd)'
+  month: 'note.date.format("YYYY-MM")'
+properties:
+  formula.vnd:
+    displayName: VND
+  formula.signed_vnd:
+    displayName: Net VND
+views:
+  - type: table
+    name: Expenses this month
+    filters:
+      and:
+        - 'kind == "expense"'
+        - 'formula.month == today().format("YYYY-MM")'
+    groupBy:
+      property: note.category
+      direction: ASC
+    order:
+      - note.date
+      - note.memo
+      - note.amount
+      - note.currency
+      - formula.vnd
+      - note.account
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      formula.vnd: Sum
+  - type: table
+    name: Income this month
+    filters:
+      and:
+        - 'kind == "income"'
+        - 'formula.month == today().format("YYYY-MM")'
+    order:
+      - note.date
+      - note.memo
+      - note.category
+      - note.amount
+      - note.currency
+      - formula.vnd
+      - note.account
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      formula.vnd: Sum
+  - type: table
+    name: By month
+    groupBy:
+      property: formula.month
+      direction: DESC
+    order:
+      - note.date
+      - note.kind
+      - note.category
+      - note.memo
+      - formula.signed_vnd
+    sort:
+      - property: note.date
+        direction: DESC
+    summaries:
+      formula.signed_vnd: Sum
+  - type: table
+    name: By account
+    groupBy:
+      property: note.account
+      direction: ASC
+    order:
+      - note.date
+      - note.kind
+      - note.category
+      - note.memo
+      - note.amount
+      - note.currency
+      - formula.signed_vnd
+    sort:
+      - property: note.date
+        direction: DESC

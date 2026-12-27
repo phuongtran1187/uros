@@ -1,0 +1,842 @@
+[
+  {
+    "name": "add_account",
+    "description": "Create a money account (cash, bank, card, e-wallet). Transactions must reference an account.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name, e.g. \"Cash\", \"Vietcombank\", \"Visa\""
+        },
+        "currency": {
+          "description": "ISO code, default VND",
+          "type": "string"
+        },
+        "opening_balance": {
+          "description": "Balance before tracking started, in the account currency",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "list_accounts",
+    "description": "List accounts with current balance (opening balance + income − expenses ± transfers). A negative credit-card balance is the amount owed. Archived accounts are hidden unless include_archived.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "include_archived": {
+          "type": "boolean"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "update_account",
+    "description": "Edit an account: opening balance (credit card owed at start = negative), archive/unarchive, or currency (only while it has no transactions/transfers). Accounts can't be renamed: archive and add a new one.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "opening_balance": {
+          "description": "In the account currency",
+          "type": "number"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "currency": {
+          "description": "ISO code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "add_transaction",
+    "description": "Record an expense or income. Non-VND amounts get the day's FX rate to VND fetched and stored automatically. Vietnamese shorthand: 85k = 85000, 1tr/1m = 1000000. Category must be one from System/Config.md; if unsure, call with a best guess and the error lists valid categories. Moving money between own accounts (paying a credit card, topping up Momo, 'trả thẻ', 'nạp ví') is NOT an expense: use add_transfer. For a tracked subscription prefer record_subscription_payment, which also moves its next_due; subscription here only links the expense.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "expense",
+            "income"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "In the transaction currency"
+        },
+        "category": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string",
+          "description": "Account name"
+        },
+        "currency": {
+          "description": "ISO code; defaults to the account currency",
+          "type": "string"
+        },
+        "date": {
+          "description": "YYYY-MM-DD, default today",
+          "type": "string"
+        },
+        "memo": {
+          "description": "Short description, e.g. 'lunch with team'",
+          "type": "string"
+        },
+        "fx_rate": {
+          "description": "Manual VND per 1 unit; skips fetching",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "subscription": {
+          "description": "Subscription name this expense pays for (link only)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "amount",
+        "category",
+        "account"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "update_transaction",
+    "description": "Change fields of a transaction (path from add/list). Only given fields change; notes and extra properties are kept. Changing currency or date re-fetches the FX rate unless fx_rate is given. Pass memo '' to clear it, subscription '' to unlink.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "expense",
+            "income"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "category": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "memo": {
+          "type": "string"
+        },
+        "fx_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "subscription": {
+          "description": "Subscription name to link; '' removes the link",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "delete_transaction",
+    "description": "Move a transaction to the vault's .trash folder (recoverable).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "list_transactions",
+    "description": "List transactions, newest first, with VND value. Filters are optional and combine with AND.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "to": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "expense",
+            "income"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "subscription": {
+          "description": "Only payments linked to this subscription",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Default 50",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "finance_summary",
+    "description": "Income, expenses and net in VND for a month (default: current) or a from/to range, broken down by category and account, plus the top 5 expenses.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "description": "YYYY-MM",
+          "type": "string"
+        },
+        "from": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "to": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "add_transfer",
+    "description": "Move money between own accounts: credit-card payment ('trả thẻ VIB 2tr từ ACB'), e-wallet top-up ('nạp Momo 500k'), cash withdrawal. Changes both balances; never counted as income or expense. Amount is in the source account currency; if the accounts' currencies differ, pass to_amount (amount received).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Source account name"
+        },
+        "to": {
+          "type": "string",
+          "description": "Destination account name"
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "date": {
+          "description": "YYYY-MM-DD, default today",
+          "type": "string"
+        },
+        "memo": {
+          "type": "string"
+        },
+        "to_amount": {
+          "description": "Only for cross-currency transfers, in the destination currency",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "amount"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "list_transfers",
+    "description": "List transfers between accounts, newest first. from/to are dates; account matches either side.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "to": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "account": {
+          "type": "string"
+        },
+        "limit": {
+          "description": "Default 50",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "delete_transfer",
+    "description": "Move a transfer (path from add/list) to the vault's .trash folder (recoverable).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "add_subscription",
+    "description": "Track a recurring expense (streaming, software, phone plan): amount per cycle, default account and expense category, next due date. Record each payment with record_subscription_payment.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name, e.g. \"Claude\", \"FPT Play\""
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Per cycle, in the subscription currency"
+        },
+        "account": {
+          "type": "string",
+          "description": "Account it is usually paid from"
+        },
+        "category": {
+          "type": "string",
+          "description": "Expense category from System/Config.md"
+        },
+        "next_due": {
+          "type": "string",
+          "description": "YYYY-MM-DD of the next charge"
+        },
+        "currency": {
+          "description": "ISO code; defaults to the account currency",
+          "type": "string"
+        },
+        "cycle": {
+          "description": "Default monthly",
+          "type": "string",
+          "enum": [
+            "monthly",
+            "quarterly",
+            "yearly"
+          ]
+        },
+        "started": {
+          "description": "YYYY-MM-DD the subscription began",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "amount",
+        "account",
+        "category",
+        "next_due"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "update_subscription",
+    "description": "Change a subscription: price, currency, cycle, next_due, default account/category. active: false cancels it (cancelled_at defaults to today; payment history is kept), active: true reactivates. Subscriptions can't be renamed: payments link to them by name.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "type": "string"
+        },
+        "cycle": {
+          "type": "string",
+          "enum": [
+            "monthly",
+            "quarterly",
+            "yearly"
+          ]
+        },
+        "next_due": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "account": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "started": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "cancelled_at": {
+          "description": "Only with active: false (or on a cancelled subscription)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "list_subscriptions",
+    "description": "List subscriptions, soonest due first, with estimated monthly/yearly cost in VND (non-VND uses the last payment's FX rate), payments so far (count, total VND, last date), plus overall monthly/yearly totals and overdue / due-soon lists. Cancelled ones are hidden unless include_cancelled and never count in totals.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "include_cancelled": {
+          "type": "boolean"
+        },
+        "due_within_days": {
+          "description": "Window for due_soon, default 30",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "record_subscription_payment",
+    "description": "Record a subscription payment ('trả Claude tháng này'): creates the expense pre-filled from the subscription (amount, currency, account, category, memo; FX fetched for non-VND), linked to it, and moves next_due one cycle forward. Override amount/currency/account/fx_rate when the charge differed. advance: false keeps next_due.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Subscription name"
+        },
+        "date": {
+          "description": "YYYY-MM-DD, default today",
+          "type": "string"
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "description": "Requires amount when it differs from the subscription currency",
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "fx_rate": {
+          "description": "Manual VND per 1 unit; skips fetching",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "memo": {
+          "description": "Default \"Subscription <name>\"",
+          "type": "string"
+        },
+        "advance": {
+          "description": "Default true",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "create_habit",
+    "description": "Start tracking a daily habit. Adds a checkbox to the daily note template and a column to the Habits dashboard. Re-creating an archived habit reactivates it with its history. Habits can't be renamed: archive and create a new one.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "e.g. \"Exercise\", \"Learn English\""
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "archive_habit",
+    "description": "Stop tracking a habit (active: false). Its check-in history in daily notes is kept.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "log_habit",
+    "description": "Mark one or more habits done (or not done) for a day in Daily/YYYY/YYYY-MM-DD.md, creating the note if needed. Only habit checkboxes are touched; repeating the same log changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "habit": {
+          "description": "Habit name",
+          "type": "string"
+        },
+        "habits": {
+          "description": "Several habit names at once",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "date": {
+          "description": "YYYY-MM-DD, default today",
+          "type": "string"
+        },
+        "done": {
+          "description": "Default true; false un-checks",
+          "type": "boolean"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "habit_status",
+    "description": "Per active habit: current and longest streak, completion % over a range (default last 30 days), and whether it's done today. Today not yet done doesn't break the streak.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "to": {
+          "description": "Default today",
+          "type": "string"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "create_project",
+    "description": "Create a project (Projects/<name>.md). Tasks can then be attached to it by name.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "area": {
+          "description": "Life area, e.g. \"Work\", \"Health\", \"Learning\"",
+          "type": "string"
+        },
+        "due": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "status": {
+          "description": "Default active",
+          "type": "string",
+          "enum": [
+            "active",
+            "paused",
+            "done",
+            "archived"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "update_project",
+    "description": "Change a project's status, area or dates. Only given fields change; notes are kept.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "paused",
+            "done",
+            "archived"
+          ]
+        },
+        "area": {
+          "description": "'' to clear",
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "description": "YYYY-MM-DD, or '' to clear"
+        },
+        "due": {
+          "type": "string",
+          "description": "YYYY-MM-DD, or '' to clear"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "list_projects",
+    "description": "List projects with open and done task counts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "paused",
+            "done",
+            "archived"
+          ]
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "add_task",
+    "description": "Add a task (Tasks/<title>.md, status todo). Resolve relative dates like 'Friday' to YYYY-MM-DD first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "project": {
+          "description": "Existing, non-archived project name",
+          "type": "string"
+        },
+        "due": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "priority": {
+          "description": "Default med",
+          "type": "string",
+          "enum": [
+            "low",
+            "med",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "update_task",
+    "description": "Change a task: status (done records done_at), due, priority, project or title (renames the file). `task` is a path or a title; an ambiguous title returns the candidates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "Task path or title"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "todo",
+            "doing",
+            "done"
+          ]
+        },
+        "due": {
+          "type": "string",
+          "description": "YYYY-MM-DD, or '' to clear"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "med",
+            "high"
+          ]
+        },
+        "project": {
+          "description": "Non-archived project name, or '' to detach",
+          "type": "string"
+        },
+        "title": {
+          "description": "New title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {}
+  },
+  {
+    "name": "list_tasks",
+    "description": "List tasks sorted by due date then priority. Default status 'open' (todo + doing). Filters combine with AND.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "todo",
+            "doing",
+            "done",
+            "open",
+            "all"
+          ]
+        },
+        "project": {
+          "type": "string"
+        },
+        "due_before": {
+          "description": "Due strictly before this date",
+          "type": "string"
+        },
+        "overdue": {
+          "description": "Only open tasks due before today",
+          "type": "boolean"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "today_overview",
+    "description": "Daily briefing: overdue and due-today tasks, habits not yet done today (with streaks), subscriptions overdue or due within 3 days, month-to-date income/expense/net in VND.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+]
