@@ -2,7 +2,7 @@
 
 Sections per language. Each section is the rules this repo follows, with the reason when it isn't obvious. Go and mobile sections are added when that code starts.
 
-## Python (`ai-python/`)
+## Python (`ai/`)
 
 ### Tooling
 
@@ -59,4 +59,4 @@ Sections per language. Each section is the rules this repo follows, with the rea
 - Comments say *why*, or the rule the code follows. Docstrings say what a function does and what its inputs mean.
 - No plan IDs, phase numbers, lesson numbers or audit labels in code, test names or commit messages.
 - Don't describe code as a port of another codebase or language: say what it does here. Comparisons belong in plans and notes.
-- Commits: conventional (`feat(ai-python): …`, `test(ai-python): …`).
+- Commits: conventional (`feat(ai): …`, `test(ai): …`).

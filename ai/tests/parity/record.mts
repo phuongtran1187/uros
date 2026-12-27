@@ -5,7 +5,7 @@
  * clock and FX stub, then writes golden/<name>/results.json and a byte copy of the vault in
  * golden/<name>/vault/. It also writes golden/manifest.json (every tool's name, schema and annotations).
  *
- * Run:  ai-python/tests/parity/record.sh   (re-record only on purpose; never edit goldens by hand)
+ * Run:  ai/tests/parity/record.sh   (re-record only on purpose; never edit goldens by hand)
  */
 import fs from "node:fs/promises";
 import os from "node:os";

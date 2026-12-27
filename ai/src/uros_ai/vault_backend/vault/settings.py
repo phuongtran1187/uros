@@ -23,7 +23,7 @@ def _string_list(value: object) -> list[str]:
 async def load_finance_settings(vault: Vault) -> FinanceSettings:
     """Read on every call, so edits made in Obsidian apply at once."""
     if not await vault.exists(CONFIG_NOTE):
-        raise UserError(f"{CONFIG_NOTE} is missing. Run `uv run uros-init-vault` in urOS/ai-python.")
+        raise UserError(f"{CONFIG_NOTE} is missing. Run `uv run uros-init-vault <vault folder>` in urOS/ai.")
     data = (await vault.read(CONFIG_NOTE)).data
     return FinanceSettings(
         expense_categories=_string_list(data.get("expense_categories")),

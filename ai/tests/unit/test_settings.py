@@ -25,7 +25,9 @@ async def test_edits_apply_at_once_and_bad_items_are_dropped(make_ctx: MakeCtx) 
 async def test_missing_config_note(make_ctx: MakeCtx) -> None:
     t = await make_ctx()
     (t.root / CONFIG_NOTE).unlink()
-    with pytest.raises(UserError, match=r"^System/Config.md is missing. Run `uv run uros-init-vault`"):
+    with pytest.raises(
+        UserError, match=r"^System/Config.md is missing. Run `uv run uros-init-vault <vault folder>` in urOS/ai"
+    ):
         await load_finance_settings(t.ctx.vault)
 
 

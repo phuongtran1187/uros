@@ -145,7 +145,7 @@ Priority: **P1** = in the first usable version of that module, **P2** = soon aft
 
 Owner decision (12 Dec 2026): learn Python first. Details in the plan.
 
-1. **Python MCP over the vault** — rewrite `personal-os-mcp` in Python (FastMCP) in `ai-python/`; same tools, same note formats, parity tests; it replaces the TypeScript server.
+1. **Python MCP over the vault** — rewrite `personal-os-mcp` in Python (FastMCP) in `ai/`; same tools, same note formats, parity tests; it replaces the TypeScript server.
 2. **Go backend** — finance over the vault, REST API on the tailnet.
 3. **Python MCP over Go** — Go gains planner/habit endpoints; the Python storage adapter switches from the vault to the Go API; Go becomes the only programmatic writer.
 4. **RN renderer + Home/Finance.**
