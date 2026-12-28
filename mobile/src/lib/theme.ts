@@ -1,43 +1,27 @@
-import { semanticTokens, toHex, type Theme } from '@/theme/tokens';
+import { DarkTheme, DefaultTheme, type Theme } from 'expo-router/react-navigation';
 
-type NavTheme = {
-  dark: boolean;
-  colors: {
-    primary: string;
-    background: string;
-    card: string;
-    text: string;
-    border: string;
-    notification: string;
-  };
-};
-
-function navTheme(theme: Theme): NavTheme {
-  const t = semanticTokens[theme];
-  return {
-    dark: theme === 'dark',
-    colors: {
-      primary: toHex(t['--brand']),
-      background: toHex(t['--bg']),
-      card: toHex(t['--surface-1']),
-      text: toHex(t['--fg']),
-      border: toHex(t['--hairline']),
-      notification: toHex(t['--pnl-loss']),
-    },
-  };
-}
-
-export const NAV_THEME: Record<Theme, NavTheme> = {
-  dark: navTheme('dark'),
-  light: navTheme('light'),
-};
-
-/** Escape hatch for anything else that needs a literal instead of a class. */
+// React Navigation styles native containers outside the className tree,
+// so it needs literal colours. Keep in step with src/global.css.
 export const THEME = {
-  dark: Object.fromEntries(
-    Object.entries(semanticTokens.dark).map(([k, v]) => [k.replace('--', ''), toHex(v)])
-  ),
-  light: Object.fromEntries(
-    Object.entries(semanticTokens.light).map(([k, v]) => [k.replace('--', ''), toHex(v)])
-  ),
+  light: {
+    background: '#ffffff',
+    card: '#fafafa',
+    text: '#09090b',
+    border: '#e4e4e7',
+    primary: '#ff2d87',
+    notification: '#be123c',
+  },
+  dark: {
+    background: '#09090b',
+    card: '#18181b',
+    text: '#fafafa',
+    border: '#3f3f46',
+    primary: '#ff2d87',
+    notification: '#f43f5e',
+  },
 } as const;
+
+export const NAV_THEME: Record<'light' | 'dark', Theme> = {
+  light: { ...DefaultTheme, colors: { ...DefaultTheme.colors, ...THEME.light } },
+  dark: { ...DarkTheme, colors: { ...DarkTheme.colors, ...THEME.dark } },
+};

@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "urOS",
+    "slug": "uros",
+    "scheme": "uros",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/brand/png/icon-1024.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.uros.app"
+    },
+    "android": {
+      "package": "dev.uros.app",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/brand/png/favicon-48.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#09090B",
+          "image": "./assets/brand/png/mark-1024-transparent.png",
+          "imageWidth": 96
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

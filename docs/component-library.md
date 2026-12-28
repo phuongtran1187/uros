@@ -40,6 +40,7 @@ What it is **not**: a no-code UI builder (PDR non-goal). The catalog stays small
 | Native-only APIs | Wrapped in `lib/` with a `.web.ts` version (secure storage, biometric lock, push). Components never call them. |
 | Motion | Reanimated; every animation has a reduced-motion path (swap content without travel). |
 | Gestures | react-native-gesture-handler (works on web). |
+| Styling | Uniwind + Tailwind 4: the same `className` on iOS and web. No `group-*` variants on native (they have no effect there); style children through a context or the pressed state. |
 | Charts | `react-native-svg` + `d3-scale` / `d3-shape`. The same SVG on every platform; no Skia, so no CanvasKit download on web. |
 | Lists | FlashList for long lists. |
 | Fonts | HarmonyOS Sans loaded on every platform; each `Text` variant names its family (ARCHITECTURE.md §6). |
@@ -52,20 +53,20 @@ Like shadcn/ui on the web: components are copied into the repo (we own and edit 
 
 | Axis | Values (start set) | Changes | Mechanism |
 |---|---|---|---|
-| Mode | `dark` (default) · `light` | surfaces, text, lines | tier 2 CSS vars (`vars()`), exists |
-| Accent | `pink` (default) · `violet` · `blue` · `teal` · `amber` · `zinc` | the `--brand*` tokens: primary buttons, focus ring, selection, active tab, brand tone | tier 2 CSS vars, one full scale (50–900) per accent in `palette.ts` |
-| Neutral | `zinc` (default) · `slate` · `stone` | the grey scale behind `--bg`, `--surface-*`, `--fg-*`, `--hairline` | tier 2 CSS vars |
-| Radius | `none` · `sm` · `md` (default) · `lg` · `full` | corners of cards, inputs, buttons, sheets | tier 3 class map (`theme/style.ts`), like density |
-| Style | `soft` (default: filled surfaces, pill buttons) · `outline` (hairline borders, flat surfaces) | borders vs fills, shadows, button shape | tier 3 class map + cva variants that read it |
-| Density | `comfortable` (default) · `compact` | spacing and control heights | tier 3 class map, exists |
+| Mode | `dark` (default) · `light` | surfaces, text, lines | Uniwind theme (`light` / `dark` variants in `global.css`) |
+| Accent | `pink` (default) · `violet` · `blue` · `teal` · `amber` · `zinc` | the `--brand*` tokens: primary buttons, focus ring, selection, active tab, brand tone | CSS variables updated at runtime, one full scale (50–900) per accent in `palette.ts` |
+| Neutral | `zinc` (default) · `slate` · `stone` | the grey scale behind `--color-bg`, `--color-surface-*`, `--color-fg-*`, `--color-hairline` | CSS variables updated at runtime |
+| Radius | `none` · `sm` · `md` (default) · `lg` · `full` | corners of cards, inputs, buttons, sheets | `--radius` updated at runtime; `rounded-sm`…`rounded-xl` derive from it |
+| Style | `soft` (default: filled surfaces, pill buttons) · `outline` (hairline borders, flat surfaces) | borders vs fills, shadows, button shape | class map (`theme/style.ts`) + cva variants that read it |
+| Density | `comfortable` (default) · `compact` | spacing and control heights | class map (`theme/density.ts`) |
 
 Rules:
 
-- **Components never hard-code a themed look.** No literal `rounded-lg`, `shadow-*`, `border` or `bg-brand-*` choice that a theme axis should control: read it from `useStyle()` (radius/style map) and the semantic colour classes. Structural shapes stay literal (`rounded-full` on an avatar or a dot).
+- **Components never hard-code a themed look.** Corners use the radius scale (`rounded-sm`…`rounded-xl`), never pixel values; colours use semantic classes, never palette names; borders, fills and shadows that depend on the style come from `useStyle()`. Structural shapes stay literal (`rounded-full` on an avatar or a dot).
 - **Meaning colours don't follow the accent.** `gain`, `loss`, `warning`, `info` are fixed (ARCHITECTURE.md §5). Accents close to them in hue (emerald, rose, red) are not offered, so "primary" never reads as "profit" or "loss".
 - **Every accent passes contrast** in both modes: `--on-brand` on `--brand` ≥ 4.5:1, `--brand` as text on `--bg` ≥ 3:1. A unit test checks every accent × mode. `--on-brand` is chosen per accent (white or near-black).
 - **Presets, not free values, at first.** A custom hex accent needs a generated 50–900 scale and the same contrast test; add it only when the owner asks.
-- **The provider takes all axes as props** (`ThemeProvider mode accent neutral radius style density`). The library doesn't store them; the app reads and writes them (MMKV) and passes them in. `lib/theme.ts` (React Navigation colours, SVG fills) derives from the same active set.
+- **One appearance provider owns all axes** (`AppearanceProvider mode accent neutral radius style density`). It applies mode with `Uniwind.setTheme`, writes accent, neutral and radius variables to **both** themes with `Uniwind.updateCSSVariables`, and provides style and density through context. The library doesn't store the values; the app reads and writes them (MMKV) and passes them in. React Navigation colours and SVG fills derive from the same active set.
 - **Specs never set the look.** View specs use tones (`brand`, `gain`, …); the owner's theme decides what `brand` looks like. The AI can't override it.
 - **A new axis value is data, not code**: adding an accent is a palette scale + a preset entry; adding a style is a class map entry. Zero component changes, the same property that made PnL colours cheap (ARCHITECTURE.md §5).
 
@@ -77,7 +78,7 @@ Components follow atomic design. The folder names say what is inside; the atomic
 
 | Level | Folder (`mobile/src/`) | What goes here | Examples |
 |---|---|---|---|
-| Tokens | `theme/` | Palette, semantic tokens, density, providers | `palette.ts`, `tokens.ts`, `density.ts` |
+| Tokens | `theme/` + `global.css` | Palette, presets, semantic CSS variables, density and style maps, the appearance provider | `palette.ts`, `presets.ts`, `density.ts`, `style.ts` |
 | Atoms | `components/ui/` | One element, no domain meaning. RNR components install here (path pinned by `components.json`). | Button, Text, Input, Badge, Stack |
 | Molecules | `components/patterns/` | A few atoms with one job, no layout of their own | FormField, ListRow, Stat, EmptyState |
 | Organisms | `components/blocks/` | A self-contained region of a screen; can stand alone in a spec | FeedCard, ChartBar, Quiz, List, HabitGrid |
@@ -105,7 +106,7 @@ patterns/        →  ui/ · lib/ · theme/
 ui/              →  lib/ · theme/
 ```
 
-`components/*` never imports `features/` or `catalog/`. Enforce with `no-restricted-paths` once the app is scaffolded.
+`components/*` never imports `features/` or `catalog/`. Enforced by `import/no-restricted-paths` in `mobile/eslint.config.js` (`pnpm lint`).
 
 ## 5. Component rules
 
