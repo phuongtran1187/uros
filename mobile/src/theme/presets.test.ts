@@ -40,7 +40,11 @@ describe('src/global.css', () => {
     const actual = variablesIn(css, mode);
     expect(css).toContain(`--radius: ${radius}px;`);
     for (const [name, value] of Object.entries(expected)) {
-      expect({ name, value: actual[name] }).toEqual({ name, value: String(value) });
+      // Hex is case-insensitive (Prettier lowercases it in CSS).
+      expect({ name, value: actual[name]?.toUpperCase() }).toEqual({
+        name,
+        value: String(value).toUpperCase(),
+      });
     }
   });
 });
