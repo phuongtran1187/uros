@@ -20,12 +20,13 @@ The library serves the product goals, not the other way round:
 | Pure components | Props in, `onAction` out; no fetching, no feature imports |
 | Own the data, private network | Web runs from the same codebase over the tailnet; no public hosting, no second framework |
 | Learn by building | Building primitives, a renderer and a cross-platform kit is itself a learning goal |
+| Personal app | The owner picks the look (accent colour, neutrals, corner radius, style, density) at runtime, like shadcn/ui themes |
 
 What it is **not**: a no-code UI builder (PDR non-goal). The catalog stays small and is owned by code. It grows when a real screen or spec needs something, not in advance.
 
 ## 2. Platforms
 
-- **One codebase**: Expo Router with its web output (iOS, Android, web). No Next.js or Solito (ARCHITECTURE.md §7).
+- **One codebase**: Expo Router with its web output (iOS, Android, web). No Next.js or Solito (ARCHITECTURE.md §8).
 - **Priority**: iOS first. Web must work and feel right in a desktop browser on the tailnet. Android must build.
 - **Same component, same API on every platform.** Platform differences live inside the component (`Platform.select`, `web:` classes) or in a `.web.tsx` / `.native.tsx` file pair, never in the caller.
 - Every component is checked on a phone width and a desktop width, in dark and light, comfortable and compact.
@@ -41,11 +42,36 @@ What it is **not**: a no-code UI builder (PDR non-goal). The catalog stays small
 | Gestures | react-native-gesture-handler (works on web). |
 | Charts | `react-native-svg` + `d3-scale` / `d3-shape`. The same SVG on every platform; no Skia, so no CanvasKit download on web. |
 | Lists | FlashList for long lists. |
-| Fonts | HarmonyOS Sans loaded on every platform; each `Text` variant names its family (ARCHITECTURE.md §5). |
+| Fonts | HarmonyOS Sans loaded on every platform; each `Text` variant names its family (ARCHITECTURE.md §6). |
 
 Before adding any library, check it supports both native and web in the current Expo SDK. If it doesn't, wrap it behind a component with a `.web.tsx` version, or pick another.
 
-## 3. Levels and folders
+## 3. Theming: the owner changes the look at runtime
+
+Like shadcn/ui on the web: components are copied into the repo (we own and edit the code), and the look comes from tokens the user can switch, not from the components. In urOS the switches are runtime settings in **You**, applied live, persisted on the device.
+
+| Axis | Values (start set) | Changes | Mechanism |
+|---|---|---|---|
+| Mode | `dark` (default) · `light` | surfaces, text, lines | tier 2 CSS vars (`vars()`), exists |
+| Accent | `pink` (default) · `violet` · `blue` · `teal` · `amber` · `zinc` | the `--brand*` tokens: primary buttons, focus ring, selection, active tab, brand tone | tier 2 CSS vars, one full scale (50–900) per accent in `palette.ts` |
+| Neutral | `zinc` (default) · `slate` · `stone` | the grey scale behind `--bg`, `--surface-*`, `--fg-*`, `--hairline` | tier 2 CSS vars |
+| Radius | `none` · `sm` · `md` (default) · `lg` · `full` | corners of cards, inputs, buttons, sheets | tier 3 class map (`theme/style.ts`), like density |
+| Style | `soft` (default: filled surfaces, pill buttons) · `outline` (hairline borders, flat surfaces) | borders vs fills, shadows, button shape | tier 3 class map + cva variants that read it |
+| Density | `comfortable` (default) · `compact` | spacing and control heights | tier 3 class map, exists |
+
+Rules:
+
+- **Components never hard-code a themed look.** No literal `rounded-lg`, `shadow-*`, `border` or `bg-brand-*` choice that a theme axis should control: read it from `useStyle()` (radius/style map) and the semantic colour classes. Structural shapes stay literal (`rounded-full` on an avatar or a dot).
+- **Meaning colours don't follow the accent.** `gain`, `loss`, `warning`, `info` are fixed (ARCHITECTURE.md §5). Accents close to them in hue (emerald, rose, red) are not offered, so "primary" never reads as "profit" or "loss".
+- **Every accent passes contrast** in both modes: `--on-brand` on `--brand` ≥ 4.5:1, `--brand` as text on `--bg` ≥ 3:1. A unit test checks every accent × mode. `--on-brand` is chosen per accent (white or near-black).
+- **Presets, not free values, at first.** A custom hex accent needs a generated 50–900 scale and the same contrast test; add it only when the owner asks.
+- **The provider takes all axes as props** (`ThemeProvider mode accent neutral radius style density`). The library doesn't store them; the app reads and writes them (MMKV) and passes them in. `lib/theme.ts` (React Navigation colours, SVG fills) derives from the same active set.
+- **Specs never set the look.** View specs use tones (`brand`, `gain`, …); the owner's theme decides what `brand` looks like. The AI can't override it.
+- **A new axis value is data, not code**: adding an accent is a palette scale + a preset entry; adding a style is a class map entry. Zero component changes, the same property that made PnL colours cheap (ARCHITECTURE.md §5).
+
+The preview route (§8) has pickers for every axis, so it doubles as the theme editor.
+
+## 4. Levels and folders
 
 Components follow atomic design. The folder names say what is inside; the atomic level is the rule for what may import what.
 
@@ -81,16 +107,16 @@ ui/              →  lib/ · theme/
 
 `components/*` never imports `features/` or `catalog/`. Enforce with `no-restricted-paths` once the app is scaffolded.
 
-## 4. Component rules
+## 5. Component rules
 
 Every component in `components/`:
 
-1. **Pure.** Props in, callbacks out (`onPress`, `onChange`, `onAction`). No data fetching, no TanStack Query, no navigation calls, no feature imports. Theme and density come from their hooks (ARCHITECTURE.md §4); nothing else is read from context except the parent-to-child style contexts (`TextClassContext`).
+1. **Pure.** Props in, callbacks out (`onPress`, `onChange`, `onAction`). No data fetching, no TanStack Query, no navigation calls, no feature imports. Theme, style and density come from their hooks (§3, ARCHITECTURE.md §5); nothing else is read from context except the parent-to-child style contexts (`TextClassContext`).
 2. **Strings come in as props.** Components don't call i18n; the caller (or the spec) passes translated text.
-3. **Tokens only.** Semantic classes (`bg-surface-1`, `text-gain`); never hex, never raw palette names, never inline colour styles.
+3. **Tokens only.** Semantic classes (`bg-surface-1`, `text-gain`); never hex, never raw palette names, never inline colour styles. Radius, borders and shadows come from `useStyle()` (§3).
 4. **Variants with `cva`**, defined next to the component and exported (`buttonVariants`) so others can reuse the look without wrapping.
 5. **`className` merged last** with `cn()`, and `...props` spread, so callers can adjust layout.
-6. **Values with meaning are typed.** Money, numbers, percents, dates and durations are rendered by the `ValueText` atom through `lib/format/` (one formatter, ARCHITECTURE.md §5), with tabular digits.
+6. **Values with meaning are typed.** Money, numbers, percents, dates and durations are rendered by the `ValueText` atom through `lib/format/` (one formatter, ARCHITECTURE.md §6), with tabular digits.
 7. **Accessible.** Roles and labels set; headings have levels; touch targets ≥ 44pt (`hitSlop` on small sizes); state changes are announced; contrast checked in both themes.
 8. **Committed value vs. gesture progress.** For drag, swipe and slider components, the parent owns the committed `value`; the component owns only the in-flight progress. On release it commits or restores, and only the committed value is announced.
 9. **Resilient.** Handles long text (Vietnamese is longer than English), empty and loading states, fast repeated taps and an interrupted gesture.
@@ -107,7 +133,7 @@ For any component that responds to more than a tap, write these down before codi
 
 Real-app recordings in [21ar/open-ui](https://github.com/21ar/open-ui) are a good reference for this step. Use them to study behaviour; use urOS tokens and original assets.
 
-## 5. The catalog: what the backend and AI can use
+## 6. The catalog: what the backend and AI can use
 
 The catalog is the vocabulary of view specs. A spec is a tree of nodes `{ id, type, v?, props, children?, action?, fallback? }`. The full format lives in `schema/`; these rules keep it safe and good-looking whoever writes the spec:
 
@@ -125,7 +151,7 @@ The catalog is the vocabulary of view specs. A spec is a tree of nodes `{ id, ty
 
 Not every component is in the catalog. Atoms like `Input` or `Popover`, and native forms, are app-only. A component joins the catalog when a spec needs it, with its schema, an example spec in `schema/examples/` and a preview entry.
 
-## 6. Inventory
+## 7. Inventory
 
 The components the PDR modules need. **[C]** = exposed in the catalog. **[W]** = web or wide screens only. Build atoms early (cheap, mostly from RNR); build patterns and blocks when a module needs them.
 
@@ -159,15 +185,15 @@ ScreenShell (header, scroll, pull-to-refresh, offline banner) · TabbedScreen ·
 | You | FormField, Switch, ToggleGroup, ListRow |
 | Chat | ChatThread, ChatComposer, and any catalog block inside a reply |
 
-## 7. Preview and definition of done
+## 8. Preview and definition of done
 
-A dev-only route (`mobile/src/dev/`) shows every component and renders every `schema/examples/*.json` spec. It is the style guide and the visual regression check. It has switches for theme, density, language and width (phone / desktop).
+A dev-only route (`mobile/src/dev/`) shows every component and renders every `schema/examples/*.json` spec. It is the style guide and the visual regression check. It has switches for every theme axis (mode, accent, neutral, radius, style, density), language and width (phone / desktop).
 
 A component is done when:
 
-- [ ] It follows §4 and sits at the right level (§3).
+- [ ] It follows §5 and sits at the right level (§4).
 - [ ] It appears in the preview with its variants and states (empty, loading, long text, disabled, error).
 - [ ] It works on iOS and in a desktop browser: touch, mouse, keyboard, focus, screen reader, reduced motion.
-- [ ] Dark/light and comfortable/compact both look right.
+- [ ] It looks right in both modes, every accent, both styles, the radius extremes (`none`, `full`) and both densities, with no hard-coded themed look (§3).
 - [ ] If it is in the catalog: schema in `schema/`, example spec in `schema/examples/`, registry entry, fallback tested.
 - [ ] Typecheck and lint green.
