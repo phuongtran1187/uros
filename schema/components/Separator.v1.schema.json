@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Separator.v1.schema.json",
+  "title": "SeparatorProps",
+  "description": "A thin divider line. Takes no children.",
+  "type": "object",
+  "properties": {
+    "orientation": {
+      "enum": [
+        "horizontal",
+        "vertical"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-children": "none"
+}

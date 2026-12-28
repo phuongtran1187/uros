@@ -36,9 +36,10 @@ import { CollapsibleDemo } from './demos/collapsible';
 import { TabsDemo } from './demos/tabs';
 import { AlertDemo } from './demos/alert';
 import { TextDemo } from './demos/text';
+import { SPEC_DEMOS } from './demos/specs';
 import { TokensDemo } from './demos/tokens';
 
-export type DemoLevel = 'tokens' | 'atom' | 'pattern' | 'block' | 'layout';
+export type DemoLevel = 'tokens' | 'atom' | 'pattern' | 'block' | 'layout' | 'spec';
 export type DemoEntry = { name: string; title: string; level: DemoLevel; Demo: ComponentType };
 
 export const DEMOS: DemoEntry[] = [
@@ -79,6 +80,7 @@ export const DEMOS: DemoEntry[] = [
   { name: 'collapsible', title: 'Collapsible', level: 'atom', Demo: CollapsibleDemo },
   { name: 'tabs', title: 'Tabs', level: 'atom', Demo: TabsDemo },
   { name: 'alert', title: 'Alert', level: 'atom', Demo: AlertDemo },
+  ...SPEC_DEMOS.map((d) => ({ ...d, level: 'spec' as const })),
 ];
 
 export const LEVEL_TITLES: Record<DemoLevel, string> = {
@@ -87,4 +89,5 @@ export const LEVEL_TITLES: Record<DemoLevel, string> = {
   pattern: 'Patterns',
   block: 'Blocks',
   layout: 'Layouts',
+  spec: 'View specs',
 };

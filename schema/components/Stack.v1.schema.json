@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Stack.v1.schema.json",
+  "title": "StackProps",
+  "description": "Lays children out in a row or column. Takes child nodes.",
+  "type": "object",
+  "properties": {
+    "direction": {
+      "enum": [
+        "row",
+        "column"
+      ]
+    },
+    "gap": {
+      "enum": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "align": {
+      "enum": [
+        "start",
+        "center",
+        "end",
+        "stretch",
+        "baseline"
+      ]
+    },
+    "justify": {
+      "enum": [
+        "start",
+        "center",
+        "end",
+        "between",
+        "around"
+      ]
+    },
+    "wrap": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "x-children": "any"
+}

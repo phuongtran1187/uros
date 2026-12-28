@@ -1,0 +1,60 @@
+{
+  "spec": "uros.view/1",
+  "screen": "dev.invalid",
+  "generated_at": "2026-12-28T09:00:00+07:00",
+  "root": {
+    "id": "n1",
+    "type": "Stack",
+    "children": [
+      {
+        "id": "n2",
+        "type": "Stack",
+        "children": [
+          {
+            "id": "n3",
+            "type": "Stack",
+            "children": [
+              {
+                "id": "n4",
+                "type": "Stack",
+                "children": [
+                  {
+                    "id": "n5",
+                    "type": "Stack",
+                    "children": [
+                      {
+                        "id": "n6",
+                        "type": "Stack",
+                        "children": [
+                          {
+                            "id": "n7",
+                            "type": "Stack",
+                            "children": [
+                              {
+                                "id": "n8",
+                                "type": "Stack",
+                                "children": [
+                                  {
+                                    "id": "n9",
+                                    "type": "Text",
+                                    "props": {
+                                      "text": "quá sâu"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

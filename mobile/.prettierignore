@@ -1,2 +1,3 @@
 src/uniwind-types.d.ts
 pnpm-lock.yaml
+src/catalog/generated/

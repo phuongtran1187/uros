@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "test": "jest",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "gen:catalog": "node scripts/gen-catalog.mjs",
+    "check:catalog": "node scripts/gen-catalog.mjs --check"
   },
   "dependencies": {
     "@rn-primitives/accordion": "^1.5.2",
@@ -58,17 +60,20 @@
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
-    "uniwind": "^1.14.1"
+    "uniwind": "^1.14.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^22",
     "@types/react": "~19.3.0",
+    "ajv": "^8.21.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^58.0.4",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.18",
+    "json-schema-to-typescript": "^17.0.2",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.3"

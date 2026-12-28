@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Image.v1.schema.json",
+  "title": "ImageProps",
+  "description": "An image from the backend's file store or an allowed host. Takes no children.",
+  "type": "object",
+  "properties": {
+    "uri": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^(/v1/files/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(\\.[A-Za-z0-9]{1,8})?|https://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[^\\s\\\\]*)?)$",
+      "description": "A file from the backend (/v1/files/…, no '..') or an https URL; the app loads https only from allowed hosts."
+    },
+    "alt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "aspect": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 4
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "uri",
+    "alt"
+  ],
+  "x-children": "none"
+}

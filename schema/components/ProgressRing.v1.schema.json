@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/ProgressRing.v1.schema.json",
+  "title": "ProgressRingProps",
+  "description": "Circular progress toward a maximum, with an optional centre label. Takes no children.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "tone": {
+      "$ref": "../view/values.schema.json#/$defs/tone"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "size": {
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "value"
+  ],
+  "x-children": "none"
+}

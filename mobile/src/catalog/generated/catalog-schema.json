@@ -1,0 +1,944 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UrosCatalog",
+  "description": "Generated from schema/ by mobile/scripts/gen-catalog.mjs. Do not edit.",
+  "$ref": "#/$defs/viewSpec",
+  "x-components": [
+    {
+      "type": "Badge",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "Button",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "Card",
+      "v": 1,
+      "children": "any"
+    },
+    {
+      "type": "Grid",
+      "v": 1,
+      "children": "any"
+    },
+    {
+      "type": "Image",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "ProgressBar",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "ProgressRing",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "Separator",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "Stack",
+      "v": 1,
+      "children": "any"
+    },
+    {
+      "type": "Text",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "ValueText",
+      "v": 1,
+      "children": "none"
+    }
+  ],
+  "$defs": {
+    "money": {
+      "title": "Money",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "money"
+        },
+        "amount_minor": {
+          "type": "integer",
+          "description": "Integer minor units (VND is zero-decimal)."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "kind",
+        "amount_minor",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "numberValue": {
+      "title": "NumberValue",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "number"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "percent": {
+      "title": "PercentValue",
+      "type": "object",
+      "description": "Percentage points: 12.5 means 12.5 %.",
+      "properties": {
+        "kind": {
+          "const": "percent"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "date": {
+      "title": "DateValue",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "date"
+        },
+        "iso": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})?)?$"
+        }
+      },
+      "required": [
+        "kind",
+        "iso"
+      ],
+      "additionalProperties": false
+    },
+    "duration": {
+      "title": "DurationValue",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "duration"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "seconds"
+      ],
+      "additionalProperties": false
+    },
+    "typedValue": {
+      "title": "TypedValue",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/money"
+        },
+        {
+          "$ref": "#/$defs/numberValue"
+        },
+        {
+          "$ref": "#/$defs/percent"
+        },
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "$ref": "#/$defs/duration"
+        }
+      ]
+    },
+    "tone": {
+      "title": "Tone",
+      "description": "Semantic colour. Never hex.",
+      "enum": [
+        "neutral",
+        "brand",
+        "gain",
+        "loss",
+        "warning",
+        "info"
+      ]
+    },
+    "icon": {
+      "title": "IconName",
+      "description": "Lucide icon from the allow-list.",
+      "enum": [
+        "alert-triangle",
+        "arrow-down-left",
+        "arrow-up-right",
+        "banknote",
+        "bell",
+        "book-open",
+        "calendar",
+        "chart-bar",
+        "chart-pie",
+        "check",
+        "check-circle",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "clock",
+        "code",
+        "credit-card",
+        "download",
+        "dumbbell",
+        "flame",
+        "graduation-cap",
+        "heart",
+        "home",
+        "info",
+        "list-checks",
+        "message-circle",
+        "minus",
+        "pencil",
+        "piggy-bank",
+        "plus",
+        "receipt",
+        "repeat",
+        "search",
+        "settings",
+        "sparkles",
+        "star",
+        "tag",
+        "target",
+        "trash",
+        "trending-down",
+        "trending-up",
+        "user",
+        "wallet",
+        "x"
+      ]
+    },
+    "text": {
+      "title": "PlainText",
+      "type": "string",
+      "maxLength": 20000
+    },
+    "shortText": {
+      "title": "ShortText",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "refresh": {
+      "title": "Refresh",
+      "type": "object",
+      "properties": {
+        "stale_after_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "query_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queryKey"
+          },
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "queryKey": {
+      "title": "QueryKey",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "node": {
+      "title": "Node",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Stable within the screen."
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]{0,63}$",
+          "description": "Catalog component name."
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Component major version; 1 when missing."
+        },
+        "props": {
+          "type": "object",
+          "maxProperties": 50,
+          "description": "Checked against the component's own schema."
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "maxItems": 300
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "fallback": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Plain text shown when the app does not know type/v."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "title": "Action",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/navigateAction"
+        },
+        {
+          "$ref": "#/$defs/openViewAction"
+        },
+        {
+          "$ref": "#/$defs/apiAction"
+        },
+        {
+          "$ref": "#/$defs/openFormAction"
+        },
+        {
+          "$ref": "#/$defs/chatAction"
+        },
+        {
+          "$ref": "#/$defs/reportResultAction"
+        },
+        {
+          "$ref": "#/$defs/shareAction"
+        },
+        {
+          "$ref": "#/$defs/copyAction"
+        }
+      ]
+    },
+    "navigateAction": {
+      "title": "NavigateAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "navigate"
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^/([A-Za-z0-9_-][A-Za-z0-9_./?=&%-]*)?$",
+          "description": "An in-app route. Never a URL: no scheme, no '//' or '\\\\'."
+        }
+      },
+      "required": [
+        "type",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "openViewAction": {
+      "title": "OpenViewAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "open_view"
+        },
+        "screen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 20,
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "description": "String values only; stringify numbers."
+        },
+        "presentation": {
+          "enum": [
+            "push",
+            "sheet"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "screen"
+      ],
+      "additionalProperties": false
+    },
+    "apiAction": {
+      "title": "ApiAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "api"
+        },
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/v1/",
+          "maxLength": 500
+        },
+        "body": {
+          "type": "object",
+          "maxProperties": 50
+        },
+        "confirm": {
+          "$ref": "#/$defs/confirm"
+        },
+        "invalidate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queryKey"
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "type",
+        "method",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "confirm": {
+      "title": "Confirm",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/shortText"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "destructive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "openFormAction": {
+      "title": "OpenFormAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "open_form"
+        },
+        "form": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "defaults": {
+          "type": "object",
+          "maxProperties": 50
+        }
+      },
+      "required": [
+        "type",
+        "form"
+      ],
+      "additionalProperties": false
+    },
+    "chatAction": {
+      "title": "ChatAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "chat"
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "context": {
+          "type": "object",
+          "maxProperties": 50
+        }
+      },
+      "required": [
+        "type",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "reportResultAction": {
+      "title": "ReportResultAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "report_result"
+        },
+        "lesson_id": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "type",
+        "lesson_id"
+      ],
+      "additionalProperties": false
+    },
+    "shareAction": {
+      "title": "ShareAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "share"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "copyAction": {
+      "title": "CopyAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "copy"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "viewSpec": {
+      "title": "ViewSpec",
+      "description": "A screen body sent by the backend and rendered by the app's component catalog.",
+      "type": "object",
+      "properties": {
+        "spec": {
+          "const": "uros.view/1",
+          "description": "Envelope version. Changes only for breaking envelope changes; the backend picks it from the app's X-UROS-Catalog header."
+        },
+        "screen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "generated_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$",
+          "description": "RFC 3339 time with a zone."
+        },
+        "refresh": {
+          "$ref": "#/$defs/refresh"
+        },
+        "root": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "required": [
+        "spec",
+        "screen",
+        "generated_at",
+        "root"
+      ],
+      "additionalProperties": false
+    },
+    "props.Badge.v1": {
+      "title": "BadgeProps",
+      "description": "A short status label. Takes no children.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/shortText"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "variant": {
+          "enum": [
+            "solid",
+            "soft",
+            "outline"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ]
+    },
+    "props.Button.v1": {
+      "title": "ButtonProps",
+      "description": "A labelled button. Its node action runs on press; without one it is disabled. Takes no children.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/shortText"
+        },
+        "variant": {
+          "enum": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost",
+            "destructive"
+          ]
+        },
+        "size": {
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ]
+    },
+    "props.Card.v1": {
+      "title": "CardProps",
+      "description": "A surface for related content. With a node action it becomes pressable. Takes child nodes.",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "props.Grid.v1": {
+      "title": "GridProps",
+      "description": "Equal-width columns that wrap. Takes child nodes.",
+      "type": "object",
+      "properties": {
+        "columns": {
+          "enum": [
+            2,
+            3,
+            4
+          ]
+        },
+        "gap": {
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "props.Image.v1": {
+      "title": "ImageProps",
+      "description": "An image from the backend's file store or an allowed host. Takes no children.",
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^(/v1/files/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(\\.[A-Za-z0-9]{1,8})?|https://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[^\\s\\\\]*)?)$",
+          "description": "A file from the backend (/v1/files/…, no '..') or an https URL; the app loads https only from allowed hosts."
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "aspect": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "alt"
+      ]
+    },
+    "props.ProgressBar.v1": {
+      "title": "ProgressBarProps",
+      "description": "Progress toward a maximum. Takes no children.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ]
+    },
+    "props.ProgressRing.v1": {
+      "title": "ProgressRingProps",
+      "description": "Circular progress toward a maximum, with an optional centre label. Takes no children.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "size": {
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ]
+    },
+    "props.Separator.v1": {
+      "title": "SeparatorProps",
+      "description": "A thin divider line. Takes no children.",
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "props.Stack.v1": {
+      "title": "StackProps",
+      "description": "Lays children out in a row or column. Takes child nodes.",
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "row",
+            "column"
+          ]
+        },
+        "gap": {
+          "enum": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        "align": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "stretch",
+            "baseline"
+          ]
+        },
+        "justify": {
+          "enum": [
+            "start",
+            "center",
+            "end",
+            "between",
+            "around"
+          ]
+        },
+        "wrap": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "props.Text.v1": {
+      "title": "TextProps",
+      "description": "Plain text in one of the type styles. Takes no children.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "variant": {
+          "enum": [
+            "display-l",
+            "display",
+            "title",
+            "body-l",
+            "body",
+            "label",
+            "caption",
+            "overline"
+          ]
+        },
+        "tone": {
+          "enum": [
+            "default",
+            "secondary",
+            "tertiary",
+            "brand",
+            "gain",
+            "loss",
+            "warning",
+            "info"
+          ]
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ]
+    },
+    "props.ValueText.v1": {
+      "title": "ValueTextProps",
+      "description": "A typed value (money, number, percent, date, duration) formatted by the app. Takes no children.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "variant": {
+          "enum": [
+            "display-l",
+            "display",
+            "title",
+            "body-l",
+            "body",
+            "label",
+            "caption"
+          ]
+        },
+        "tone": {
+          "enum": [
+            "default",
+            "secondary",
+            "tertiary",
+            "brand",
+            "gain",
+            "loss",
+            "warning",
+            "info"
+          ]
+        },
+        "sign": {
+          "enum": [
+            "auto",
+            "always"
+          ]
+        },
+        "toneBySign": {
+          "type": "boolean",
+          "description": "Colour gains and losses by sign."
+        },
+        "dateStyle": {
+          "enum": [
+            "short",
+            "long",
+            "time",
+            "datetime",
+            "weekday"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ]
+    }
+  }
+}

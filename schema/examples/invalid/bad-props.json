@@ -1,0 +1,37 @@
+{
+  "spec": "uros.view/1",
+  "screen": "dev.invalid",
+  "generated_at": "2026-12-28T09:00:00+07:00",
+  "root": {
+    "id": "root",
+    "type": "Stack",
+    "children": [
+      {
+        "id": "no-text",
+        "type": "Text",
+        "props": {
+          "variant": "title"
+        }
+      },
+      {
+        "id": "hex-tone",
+        "type": "Badge",
+        "props": {
+          "text": "Đỏ",
+          "tone": "#FF0000"
+        }
+      },
+      {
+        "id": "float-money",
+        "type": "ValueText",
+        "props": {
+          "value": {
+            "kind": "money",
+            "amount_minor": 10.5,
+            "currency": "USD"
+          }
+        }
+      }
+    ]
+  }
+}

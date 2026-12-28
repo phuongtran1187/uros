@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/view/view-spec.schema.json",
+  "title": "ViewSpec",
+  "description": "A screen body sent by the backend and rendered by the app's component catalog.",
+  "type": "object",
+  "properties": {
+    "spec": {
+      "const": "uros.view/1",
+      "description": "Envelope version. Changes only for breaking envelope changes; the backend picks it from the app's X-UROS-Catalog header."
+    },
+    "screen": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "RFC 3339 time with a zone."
+    },
+    "refresh": {
+      "$ref": "#/$defs/refresh"
+    },
+    "root": {
+      "$ref": "#/$defs/node"
+    }
+  },
+  "required": [
+    "spec",
+    "screen",
+    "generated_at",
+    "root"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "refresh": {
+      "title": "Refresh",
+      "type": "object",
+      "properties": {
+        "stale_after_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "query_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queryKey"
+          },
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "queryKey": {
+      "title": "QueryKey",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "node": {
+      "title": "Node",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Stable within the screen."
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]{0,63}$",
+          "description": "Catalog component name."
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Component major version; 1 when missing."
+        },
+        "props": {
+          "type": "object",
+          "maxProperties": 50,
+          "description": "Checked against the component's own schema."
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "maxItems": 300
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "fallback": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Plain text shown when the app does not know type/v."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "title": "Action",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/navigateAction"
+        },
+        {
+          "$ref": "#/$defs/openViewAction"
+        },
+        {
+          "$ref": "#/$defs/apiAction"
+        },
+        {
+          "$ref": "#/$defs/openFormAction"
+        },
+        {
+          "$ref": "#/$defs/chatAction"
+        },
+        {
+          "$ref": "#/$defs/reportResultAction"
+        },
+        {
+          "$ref": "#/$defs/shareAction"
+        },
+        {
+          "$ref": "#/$defs/copyAction"
+        }
+      ]
+    },
+    "navigateAction": {
+      "title": "NavigateAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "navigate"
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^/([A-Za-z0-9_-][A-Za-z0-9_./?=&%-]*)?$",
+          "description": "An in-app route. Never a URL: no scheme, no '//' or '\\\\'."
+        }
+      },
+      "required": [
+        "type",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "openViewAction": {
+      "title": "OpenViewAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "open_view"
+        },
+        "screen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 20,
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "description": "String values only; stringify numbers."
+        },
+        "presentation": {
+          "enum": [
+            "push",
+            "sheet"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "screen"
+      ],
+      "additionalProperties": false
+    },
+    "apiAction": {
+      "title": "ApiAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "api"
+        },
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/v1/",
+          "maxLength": 500
+        },
+        "body": {
+          "type": "object",
+          "maxProperties": 50
+        },
+        "confirm": {
+          "$ref": "#/$defs/confirm"
+        },
+        "invalidate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/queryKey"
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "type",
+        "method",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "confirm": {
+      "title": "Confirm",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "../view/values.schema.json#/$defs/shortText"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "destructive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "openFormAction": {
+      "title": "OpenFormAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "open_form"
+        },
+        "form": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+        },
+        "defaults": {
+          "type": "object",
+          "maxProperties": 50
+        }
+      },
+      "required": [
+        "type",
+        "form"
+      ],
+      "additionalProperties": false
+    },
+    "chatAction": {
+      "title": "ChatAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "chat"
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "context": {
+          "type": "object",
+          "maxProperties": 50
+        }
+      },
+      "required": [
+        "type",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "reportResultAction": {
+      "title": "ReportResultAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "report_result"
+        },
+        "lesson_id": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "type",
+        "lesson_id"
+      ],
+      "additionalProperties": false
+    },
+    "shareAction": {
+      "title": "ShareAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "share"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "copyAction": {
+      "title": "CopyAction",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "copy"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

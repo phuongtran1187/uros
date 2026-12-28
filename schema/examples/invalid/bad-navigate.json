@@ -1,0 +1,16 @@
+{
+  "spec": "uros.view/1",
+  "screen": "dev.invalid",
+  "generated_at": "2026-12-28T09:00:00+07:00",
+  "root": {
+    "id": "root",
+    "type": "Button",
+    "props": {
+      "label": "Mở"
+    },
+    "action": {
+      "type": "navigate",
+      "to": "//evil.example/login"
+    }
+  }
+}

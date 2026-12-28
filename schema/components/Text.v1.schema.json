@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Text.v1.schema.json",
+  "title": "TextProps",
+  "description": "Plain text in one of the type styles. Takes no children.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "$ref": "../view/values.schema.json#/$defs/text"
+    },
+    "variant": {
+      "enum": [
+        "display-l",
+        "display",
+        "title",
+        "body-l",
+        "body",
+        "label",
+        "caption",
+        "overline"
+      ]
+    },
+    "tone": {
+      "enum": [
+        "default",
+        "secondary",
+        "tertiary",
+        "brand",
+        "gain",
+        "loss",
+        "warning",
+        "info"
+      ]
+    },
+    "lines": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "text"
+  ],
+  "x-children": "none"
+}
