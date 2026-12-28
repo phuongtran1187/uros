@@ -4,7 +4,7 @@ const expoConfig = require('eslint-config-expo/flat');
 
 // Each level imports only the levels below it (docs/component-library.md §4).
 const levels = [
-  { target: './src/components', from: ['./src/features', './src/catalog', './src/app'] },
+  { target: './src/components', from: ['./src/features', './src/catalog', './src/app', './src/dev'] },
   { target: './src/components/layout', from: [] },
   { target: './src/components/blocks', from: ['./src/components/layout'] },
   {

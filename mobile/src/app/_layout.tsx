@@ -8,16 +8,16 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { useUniwind } from 'uniwind';
 
-import { NAV_THEME } from '@/lib/theme';
+import { navTheme } from '@/lib/theme';
+import { useAppearance } from '@/theme/appearance';
+import { AppearanceSettingsProvider } from '@/theme/appearance-settings';
 
 export { ErrorBoundary } from 'expo-router';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const { theme } = useUniwind();
   const [fontsLoaded, fontError] = useFonts({
     'HarmonyOS-Sans': require('../../assets/fonts/HarmonyOS_Sans_Regular.ttf'),
     'HarmonyOS-Sans-Medium': require('../../assets/fonts/HarmonyOS_Sans_Medium.ttf'),
@@ -29,14 +29,22 @@ export default function RootLayout() {
 
   if (!fontsLoaded && !fontError) return null;
 
-  const mode = theme === 'light' ? 'light' : 'dark';
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <ThemeProvider value={NAV_THEME[mode]}>
-        <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
-        <Stack screenOptions={{ headerShown: false }} />
-        <PortalHost />
-      </ThemeProvider>
+      <AppearanceSettingsProvider>
+        <Navigation />
+      </AppearanceSettingsProvider>
     </GestureHandlerRootView>
+  );
+}
+
+function Navigation() {
+  const appearance = useAppearance();
+  return (
+    <ThemeProvider value={navTheme(appearance)}>
+      <StatusBar style={appearance.mode === 'dark' ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false }} />
+      <PortalHost />
+    </ThemeProvider>
   );
 }
