@@ -1,11 +1,11 @@
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
+import { useLocale } from '@/lib/format/locale-context';
 import { formatMoney } from '@/lib/format/money';
 import { cn } from '@/lib/utils';
 import { useDensity, useStyle } from '@/theme/appearance';
 
-import { usePreview } from '../preview-context';
 import { Demo } from '../preview-screen';
 
 // Full class names: Tailwind only finds complete strings in the source.
@@ -50,7 +50,7 @@ const RADII = [
 ] as const;
 
 export function TokensDemo() {
-  const { locale } = usePreview();
+  const locale = useLocale();
   const style = useStyle();
   const { d } = useDensity();
   return (

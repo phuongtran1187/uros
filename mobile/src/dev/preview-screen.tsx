@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
 import { LOCALES, type Locale } from '@/lib/format/locale';
+import { LocaleProvider } from '@/lib/format/locale-context';
 import { cn } from '@/lib/utils';
 import { useSetAppearance } from '@/theme/appearance-settings';
 import { DENSITIES } from '@/theme/density';
@@ -51,21 +52,25 @@ function useParamsAsSettings() {
 
 export function PreviewScreen({ title, children }: { title: string; children: ReactNode }) {
   useParamsAsSettings();
-  const { width } = usePreview();
+  const { width, locale } = usePreview();
   return (
     <SafeAreaView className="flex-1 bg-bg" edges={['top']}>
       <PreviewToolbar />
-      <ScrollView contentContainerClassName="pb-16">
-        <View className={cn('w-full gap-6 p-5', width === 'phone' && 'max-w-[430px] self-center')}>
-          <Text className="font-sans-medium text-title text-fg">{title}</Text>
-          {children}
-        </View>
-      </ScrollView>
+      <LocaleProvider locale={locale}>
+        <ScrollView contentContainerClassName="pb-16">
+          <View
+            className={cn('w-full gap-6 p-5', width === 'phone' && 'max-w-[430px] self-center')}
+          >
+            <Text variant="title">{title}</Text>
+            {children}
+          </View>
+        </ScrollView>
+      </LocaleProvider>
     </SafeAreaView>
   );
 }
 
-/** One labelled example on a preview page. */
+/** One labelled example on a preview page. Row-wrapping by default; pass `flex-col` for a stretched column. */
 export function Demo({
   label,
   children,
@@ -75,10 +80,16 @@ export function Demo({
   children: ReactNode;
   className?: string;
 }) {
+  // On native, flex-wrap stops a column from stretching its children, so columns never wrap.
+  const column = className?.split(' ').includes('flex-col');
   return (
     <View className="gap-2">
-      <Text className="font-sans-medium text-overline text-fg-tertiary uppercase">{label}</Text>
-      <View className={cn('flex-row flex-wrap items-center gap-3', className)}>{children}</View>
+      <Text variant="overline" tone="tertiary">
+        {label}
+      </Text>
+      <View className={cn(column ? 'gap-3' : 'flex-row flex-wrap items-center gap-3', className)}>
+        {children}
+      </View>
     </View>
   );
 }

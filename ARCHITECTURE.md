@@ -86,6 +86,7 @@ urOS/
         │   ├── blocks/        # organisms: FeedCard, charts, Quiz
         │   └── layout/        # screen templates: ScreenShell, SplitView, SpecScreen
         ├── catalog/           # view-spec registry, renderer, action dispatch, generated Zod
+        ├── dev/               # component preview: toolbar, demos, registry (dev builds only)
         ├── theme/             # tokens + providers (LEAF: imports nothing from the app)
         ├── lib/
         │   ├── utils.ts       # cn(): RNR's doctor checks this exact path
