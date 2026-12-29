@@ -29,7 +29,8 @@
           "image": "./assets/brand/png/mark-1024-transparent.png",
           "imageWidth": 96
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/EmptyState.v1.schema.json",
+  "title": "EmptyStateProps",
+  "description": "What a region shows when it has nothing yet. With a node action and actionLabel it shows a button. Takes no children.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "body": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "icon": {
+      "$ref": "../view/values.schema.json#/$defs/icon"
+    },
+    "actionLabel": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "title"
+  ],
+  "x-children": "none"
+}

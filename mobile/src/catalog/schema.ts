@@ -19,7 +19,7 @@ const { 'x-components': _components, ...jsonSchema } = bundle;
 
 /** The view-spec envelope: spec, screen, root node tree and actions. */
 export const viewSpecSchema = z.fromJSONSchema(
-  jsonSchema as Parameters<typeof z.fromJSONSchema>[0],
+  jsonSchema as unknown as Parameters<typeof z.fromJSONSchema>[0],
 );
 
 const propsSchemas = new Map<string, z.ZodType>();
@@ -33,7 +33,7 @@ export function propsSchemaFor(type: string, v: number): z.ZodType | undefined {
     schema = z.fromJSONSchema({
       $defs: bundle.$defs,
       $ref: `#/$defs/props.${type}.v${v}`,
-    } as Parameters<typeof z.fromJSONSchema>[0]);
+    } as unknown as Parameters<typeof z.fromJSONSchema>[0]);
     propsSchemas.set(k, schema);
   }
   return schema;

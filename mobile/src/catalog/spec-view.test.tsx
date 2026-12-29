@@ -97,4 +97,41 @@ describe('SpecView', () => {
     );
     expect(screen.getByText('Hoá đơn')).toBeTruthy();
   });
+
+  it.each(Object.keys(examples.valid))('renders the %s example in strict mode', async (name) => {
+    await show(examples.valid[name as keyof typeof examples.valid]);
+  });
+
+  it('renders the finance overview with typed values in the locale', async () => {
+    const dispatch = await show(examples.valid['finance-overview']);
+    expect(screen.getByText('Ròng tháng 12')).toBeTruthy();
+    expect(screen.getByText(/−1\.250\.000/)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Thêm giao dịch'));
+    expect(dispatch).toHaveBeenLastCalledWith({ type: 'open_form', form: 'transaction.new' });
+    await fireEvent.press(screen.getByText('Xem tất cả'));
+    expect(dispatch).toHaveBeenLastCalledWith({ type: 'navigate', to: '/finance/transactions' });
+  });
+
+  it('runs the empty state action and shows a section link only with an action', async () => {
+    const dispatch = await show(examples.valid['planner-today']);
+    await fireEvent.press(screen.getByText('Ghi việc mới'));
+    expect(dispatch).toHaveBeenLastCalledWith({ type: 'open_form', form: 'task.new' });
+    expect(screen.getByText('Tất cả')).toBeTruthy();
+    expect(screen.getByText('5 ngày liên tiếp')).toBeTruthy();
+  });
+
+  it('hides a section link and an empty-state button that have no action', async () => {
+    await show(
+      spec({
+        id: 'r',
+        type: 'Section',
+        props: { title: 'Gần đây', trailingLabel: 'Xem tất cả' },
+        children: [
+          { id: 'e', type: 'EmptyState', props: { title: 'Chưa có gì', actionLabel: 'Thêm' } },
+        ],
+      }),
+    );
+    expect(screen.queryByText('Xem tất cả')).toBeNull();
+    expect(screen.queryByText('Thêm')).toBeNull();
+  });
 });

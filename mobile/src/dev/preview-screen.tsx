@@ -7,6 +7,7 @@ import { withUniwind } from 'uniwind';
 
 import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
+import { BreakpointProvider } from '@/hooks/use-breakpoint';
 import { LOCALES, type Locale } from '@/lib/format/locale';
 import { LocaleProvider } from '@/lib/format/locale-context';
 import { cn } from '@/lib/utils';
@@ -78,27 +79,30 @@ export function PreviewScreen({
     <SafeAreaView className="flex-1 bg-bg" edges={['top', 'bottom']}>
       <PreviewToolbar />
       <LocaleProvider locale={locale}>
-        <ScrollView contentContainerClassName="pb-16">
-          <View
-            className={cn('w-full gap-6 p-5', width === 'phone' && 'max-w-[430px] self-center')}
-          >
-            <View className="flex-row items-center gap-1">
-              {back && (
-                <IconButton
-                  icon={ChevronLeft}
-                  iconSize={22}
-                  accessibilityLabel="Back to the component list"
-                  onPress={goBack}
-                  className="-ml-2"
-                />
-              )}
-              <Text variant="title" className="min-w-0 flex-1">
-                {title}
-              </Text>
+        {/* Phone width forces phone layouts, so a desktop browser can check them. */}
+        <BreakpointProvider value={width === 'phone' ? 'phone' : undefined}>
+          <ScrollView contentContainerClassName="pb-16">
+            <View
+              className={cn('w-full gap-6 p-5', width === 'phone' && 'max-w-[430px] self-center')}
+            >
+              <View className="flex-row items-center gap-1">
+                {back && (
+                  <IconButton
+                    icon={ChevronLeft}
+                    iconSize={22}
+                    accessibilityLabel="Back to the component list"
+                    onPress={goBack}
+                    className="-ml-2"
+                  />
+                )}
+                <Text variant="title" className="min-w-0 flex-1">
+                  {title}
+                </Text>
+              </View>
+              {children}
             </View>
-            {children}
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </BreakpointProvider>
       </LocaleProvider>
     </SafeAreaView>
   );

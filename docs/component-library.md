@@ -78,12 +78,12 @@ Components follow atomic design. The folder names say what is inside; the atomic
 
 | Level | Folder (`mobile/src/`) | What goes here | Examples |
 |---|---|---|---|
-| Tokens | `theme/` + `global.css` | Palette, presets, semantic CSS variables, density and style maps, the appearance provider | `palette.ts`, `presets.ts`, `density.ts`, `style.ts` |
+| Tokens | `theme/` + `global.css` | Palette, presets, semantic CSS variables, density, style and tone maps, the appearance provider | `palette.ts`, `presets.ts`, `density.ts`, `style.ts`, `tones.ts` |
 | Atoms | `components/ui/` | One element, no domain meaning. RNR components install here (path pinned by `components.json`). | Button, Text, Input, Badge, Stack |
 | Molecules | `components/patterns/` | A few atoms with one job, no layout of their own | FormField, ListRow, Stat, EmptyState |
 | Organisms | `components/blocks/` | A self-contained region of a screen; can stand alone in a spec | FeedCard, ChartBar, Quiz, List, HabitGrid |
-| Templates | `components/layout/` | Screen shapes with slots, no data | ScreenShell, SplitView, SpecScreen |
-| Catalog | `catalog/` | Registry, renderer, action dispatch, prop schemas for the components exposed to view specs | `registry.ts`, `render-node.tsx` |
+| Templates | `components/layout/` | Screen shapes with slots, no data; the only level that reads the window size (`useBreakpoint`) | ScreenShell, SplitView, SheetScreen |
+| Catalog | `catalog/` | Registry, renderer, action dispatch, prop schemas for the components exposed to view specs, and SpecScreen (a ScreenShell around the renderer) | `registry.tsx`, `spec-view.tsx`, `spec-screen.tsx` |
 | Pages | `app/` + `features/*` | Routes and feature code: fetch data, fill a template | `features/finance/screens/` |
 
 Where a new component goes:
@@ -100,13 +100,13 @@ Each level imports only from levels below it:
 ```
 app/, features/  →  catalog/ · components/* · lib/ · hooks/ · theme/
 catalog/         →  components/* · lib/ · theme/
-layout/          →  blocks/ · patterns/ · ui/ · lib/ · theme/
+layout/          →  blocks/ · patterns/ · ui/ · lib/ · hooks/ · theme/
 blocks/          →  patterns/ · ui/ · lib/ · theme/
 patterns/        →  ui/ · lib/ · theme/
 ui/              →  lib/ · theme/
 ```
 
-`components/*` never imports `features/` or `catalog/`. Enforced by `import/no-restricted-paths` in `mobile/eslint.config.js` (`pnpm lint`).
+`components/*` never imports `features/` or `catalog/`. Only layouts import `hooks/` (for `useBreakpoint`): atoms, patterns and blocks adapt by platform or by props, never by window width, so they behave the same inside a SplitView pane as on a full screen. `hooks/` imports only `lib/` and `theme/`. Enforced by `import/no-restricted-paths` in `mobile/eslint.config.js` (`pnpm lint`).
 
 ## 5. Component rules
 
@@ -181,7 +181,7 @@ List [C] · StatRow [C] · FeedCard [C] · Tabs [C] · ChartBar [C] · ChartLine
 
 ### Layout (`components/layout/`)
 
-ScreenShell (header, scroll, pull-to-refresh, offline banner) · TabbedScreen · SheetScreen · SpecScreen (renders a view spec) · LessonLayout · SplitView [W] (list + detail)
+ScreenShell (header, scroll, pull-to-refresh, offline banner) · TabbedScreen · SheetScreen · LessonLayout · SplitView [W] (list + detail). SpecScreen (renders a view spec) is built from ScreenShell but lives in `catalog/`, because it uses the renderer.
 
 ### By module
 

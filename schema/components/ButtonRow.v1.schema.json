@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/ButtonRow.v1.schema.json",
+  "title": "ButtonRowProps",
+  "description": "Lays Button children side by side, wrapping when they don't fit. Takes child nodes (Buttons).",
+  "type": "object",
+  "properties": {
+    "align": {
+      "enum": [
+        "start",
+        "end",
+        "between",
+        "stretch"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-children": "any"
+}

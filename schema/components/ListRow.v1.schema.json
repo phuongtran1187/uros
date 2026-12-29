@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/ListRow.v1.schema.json",
+  "title": "ListRowProps",
+  "description": "A row with a title, optional subtitle, leading visual and trailing value. With a node action it is pressable and shows a chevron. Takes no children.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "subtitle": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "leading": {
+      "description": "An icon on a tinted square, an emoji, or initials in a circle.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "icon": {
+              "$ref": "../view/values.schema.json#/$defs/icon"
+            }
+          },
+          "required": [
+            "icon"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "emoji": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8
+            }
+          },
+          "required": [
+            "emoji"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "avatarText": {
+              "$ref": "../view/values.schema.json#/$defs/shortText"
+            }
+          },
+          "required": [
+            "avatarText"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "trailing": {
+      "description": "A typed value, a badge or plain text.",
+      "oneOf": [
+        {
+          "$ref": "../view/values.schema.json#/$defs/typedValue"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "badge"
+            },
+            "text": {
+              "$ref": "../view/values.schema.json#/$defs/shortText"
+            },
+            "tone": {
+              "$ref": "../view/values.schema.json#/$defs/tone"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "text": {
+              "$ref": "../view/values.schema.json#/$defs/shortText"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "tone": {
+      "$ref": "../view/values.schema.json#/$defs/tone"
+    },
+    "toneBySign": {
+      "type": "boolean",
+      "description": "Colour a numeric trailing value by its sign."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "title"
+  ],
+  "x-children": "none"
+}

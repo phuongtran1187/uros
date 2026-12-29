@@ -248,10 +248,34 @@ export interface ButtonProps {
   icon?: IconName;
 }
 /**
+ * Lays Button children side by side, wrapping when they don't fit. Takes child nodes (Buttons).
+ */
+export interface ButtonRowProps {
+  align?: 'start' | 'end' | 'between' | 'stretch';
+}
+/**
+ * A highlighted message inside content; the tone carries the meaning. Takes no children.
+ */
+export interface CalloutProps {
+  tone?: Tone;
+  title?: ShortText;
+  body: string;
+  icon?: IconName;
+}
+/**
  * A surface for related content. With a node action it becomes pressable. Takes child nodes.
  */
 export interface CardProps {
   [k: string]: never;
+}
+/**
+ * What a region shows when it has nothing yet. With a node action and actionLabel it shows a button. Takes no children.
+ */
+export interface EmptyStateProps {
+  title: ShortText;
+  body?: string;
+  icon?: IconName;
+  actionLabel?: ShortText;
 }
 /**
  * Equal-width columns that wrap. Takes child nodes.
@@ -270,6 +294,45 @@ export interface ImageProps {
   uri: string;
   alt: string;
   aspect?: number;
+}
+/**
+ * A row with a title, optional subtitle, leading visual and trailing value. With a node action it is pressable and shows a chevron. Takes no children.
+ */
+export interface ListRowProps {
+  title: ShortText;
+  subtitle?: ShortText;
+  /**
+   * An icon on a tinted square, an emoji, or initials in a circle.
+   */
+  leading?:
+    | {
+        icon: IconName;
+      }
+    | {
+        emoji: string;
+      }
+    | {
+        avatarText: ShortText;
+      };
+  /**
+   * A typed value, a badge or plain text.
+   */
+  trailing?:
+    | TypedValue
+    | {
+        kind: 'badge';
+        text: ShortText;
+        tone?: Tone;
+      }
+    | {
+        kind: 'text';
+        text: ShortText;
+      };
+  tone?: Tone;
+  /**
+   * Colour a numeric trailing value by its sign.
+   */
+  toneBySign?: boolean;
 }
 /**
  * Progress toward a maximum. Takes no children.
@@ -291,6 +354,22 @@ export interface ProgressRingProps {
   size?: 'sm' | 'md' | 'lg';
 }
 /**
+ * A wide add target; its node action (usually open_form) runs on press. Takes no children.
+ */
+export interface QuickAddProps {
+  label: ShortText;
+  hint?: ShortText;
+  icon?: IconName;
+}
+/**
+ * A titled group. With a node action and trailingLabel the title row gets a link ("See all"). Takes child nodes.
+ */
+export interface SectionProps {
+  title: ShortText;
+  subtitle?: ShortText;
+  trailingLabel?: ShortText;
+}
+/**
  * A thin divider line. Takes no children.
  */
 export interface SeparatorProps {
@@ -305,6 +384,35 @@ export interface StackProps {
   align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';
   justify?: 'start' | 'center' | 'end' | 'between' | 'around';
   wrap?: boolean;
+}
+/**
+ * A labelled headline value with an optional change and caption. Takes no children.
+ */
+export interface StatProps {
+  label: ShortText;
+  value: TypedValue;
+  delta?: TypedValue;
+  /**
+   * Whether a rise is good news (income) or bad news (spending).
+   */
+  deltaPolarity?: 'up-is-good' | 'up-is-bad';
+  tone?: Tone;
+  caption?: ShortText;
+  size?: 'md' | 'lg';
+}
+/**
+ * A habit streak: flame, the streak in words, one dot per recent day. Takes no children.
+ */
+export interface StreakDotsProps {
+  current: number;
+  /**
+   * Oldest first; the last entry is today.
+   *
+   * @maxItems 30
+   */
+  lastDays: boolean[];
+  label: ShortText;
+  caption?: ShortText;
 }
 /**
  * Plain text in one of the type styles. Takes no children.
