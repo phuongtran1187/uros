@@ -5,74 +5,67 @@ import { Platform, Text as RNText, type Role } from 'react-native';
 
 import { cn } from '@/lib/utils';
 
-const textVariants = cva('', {
+// React Native has no font inheritance: every variant names its family.
+const textVariants = cva(Platform.select({ web: 'select-text', default: '' }), {
   variants: {
     variant: {
-      'display-l': 'font-sans-medium text-display-l text-fg',
-      display: 'font-sans-medium text-display text-fg',
-      title: 'font-sans-medium text-title text-fg',
-      'body-l': 'font-sans text-body-l text-fg',
-      body: 'font-sans text-body text-fg',
-      caption: 'font-sans text-caption text-fg-secondary',
-      overline: 'font-sans-medium text-overline uppercase text-fg-tertiary',
+      'display-l': 'font-sans-medium text-display-l',
+      display: 'font-sans-medium text-display',
+      title: 'font-sans-medium text-title',
+      'body-l': 'font-sans text-body-l',
+      body: 'font-sans text-body',
+      label: 'font-sans-medium text-body',
+      caption: 'font-sans text-caption',
+      overline: 'font-sans-medium text-overline uppercase',
     },
     tone: {
       default: 'text-fg',
       secondary: 'text-fg-secondary',
       tertiary: 'text-fg-tertiary',
-      brand: 'text-brand',
-      gain: 'text-gain',
-      loss: 'text-loss',
-      inverse: 'text-on-brand',
+      disabled: 'text-fg-disabled',
+      brand: 'text-brand-fg',
+      gain: 'text-gain-fg',
+      loss: 'text-loss-fg',
+      warning: 'text-warning',
+      info: 'text-info',
+      inverse: 'text-fg-inverse',
     },
     tabular: { true: 'tabular-nums', false: '' },
   },
-  defaultVariants: { variant: 'body' },
+  defaultVariants: { variant: 'body', tone: 'default' },
 });
 
 type TextVariantProps = VariantProps<typeof textVariants>;
 type TextVariant = NonNullable<TextVariantProps['variant']>;
+export type TextTone = NonNullable<TextVariantProps['tone']>;
 
-const ROLE: Partial<Record<TextVariant, Role>> = {
-  'display-l': 'heading',
-  display: 'heading',
-  title: 'heading',
+const HEADING_LEVEL: Partial<Record<TextVariant, number>> = {
+  'display-l': 1,
+  display: 2,
+  title: 3,
 };
 
-const ARIA_LEVEL: Partial<Record<TextVariant, string>> = {
-  'display-l': '1',
-  display: '2',
-  title: '3',
-};
-
+/** Lets a parent (Button, Badge…) style the Text inside it. */
 const TextClassContext = React.createContext<string | undefined>(undefined);
 
-function Text({
-  className,
-  asChild = false,
-  variant = 'body',
-  tone,
-  tabular,
-  ...props
-}: React.ComponentProps<typeof RNText> &
-  React.RefAttributes<typeof RNText> &
-  TextVariantProps & { asChild?: boolean }) {
-  const textClass = React.useContext(TextClassContext);
+type TextProps = React.ComponentProps<typeof RNText> &
+  TextVariantProps & {
+    asChild?: boolean;
+  };
+
+function Text({ className, asChild = false, variant, tone, tabular, ...props }: TextProps) {
+  const parentClass = React.useContext(TextClassContext);
   const Component = asChild ? Slot : RNText;
+  const level = HEADING_LEVEL[variant ?? 'body'];
   return (
     <Component
-      className={cn(
-        textVariants({ variant, tone, tabular }),
-        Platform.select({ web: 'select-text' }),
-        textClass,
-        className
-      )}
-      role={variant ? ROLE[variant] : undefined}
-      aria-level={variant ? ARIA_LEVEL[variant] : undefined}
+      className={cn(textVariants({ variant, tone, tabular }), parentClass, className)}
+      role={level ? ('heading' as Role) : undefined}
+      aria-level={level}
       {...props}
     />
   );
 }
 
 export { Text, TextClassContext, textVariants };
-export type { TextVariant };
+export type { TextProps };

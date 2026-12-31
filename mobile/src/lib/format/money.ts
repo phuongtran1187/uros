@@ -1,60 +1,42 @@
-import { LOCALE_TAG, type Language } from '@/i18n';
+import { INTL_LOCALE, withTrueMinus, type Locale } from './locale';
 
-export type Currency = 'USD' | 'VND';
+export type Money = { amount_minor: number; currency: string };
 
-const MINOR_DIGITS: Record<Currency, number> = { USD: 2, VND: 0 };
-
-const MINUS = '−';
-const PLUS = '+';
-
-type FormatOptions = {
-  signed?: boolean;
+export type MoneyFormat = {
+  locale: Locale;
+  /** 'always' shows + on gains (deltas); default shows only the minus. */
+  sign?: 'auto' | 'always';
 };
 
-export function formatMoney(
-  amountMinor: number,
-  currency: Currency,
-  language: Language,
-  { signed = false }: FormatOptions = {}
-): string {
-  const digits = MINOR_DIGITS[currency];
-  const major = Math.abs(amountMinor) / 10 ** digits;
+const formatters = new Map<string, Intl.NumberFormat>();
 
-  // Format the ABSOLUTE value, then prepend our own sign. Intl's negative sign
-  // differs per locale and is not guaranteed to be U+2212, which the spec
-  // requires — so we never let Intl produce it.
-  const body = new Intl.NumberFormat(LOCALE_TAG[language], {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(major);
-
-  if (amountMinor < 0) return MINUS + body;
-  if (signed && amountMinor > 0) return PLUS + body;
-  return body;
+function formatterFor(locale: Locale, currency: string, sign: 'auto' | 'always') {
+  const key = `${locale}|${currency}|${sign}`;
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(INTL_LOCALE[locale], {
+      style: 'currency',
+      currency,
+      signDisplay: sign === 'always' ? 'exceptZero' : 'auto',
+    });
+    formatters.set(key, f);
+  }
+  return f;
 }
 
-/** Percentages, e.g. transaction deltas. Same sign rules. */
-export function formatPercent(
-  value: number,
-  language: Language,
-  { signed = false }: FormatOptions = {}
-): string {
-  const body = new Intl.NumberFormat(LOCALE_TAG[language], {
-    style: 'percent',
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(Math.abs(value));
-
-  if (value < 0) return MINUS + body;
-  if (signed && value > 0) return PLUS + body;
-  return body;
+/** Minor units per currency, from Intl (VND 0, USD 2). */
+export function minorDigits(currency: string): number {
+  return (
+    new Intl.NumberFormat('en-US', { style: 'currency', currency }).resolvedOptions()
+      .maximumFractionDigits ?? 2
+  );
 }
 
-/** Metadata separator from the glyph allowlist: `Checking · 4821`. */
-export const SEPARATOR = '·';
-
-export function withMeta(...parts: (string | number | undefined)[]): string {
-  return parts.filter(Boolean).join(` ${SEPARATOR} `);
+/** The one money formatter. Never rounds away minor units; never abbreviates. */
+export function formatMoney(money: Money, { locale, sign = 'auto' }: MoneyFormat): string {
+  if (!Number.isInteger(money.amount_minor)) {
+    throw new Error(`amount_minor must be an integer, got ${money.amount_minor}`);
+  }
+  const major = money.amount_minor / 10 ** minorDigits(money.currency);
+  return withTrueMinus(formatterFor(locale, money.currency, sign).format(major));
 }

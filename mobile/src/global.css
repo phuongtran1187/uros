@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import 'uniwind';
+@import 'tw-animate-css';
+
+/* Tier 2 semantic tokens. The values inside @variant dark / light are the
+   default appearance (pink accent, zinc neutral); src/theme/presets.ts is the
+   source and a unit test keeps the two equal. Other accents, neutrals and
+   radii are applied at runtime by AppearanceProvider. */
+
+@theme {
+  --font-sans: 'HarmonyOS-Sans';
+  --font-sans-medium: 'HarmonyOS-Sans-Medium';
+
+  --text-display-l: 40px;
+  --text-display-l--line-height: 48px;
+  --text-display-l--letter-spacing: -0.8px;
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-display--letter-spacing: -0.48px;
+  --text-title: 20px;
+  --text-title--line-height: 28px;
+  --text-title--letter-spacing: -0.1px;
+  --text-body-l: 16px;
+  --text-body-l--line-height: 24px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-overline: 11px;
+  --text-overline--line-height: 14px;
+  --text-overline--letter-spacing: 0.66px;
+
+  --radius: 12px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer theme {
+  :root {
+    @variant dark {
+      --color-bg: #09090b;
+      --color-surface-1: #18181b;
+      --color-surface-2: #27272a;
+      --color-surface-3: #3f3f46;
+      --color-hairline: #3f3f46;
+      --color-fg: #fafafa;
+      --color-fg-secondary: #a1a1aa;
+      --color-fg-tertiary: #71717a;
+      --color-fg-disabled: #52525b;
+      --color-fg-inverse: #09090b;
+      --color-brand: #c21862;
+      --color-brand-hover: #e71f73;
+      --color-brand-pressed: #8e1248;
+      --color-on-brand: #ffffff;
+      --color-brand-fg: #ff5a8e;
+      --color-brand-weak: #ff2d8729;
+      --color-brand-ring: #ff2d8752;
+      --color-gain: #10b981;
+      --color-gain-fg: #34d399;
+      --color-loss: #f43f5e;
+      --color-loss-fg: #fb7185;
+      --color-warning: #f59e0b;
+      --color-info: #3b82f6;
+      --color-gridline: #ffffff0a;
+
+      /* RNR / shadcn names point at urOS tokens, so RNR components follow the theme. */
+      --color-background: var(--color-bg);
+      --color-foreground: var(--color-fg);
+      --color-card: var(--color-surface-1);
+      --color-card-foreground: var(--color-fg);
+      --color-popover: var(--color-surface-1);
+      --color-popover-foreground: var(--color-fg);
+      --color-primary: var(--color-brand);
+      --color-primary-foreground: var(--color-on-brand);
+      --color-secondary: var(--color-surface-2);
+      --color-secondary-foreground: var(--color-fg);
+      --color-muted: var(--color-surface-2);
+      --color-muted-foreground: var(--color-fg-secondary);
+      --color-accent: var(--color-surface-2);
+      --color-accent-foreground: var(--color-fg);
+      --color-destructive: var(--color-loss);
+      --color-border: var(--color-hairline);
+      --color-input: var(--color-hairline);
+      --color-ring: var(--color-brand-ring);
+    }
+
+    @variant light {
+      --color-bg: #ffffff;
+      --color-surface-1: #fafafa;
+      --color-surface-2: #f4f4f5;
+      --color-surface-3: #e4e4e7;
+      --color-hairline: #e4e4e7;
+      --color-fg: #09090b;
+      --color-fg-secondary: #52525b;
+      --color-fg-tertiary: #71717a;
+      --color-fg-disabled: #a1a1aa;
+      --color-fg-inverse: #ffffff;
+      --color-brand: #c21862;
+      --color-brand-hover: #e71f73;
+      --color-brand-pressed: #8e1248;
+      --color-on-brand: #ffffff;
+      --color-brand-fg: #c21862;
+      --color-brand-weak: #ff2d871f;
+      --color-brand-ring: #ff2d8752;
+      --color-gain: #047857;
+      --color-gain-fg: #047857;
+      --color-loss: #be123c;
+      --color-loss-fg: #be123c;
+      --color-warning: #b45309;
+      --color-info: #1d4ed8;
+      --color-gridline: #0000000a;
+
+      /* RNR / shadcn names point at urOS tokens, so RNR components follow the theme. */
+      --color-background: var(--color-bg);
+      --color-foreground: var(--color-fg);
+      --color-card: var(--color-surface-1);
+      --color-card-foreground: var(--color-fg);
+      --color-popover: var(--color-surface-1);
+      --color-popover-foreground: var(--color-fg);
+      --color-primary: var(--color-brand);
+      --color-primary-foreground: var(--color-on-brand);
+      --color-secondary: var(--color-surface-2);
+      --color-secondary-foreground: var(--color-fg);
+      --color-muted: var(--color-surface-2);
+      --color-muted-foreground: var(--color-fg-secondary);
+      --color-accent: var(--color-surface-2);
+      --color-accent-foreground: var(--color-fg);
+      --color-destructive: var(--color-loss);
+      --color-border: var(--color-hairline);
+      --color-input: var(--color-hairline);
+      --color-ring: var(--color-brand-ring);
+    }
+  }
+}

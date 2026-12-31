@@ -1,66 +1,59 @@
-import { View } from 'react-native';
+import * as React from 'react';
+import { Platform, Pressable, View } from 'react-native';
 
-import { Text, TextClassContext } from '@/components/ui/text';
+import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
-import { useDensity } from '@/theme/density';
-import { useTheme } from '@/theme/theme-provider';
+import { useDensity, useStyle } from '@/theme/appearance';
 
-function Card({
-  className,
-  ...props
-}: React.ComponentProps<typeof View> & React.RefAttributes<View>) {
+type CardProps = React.ComponentProps<typeof View> & {
+  /** Makes the whole card a button with a pressed state. */
+  onPress?: () => void;
+  disabled?: boolean;
+};
+
+/** Surface, border and corners from the style; padding and gap from the density. */
+function Card({ className, onPress, disabled, ...props }: CardProps) {
+  const style = useStyle();
   const { d } = useDensity();
-  const theme = useTheme();
+  const base = cn(style.card, d.card, d.cardGap);
+  if (!onPress) return <View className={cn(base, className)} {...props} />;
   return (
-    <TextClassContext.Provider value="text-fg">
-      <View
-        className={cn(
-          'flex-col rounded-lg bg-surface-1',
-          theme === 'light' && 'border border-hairline',
-          d.card,
-          d.cardGap,
-          className
-        )}
-        {...props}
-      />
-    </TextClassContext.Provider>
+    <Pressable
+      role="button"
+      onPress={onPress}
+      disabled={disabled}
+      aria-disabled={disabled ?? undefined}
+      className={cn(
+        base,
+        'active:bg-surface-2',
+        Platform.select({
+          web: 'cursor-pointer transition-colors outline-none hover:bg-surface-2 focus-visible:ring-3 focus-visible:ring-brand-ring',
+          default: '',
+        }),
+        disabled && 'opacity-50',
+        className,
+      )}
+      {...(props as React.ComponentProps<typeof Pressable>)}
+    />
   );
 }
 
-function CardHeader({
-  className,
-  ...props
-}: React.ComponentProps<typeof View> & React.RefAttributes<View>) {
-  return <View className={cn('flex-col gap-1', className)} {...props} />;
+function CardHeader({ className, ...props }: React.ComponentProps<typeof View>) {
+  return <View className={cn('gap-1', className)} {...props} />;
 }
 
-function CardTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof Text> & React.RefAttributes<typeof Text>) {
-  return <Text variant="title" className={className} {...props} />;
+function CardTitle({ className, ...props }: React.ComponentProps<typeof Text>) {
+  return <Text variant="label" className={className} {...props} />;
 }
 
-function CardDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof Text> & React.RefAttributes<typeof Text>) {
-  return <Text variant="caption" tone="secondary" className={className} {...props} />;
-}
-
-function CardContent({
-  className,
-  ...props
-}: React.ComponentProps<typeof View> & React.RefAttributes<View>) {
-  return <View className={className} {...props} />;
-}
-
-function CardFooter({
-  className,
-  ...props
-}: React.ComponentProps<typeof View> & React.RefAttributes<View>) {
+function CardContent({ className, ...props }: React.ComponentProps<typeof View>) {
   const { d } = useDensity();
-  return <View className={cn('flex-row items-center', d.rowGap, className)} {...props} />;
+  return <View className={cn(d.cardGap, className)} {...props} />;
 }
 
-export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
+function CardFooter({ className, ...props }: React.ComponentProps<typeof View>) {
+  return <View className={cn('flex-row items-center gap-2', className)} {...props} />;
+}
+
+export { Card, CardContent, CardFooter, CardHeader, CardTitle };
+export type { CardProps };

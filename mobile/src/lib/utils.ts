@@ -1,19 +1,11 @@
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
+// tailwind-merge must know our font sizes (src/global.css), or it treats
+// `text-caption` as a colour and drops the real colour class.
 const twMerge = extendTailwindMerge({
-  override: {
-    classGroups: {
-      'font-size': [
-        { text: ['display-l', 'display', 'title', 'body-l', 'body', 'caption', 'overline'] },
-      ],
-      'font-family': [{ font: ['sans', 'sans-medium'] }],
-      'font-weight': [],
-      rounded: [{ rounded: ['none', 'xs', 'sm', 'md', 'input', 'lg', 'xl', 'pill', 'radius'] }],
-      shadow: [{ shadow: ['none', 'ring'] }],
-      duration: [{ duration: ['fast', 'base', 'slow'] }],
-      ease: [{ ease: ['out', 'in-out'] }],
-    },
+  extend: {
+    theme: { text: ['display-l', 'display', 'title', 'body-l', 'body', 'caption', 'overline'] },
   },
 });
 

@@ -1,75 +1,89 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import * as React from 'react';
 import { Platform, Pressable } from 'react-native';
 
 import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
-import { useDensity } from '@/theme/density';
+import { useDensity, useStyle } from '@/theme/appearance';
 
 const buttonVariants = cva(
   cn(
-    'group shrink-0 flex-row items-center justify-center gap-2 rounded-pill active:scale-[0.98]',
+    'shrink-0 flex-row items-center justify-center gap-2',
     Platform.select({
-      web: 'whitespace-nowrap outline-none transition-all duration-base ease-out focus:shadow-ring disabled:pointer-events-none',
-    })
+      web: 'cursor-pointer transition-colors outline-none focus-visible:ring-3 focus-visible:ring-brand-ring disabled:cursor-not-allowed',
+      default: '',
+    }),
   ),
   {
     variants: {
       variant: {
         primary: cn(
           'bg-brand active:bg-brand-pressed',
-          Platform.select({ web: 'hover:bg-brand-hover' })
+          Platform.select({ web: 'hover:bg-brand-hover', default: '' }),
         ),
         secondary: cn(
-          'bg-surface-2',
-          Platform.select({ web: 'hover:bg-surface-3' })
+          'bg-surface-2 active:bg-surface-3',
+          Platform.select({ web: 'hover:bg-surface-3', default: '' }),
         ),
         ghost: cn(
-          'border border-hairline',
-          Platform.select({ web: 'hover:bg-surface-1' })
+          'active:bg-surface-2',
+          Platform.select({ web: 'hover:bg-surface-2', default: '' }),
         ),
-        gain: 'bg-gain active:bg-gain/90',
-        loss: 'bg-loss active:bg-loss/90',
+        outline: cn(
+          'border border-hairline bg-transparent active:bg-surface-2',
+          Platform.select({ web: 'hover:bg-surface-2', default: '' }),
+        ),
+        destructive: cn(
+          'bg-loss active:opacity-90',
+          Platform.select({ web: 'hover:opacity-90', default: '' }),
+        ),
       },
-      disabled: { true: 'opacity-60', false: '' },
     },
-    compoundVariants: [
-      { variant: 'primary', disabled: true, class: 'bg-brand-disabled opacity-100' },
-    ],
     defaultVariants: { variant: 'primary' },
-  }
+  },
 );
 
-const buttonTextVariants = cva('font-sans text-body', {
+// No group-* variants (no effect on native): the label colour comes from context.
+const buttonTextVariants = cva('font-sans-medium text-body', {
   variants: {
     variant: {
       primary: 'text-on-brand',
       secondary: 'text-fg',
       ghost: 'text-fg',
-      gain: 'text-on-brand',
-      loss: 'text-on-brand',
+      outline: 'text-fg',
+      destructive: 'text-on-brand',
     },
   },
   defaultVariants: { variant: 'primary' },
 });
 
+type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+
 type ButtonProps = React.ComponentProps<typeof Pressable> &
-  React.RefAttributes<typeof Pressable> &
-  Omit<VariantProps<typeof buttonVariants>, 'disabled'> & {
-    size?: 'sm' | 'md' | 'lg';
+  VariantProps<typeof buttonVariants> & {
+    size?: ButtonSize;
   };
 
-function Button({ className, variant, size = 'md', ...props }: ButtonProps) {
+/** Height and padding come from density, the shape from the style setting. */
+function Button({ className, variant, size = 'md', disabled, ...props }: ButtonProps) {
+  const style = useStyle();
   const { d } = useDensity();
+  const sizeClass = size === 'icon' ? cn(d.button.md, 'aspect-square px-0') : d.button[size];
   return (
     <TextClassContext.Provider value={buttonTextVariants({ variant })}>
       <Pressable
-        className={cn(
-          buttonVariants({ variant, disabled: !!props.disabled }),
-          d.button[size],
-          className
-        )}
         role="button"
-        hitSlop={size === 'lg' ? 0 : 8}
+        // sm is 32pt tall; hitSlop keeps the touch target at 44pt.
+        hitSlop={size === 'sm' ? 6 : undefined}
+        disabled={disabled}
+        aria-disabled={disabled ?? undefined}
+        className={cn(
+          buttonVariants({ variant }),
+          style.button,
+          sizeClass,
+          disabled && 'opacity-50',
+          className,
+        )}
         {...props}
       />
     </TextClassContext.Provider>
@@ -77,4 +91,4 @@ function Button({ className, variant, size = 'md', ...props }: ButtonProps) {
 }
 
 export { Button, buttonTextVariants, buttonVariants };
-export type { ButtonProps };
+export type { ButtonProps, ButtonSize };

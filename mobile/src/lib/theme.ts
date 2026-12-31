@@ -1,43 +1,21 @@
-import { semanticTokens, toHex, type Theme } from '@/theme/tokens';
+import { DarkTheme, DefaultTheme, type Theme } from 'expo-router/react-navigation';
 
-type NavTheme = {
-  dark: boolean;
-  colors: {
-    primary: string;
-    background: string;
-    card: string;
-    text: string;
-    border: string;
-    notification: string;
-  };
-};
+import { resolvedColors, type Appearance } from '@/theme/appearance';
 
-function navTheme(theme: Theme): NavTheme {
-  const t = semanticTokens[theme];
+/** React Navigation styles native containers outside the className tree. */
+export function navTheme(appearance: Appearance): Theme {
+  const c = resolvedColors(appearance);
+  const base = appearance.mode === 'dark' ? DarkTheme : DefaultTheme;
   return {
-    dark: theme === 'dark',
+    ...base,
     colors: {
-      primary: toHex(t['--brand']),
-      background: toHex(t['--bg']),
-      card: toHex(t['--surface-1']),
-      text: toHex(t['--fg']),
-      border: toHex(t['--hairline']),
-      notification: toHex(t['--pnl-loss']),
+      ...base.colors,
+      primary: c['--color-brand'],
+      background: c['--color-bg'],
+      card: c['--color-surface-1'],
+      text: c['--color-fg'],
+      border: c['--color-hairline'],
+      notification: c['--color-loss'],
     },
   };
 }
-
-export const NAV_THEME: Record<Theme, NavTheme> = {
-  dark: navTheme('dark'),
-  light: navTheme('light'),
-};
-
-/** Escape hatch for anything else that needs a literal instead of a class. */
-export const THEME = {
-  dark: Object.fromEntries(
-    Object.entries(semanticTokens.dark).map(([k, v]) => [k.replace('--', ''), toHex(v)])
-  ),
-  light: Object.fromEntries(
-    Object.entries(semanticTokens.light).map(([k, v]) => [k.replace('--', ''), toHex(v)])
-  ),
-} as const;
