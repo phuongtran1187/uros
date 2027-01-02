@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Badge.v1.schema.json",
+  "title": "BadgeProps",
+  "description": "A short status label. Takes no children.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "tone": {
+      "$ref": "../view/values.schema.json#/$defs/tone"
+    },
+    "variant": {
+      "enum": [
+        "solid",
+        "soft",
+        "outline"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "text"
+  ],
+  "x-children": "none"
+}

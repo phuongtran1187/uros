@@ -152,6 +152,15 @@ The catalog is the vocabulary of view specs. A spec is a tree of nodes `{ id, ty
 
 Not every component is in the catalog. Atoms like `Input` or `Popover`, and native forms, are app-only. A component joins the catalog when a spec needs it, with its schema, an example spec in `schema/examples/` and a preview entry.
 
+### How the app uses the contract
+
+- `mobile/scripts/gen-catalog.mjs` (`pnpm gen:catalog`) bundles `schema/` into `src/catalog/generated/`: one JSON Schema, TypeScript types and the example specs. A test fails when they are stale.
+- Zod validators are built from that bundle at runtime (`z.fromJSONSchema`), so the app and the backend read the same file; tests also check every example with ajv, an independent validator.
+- `SpecView` renders a spec. It checks the limits on the raw JSON first (so a hostile spec can't exhaust the validators), then the envelope, then each node's props. In development (`strict`) a broken spec throws with the node path; in release a broken node shows its `fallback` (or nothing) and the issue is logged.
+- `src/catalog/registry.tsx` maps `Type@version` to atoms. Components never import the catalog: the registry passes plain props and an `onPress` that dispatches the node's action.
+- `CatalogProvider` gives the screen's `dispatch` and the API base URL; `/v1/files` images load only when that base is given, https images only from an allow-list of hosts, and anything else shows its `alt` text. In release, a render crash inside a spec shows a short message instead of taking the app down.
+- The preview lists every example spec under **View specs**, and shows the last dispatched action.
+
 ## 7. Inventory
 
 The components the PDR modules need. **[C]** = exposed in the catalog. **[W]** = web or wide screens only. Build atoms early (cheap, mostly from RNR); build patterns and blocks when a module needs them.

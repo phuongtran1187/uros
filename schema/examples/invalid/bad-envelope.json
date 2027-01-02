@@ -1,0 +1,15 @@
+{
+  "spec": "uros.view/1",
+  "screen": "Dev Invalid",
+  "root": {
+    "id": "root",
+    "type": "Text",
+    "props": {
+      "text": "x"
+    },
+    "action": {
+      "type": "open_url",
+      "url": "https://evil.example"
+    }
+  }
+}

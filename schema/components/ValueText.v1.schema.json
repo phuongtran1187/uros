@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/ValueText.v1.schema.json",
+  "title": "ValueTextProps",
+  "description": "A typed value (money, number, percent, date, duration) formatted by the app. Takes no children.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "$ref": "../view/values.schema.json#/$defs/typedValue"
+    },
+    "variant": {
+      "enum": [
+        "display-l",
+        "display",
+        "title",
+        "body-l",
+        "body",
+        "label",
+        "caption"
+      ]
+    },
+    "tone": {
+      "enum": [
+        "default",
+        "secondary",
+        "tertiary",
+        "brand",
+        "gain",
+        "loss",
+        "warning",
+        "info"
+      ]
+    },
+    "sign": {
+      "enum": [
+        "auto",
+        "always"
+      ]
+    },
+    "toneBySign": {
+      "type": "boolean",
+      "description": "Colour gains and losses by sign."
+    },
+    "dateStyle": {
+      "enum": [
+        "short",
+        "long",
+        "time",
+        "datetime",
+        "weekday"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "value"
+  ],
+  "x-children": "none"
+}

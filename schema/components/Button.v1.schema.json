@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Button.v1.schema.json",
+  "title": "ButtonProps",
+  "description": "A labelled button. Its node action runs on press; without one it is disabled. Takes no children.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "variant": {
+      "enum": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "destructive"
+      ]
+    },
+    "size": {
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "icon": {
+      "$ref": "../view/values.schema.json#/$defs/icon"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "label"
+  ],
+  "x-children": "none"
+}

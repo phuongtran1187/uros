@@ -1,0 +1,13 @@
+{
+  "spec": "uros.view/1",
+  "screen": "dev.invalid",
+  "generated_at": "2026-12-28T09:00:00+07:00",
+  "root": {
+    "id": "root",
+    "type": "Image",
+    "props": {
+      "uri": "/v1/files/../../etc/passwd",
+      "alt": "x"
+    }
+  }
+}

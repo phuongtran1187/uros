@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Card.v1.schema.json",
+  "title": "CardProps",
+  "description": "A surface for related content. With a node action it becomes pressable. Takes child nodes.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-children": "any"
+}

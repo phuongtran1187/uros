@@ -41,7 +41,7 @@ Data stays on the owner's laptop. Nothing listens on the public internet: device
 | Components | React Native Reusables (shadcn for RN), Uniwind variant, copied into the repo and rethemed | We own and edit the code; the look comes from tokens the owner can switch |
 | Navigation | Expo Router | File-based; same routes on iOS and web |
 | Server state | TanStack Query 5 | Caching, refetch, offline, loading states |
-| Validation | Zod 4, generated from `schema/` | Same contract as Go and Python |
+| Validation | Zod 4, built at runtime from the bundled `schema/` JSON Schemas (`z.fromJSONSchema`); TypeScript types generated from the same files | One contract for Go, Python and TypeScript, no hand-copied validators |
 | Forms | react-hook-form + Zod resolver | Data entry uses native forms, not server-defined ones |
 | Icons | lucide-react-native | Outline icons; an allow-list is shared with the schema |
 | Motion, gestures | Reanimated, react-native-gesture-handler | Both run on web |
@@ -85,7 +85,7 @@ urOS/
         │   ├── patterns/      # molecules: FormField, ListRow, Stat
         │   ├── blocks/        # organisms: FeedCard, charts, Quiz
         │   └── layout/        # screen templates: ScreenShell, SplitView, SpecScreen
-        ├── catalog/           # view-spec registry, renderer, action dispatch, generated Zod
+        ├── catalog/           # view-spec validation, registry, renderer (SpecView), action dispatch; generated/ from schema/
         ├── dev/               # component preview: toolbar, demos, registry (dev builds only)
         ├── theme/             # tokens + providers (LEAF: imports nothing from the app)
         ├── lib/

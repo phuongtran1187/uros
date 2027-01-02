@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Grid.v1.schema.json",
+  "title": "GridProps",
+  "description": "Equal-width columns that wrap. Takes child nodes.",
+  "type": "object",
+  "properties": {
+    "columns": {
+      "enum": [
+        2,
+        3,
+        4
+      ]
+    },
+    "gap": {
+      "enum": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-children": "any"
+}

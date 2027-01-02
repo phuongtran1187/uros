@@ -1,0 +1,384 @@
+{
+  "spec": "uros.view/1",
+  "screen": "dev.atoms-gallery",
+  "title": "Catalog atoms",
+  "generated_at": "2026-12-28T09:00:00+07:00",
+  "refresh": {
+    "stale_after_s": 60,
+    "query_keys": [
+      [
+        "finance"
+      ],
+      [
+        "accounts"
+      ]
+    ]
+  },
+  "root": {
+    "id": "root",
+    "type": "Stack",
+    "props": {
+      "gap": "lg"
+    },
+    "children": [
+      {
+        "id": "heading",
+        "type": "Text",
+        "props": {
+          "text": "Tháng 12",
+          "variant": "title"
+        }
+      },
+      {
+        "id": "net-card",
+        "type": "Card",
+        "children": [
+          {
+            "id": "net-label",
+            "type": "Text",
+            "props": {
+              "text": "Ròng tháng này",
+              "variant": "caption",
+              "tone": "secondary"
+            }
+          },
+          {
+            "id": "net-value",
+            "type": "ValueText",
+            "props": {
+              "value": {
+                "kind": "money",
+                "amount_minor": -1250000,
+                "currency": "VND"
+              },
+              "variant": "display",
+              "toneBySign": true
+            }
+          },
+          {
+            "id": "net-badges",
+            "type": "Stack",
+            "props": {
+              "direction": "row",
+              "gap": "sm",
+              "wrap": true
+            },
+            "children": [
+              {
+                "id": "b-over",
+                "type": "Badge",
+                "props": {
+                  "text": "Vượt ngân sách",
+                  "tone": "loss",
+                  "variant": "soft"
+                }
+              },
+              {
+                "id": "b-sub",
+                "type": "Badge",
+                "props": {
+                  "text": "2 đăng ký sắp đến hạn",
+                  "tone": "warning",
+                  "variant": "soft"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stats",
+        "type": "Grid",
+        "props": {
+          "columns": 2,
+          "gap": "md"
+        },
+        "children": [
+          {
+            "id": "in",
+            "type": "Card",
+            "children": [
+              {
+                "id": "in-label",
+                "type": "Text",
+                "props": {
+                  "text": "Thu",
+                  "variant": "caption",
+                  "tone": "secondary"
+                }
+              },
+              {
+                "id": "in-value",
+                "type": "ValueText",
+                "props": {
+                  "value": {
+                    "kind": "money",
+                    "amount_minor": 32000000,
+                    "currency": "VND"
+                  },
+                  "variant": "title"
+                }
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "type": "Card",
+            "children": [
+              {
+                "id": "out-label",
+                "type": "Text",
+                "props": {
+                  "text": "Chi",
+                  "variant": "caption",
+                  "tone": "secondary"
+                }
+              },
+              {
+                "id": "out-value",
+                "type": "ValueText",
+                "props": {
+                  "value": {
+                    "kind": "money",
+                    "amount_minor": 33250000,
+                    "currency": "VND"
+                  },
+                  "variant": "title"
+                }
+              }
+            ]
+          },
+          {
+            "id": "usd",
+            "type": "Card",
+            "children": [
+              {
+                "id": "usd-label",
+                "type": "Text",
+                "props": {
+                  "text": "Tài khoản USD",
+                  "variant": "caption",
+                  "tone": "secondary"
+                }
+              },
+              {
+                "id": "usd-value",
+                "type": "ValueText",
+                "props": {
+                  "value": {
+                    "kind": "money",
+                    "amount_minor": 411806,
+                    "currency": "USD"
+                  },
+                  "variant": "title"
+                }
+              }
+            ]
+          },
+          {
+            "id": "rate",
+            "type": "Card",
+            "children": [
+              {
+                "id": "rate-label",
+                "type": "Text",
+                "props": {
+                  "text": "Tỷ lệ tiết kiệm",
+                  "variant": "caption",
+                  "tone": "secondary"
+                }
+              },
+              {
+                "id": "rate-value",
+                "type": "ValueText",
+                "props": {
+                  "value": {
+                    "kind": "percent",
+                    "value": -3.9
+                  },
+                  "variant": "title",
+                  "sign": "always",
+                  "toneBySign": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "type": "Card",
+        "action": {
+          "type": "navigate",
+          "to": "/finance/budgets"
+        },
+        "children": [
+          {
+            "id": "budget-row",
+            "type": "Stack",
+            "props": {
+              "direction": "row",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "budget-ring",
+                "type": "ProgressRing",
+                "props": {
+                  "value": 82,
+                  "max": 100,
+                  "tone": "warning",
+                  "label": "82%",
+                  "size": "md"
+                }
+              },
+              {
+                "id": "budget-text",
+                "type": "Stack",
+                "props": {
+                  "gap": "xs"
+                },
+                "children": [
+                  {
+                    "id": "budget-title",
+                    "type": "Text",
+                    "props": {
+                      "text": "Ăn uống",
+                      "variant": "label"
+                    }
+                  },
+                  {
+                    "id": "budget-sub",
+                    "type": "Text",
+                    "props": {
+                      "text": "Còn 1.800.000 ₫ cho 3 ngày",
+                      "variant": "caption",
+                      "tone": "secondary",
+                      "lines": 2
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "budget-bar",
+            "type": "ProgressBar",
+            "props": {
+              "value": 82,
+              "max": 100,
+              "tone": "warning",
+              "label": "Ngân sách ăn uống"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sep",
+        "type": "Separator"
+      },
+      {
+        "id": "last-sync",
+        "type": "Stack",
+        "props": {
+          "direction": "row",
+          "gap": "xs",
+          "align": "center"
+        },
+        "children": [
+          {
+            "id": "sync-label",
+            "type": "Text",
+            "props": {
+              "text": "Cập nhật",
+              "variant": "caption",
+              "tone": "tertiary"
+            }
+          },
+          {
+            "id": "sync-date",
+            "type": "ValueText",
+            "props": {
+              "value": {
+                "kind": "date",
+                "iso": "2026-12-28T08:55:00+07:00"
+              },
+              "variant": "caption",
+              "tone": "tertiary",
+              "dateStyle": "datetime"
+            }
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "type": "Stack",
+        "props": {
+          "direction": "row",
+          "gap": "sm",
+          "wrap": true
+        },
+        "children": [
+          {
+            "id": "add-tx",
+            "type": "Button",
+            "props": {
+              "label": "Thêm giao dịch",
+              "icon": "plus"
+            },
+            "action": {
+              "type": "open_form",
+              "form": "transaction.new"
+            }
+          },
+          {
+            "id": "ask",
+            "type": "Button",
+            "props": {
+              "label": "Hỏi trợ lý",
+              "variant": "secondary",
+              "icon": "sparkles"
+            },
+            "action": {
+              "type": "chat",
+              "prompt": "Vì sao tháng này chi vượt?"
+            }
+          },
+          {
+            "id": "delete",
+            "type": "Button",
+            "props": {
+              "label": "Xoá ngân sách",
+              "variant": "ghost",
+              "size": "sm"
+            },
+            "action": {
+              "type": "api",
+              "method": "DELETE",
+              "path": "/v1/budgets/food",
+              "confirm": {
+                "title": "Xoá ngân sách ăn uống?",
+                "destructive": true
+              },
+              "invalidate": [
+                [
+                  "budgets"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "receipt",
+        "type": "Image",
+        "props": {
+          "uri": "/v1/files/receipts/2026-12-27.jpg",
+          "alt": "Hoá đơn ăn trưa 27/12",
+          "aspect": 1.5
+        }
+      }
+    ]
+  }
+}

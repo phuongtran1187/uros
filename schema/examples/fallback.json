@@ -1,0 +1,40 @@
+{
+  "spec": "uros.view/1",
+  "screen": "dev.fallback",
+  "generated_at": "2026-12-28T09:00:00+07:00",
+  "root": {
+    "id": "root",
+    "type": "Stack",
+    "children": [
+      {
+        "id": "known",
+        "type": "Text",
+        "props": {
+          "text": "Một component đã biết."
+        }
+      },
+      {
+        "id": "future-type",
+        "type": "HabitHeatmap",
+        "props": {
+          "days": 365
+        },
+        "fallback": "Biểu đồ thói quen cần bản app mới hơn."
+      },
+      {
+        "id": "future-version",
+        "type": "Badge",
+        "v": 2,
+        "props": {
+          "label": "v2 props"
+        },
+        "fallback": "Nhãn mới"
+      },
+      {
+        "id": "no-fallback",
+        "type": "StockTicker",
+        "props": {}
+      }
+    ]
+  }
+}
