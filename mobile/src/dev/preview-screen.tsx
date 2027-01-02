@@ -2,10 +2,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
-import { SafeAreaView as SafeAreaViewImpl } from 'react-native-safe-area-context';
-import { withUniwind } from 'uniwind';
 
 import { IconButton } from '@/components/ui/icon-button';
+import { SafeAreaView } from '@/components/ui/safe-area-view';
 import { Text } from '@/components/ui/text';
 import { BreakpointProvider } from '@/hooks/use-breakpoint';
 import { LOCALES, type Locale } from '@/lib/format/locale';
@@ -19,9 +18,6 @@ import type { Appearance } from '@/theme/appearance';
 
 import { usePreview, type PreviewWidth } from './preview-context';
 import { PreviewToolbar } from './preview-toolbar';
-
-// Uniwind styles only its own components; third-party ones need wrapping for className.
-const SafeAreaView = withUniwind(SafeAreaViewImpl);
 
 type Params = Partial<Record<keyof Appearance | 'width' | 'locale', string>>;
 

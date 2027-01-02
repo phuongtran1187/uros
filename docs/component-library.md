@@ -40,7 +40,7 @@ What it is **not**: a no-code UI builder (PDR non-goal). The catalog stays small
 | Native-only APIs | Wrapped in `lib/` with a `.web.ts` version (secure storage, biometric lock, push). Components never call them. |
 | Motion | Reanimated; every animation has a reduced-motion path (swap content without travel). |
 | Gestures | react-native-gesture-handler (works on web). |
-| Styling | Uniwind + Tailwind 4: the same `className` on iOS and web. No `group-*` variants on native (they have no effect there); style children through a context or the pressed state. |
+| Styling | Uniwind + Tailwind 4: the same `className` on iOS and web. No `group-*` variants on native (they have no effect there); style children through a context or the pressed state. Components from other libraries (safe-area-context, lucide) ignore `className` on iOS until wrapped with `withUniwind`; use the wrapped ones in `ui/` (`safe-area-view`, `icon`). |
 | Charts | `react-native-svg` + `d3-scale` / `d3-shape`. The same SVG on every platform; no Skia, so no CanvasKit download on web. |
 | Lists | FlashList for long lists. |
 | Fonts | HarmonyOS Sans loaded on every platform; each `Text` variant names its family (ARCHITECTURE.md §6). |
