@@ -1,0 +1,371 @@
+{
+  "spec": "uros.view/1",
+  "screen": "finance.overview",
+  "title": "Tài chính",
+  "generated_at": "2026-12-29T08:00:00+07:00",
+  "refresh": {
+    "stale_after_s": 60,
+    "query_keys": [
+      [
+        "finance"
+      ],
+      [
+        "accounts"
+      ]
+    ]
+  },
+  "root": {
+    "id": "root",
+    "type": "Stack",
+    "props": {
+      "gap": "lg"
+    },
+    "children": [
+      {
+        "id": "summary",
+        "type": "Card",
+        "children": [
+          {
+            "id": "net",
+            "type": "Stat",
+            "props": {
+              "label": "Ròng tháng 12",
+              "value": {
+                "kind": "money",
+                "amount_minor": -1250000,
+                "currency": "VND"
+              },
+              "tone": "loss",
+              "delta": {
+                "kind": "money",
+                "amount_minor": -430000,
+                "currency": "VND"
+              },
+              "deltaPolarity": "up-is-good",
+              "caption": "so với tháng 11",
+              "size": "lg"
+            }
+          },
+          {
+            "id": "in-out",
+            "type": "Grid",
+            "props": {
+              "columns": 2,
+              "gap": "md"
+            },
+            "children": [
+              {
+                "id": "income",
+                "type": "Stat",
+                "props": {
+                  "label": "Thu",
+                  "value": {
+                    "kind": "money",
+                    "amount_minor": 32500000,
+                    "currency": "VND"
+                  }
+                }
+              },
+              {
+                "id": "spend",
+                "type": "Stat",
+                "props": {
+                  "label": "Chi",
+                  "value": {
+                    "kind": "money",
+                    "amount_minor": 33750000,
+                    "currency": "VND"
+                  },
+                  "delta": {
+                    "kind": "percent",
+                    "value": 8.4
+                  },
+                  "deltaPolarity": "up-is-bad"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "budget-warning",
+        "type": "Callout",
+        "props": {
+          "tone": "warning",
+          "title": "Ăn uống đã dùng 92% ngân sách",
+          "body": "Còn 2 ngày trong tháng. Xem lại các khoản ăn ngoài trước khi chi thêm."
+        }
+      },
+      {
+        "id": "add",
+        "type": "QuickAdd",
+        "props": {
+          "label": "Thêm giao dịch",
+          "hint": "Ghi một khoản thu hoặc chi"
+        },
+        "action": {
+          "type": "open_form",
+          "form": "transaction.new"
+        }
+      },
+      {
+        "id": "accounts",
+        "type": "Section",
+        "props": {
+          "title": "Tài khoản",
+          "trailingLabel": "Quản lý"
+        },
+        "children": [
+          {
+            "id": "acc-tcb",
+            "type": "ListRow",
+            "props": {
+              "title": "Techcombank",
+              "subtitle": "Thanh toán",
+              "leading": {
+                "icon": "wallet"
+              },
+              "tone": "brand",
+              "trailing": {
+                "kind": "money",
+                "amount_minor": 48200000,
+                "currency": "VND"
+              }
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/accounts/acc-tcb"
+            }
+          },
+          {
+            "id": "acc-cash",
+            "type": "ListRow",
+            "props": {
+              "title": "Tiền mặt",
+              "leading": {
+                "icon": "banknote"
+              },
+              "trailing": {
+                "kind": "money",
+                "amount_minor": 1350000,
+                "currency": "VND"
+              }
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/accounts/acc-cash"
+            }
+          },
+          {
+            "id": "acc-visa",
+            "type": "ListRow",
+            "props": {
+              "title": "Thẻ tín dụng Visa",
+              "subtitle": "Đến hạn 05/01",
+              "leading": {
+                "icon": "credit-card"
+              },
+              "tone": "warning",
+              "trailing": {
+                "kind": "money",
+                "amount_minor": -6840000,
+                "currency": "VND"
+              },
+              "toneBySign": true
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/accounts/acc-visa"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "to": "/finance/accounts"
+        }
+      },
+      {
+        "id": "recent",
+        "type": "Section",
+        "props": {
+          "title": "Gần đây",
+          "subtitle": "7 ngày qua",
+          "trailingLabel": "Xem tất cả"
+        },
+        "children": [
+          {
+            "id": "tx-01JGX1",
+            "type": "ListRow",
+            "props": {
+              "title": "Ăn trưa cùng đội thiết kế",
+              "subtitle": "Ăn uống · Tiền mặt",
+              "leading": {
+                "icon": "receipt"
+              },
+              "tone": "neutral",
+              "trailing": {
+                "kind": "money",
+                "amount_minor": -185000,
+                "currency": "VND"
+              },
+              "toneBySign": true
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/transactions/01JGX1"
+            }
+          },
+          {
+            "id": "tx-01JGX2",
+            "type": "ListRow",
+            "props": {
+              "title": "Lương tháng 12",
+              "subtitle": "Thu nhập · Techcombank",
+              "leading": {
+                "icon": "piggy-bank"
+              },
+              "tone": "gain",
+              "trailing": {
+                "kind": "money",
+                "amount_minor": 32500000,
+                "currency": "VND"
+              },
+              "toneBySign": true
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/transactions/01JGX2"
+            }
+          },
+          {
+            "id": "tx-01JGX3",
+            "type": "ListRow",
+            "props": {
+              "title": "Netflix",
+              "subtitle": "Đăng ký · Visa",
+              "leading": {
+                "icon": "repeat"
+              },
+              "tone": "neutral",
+              "trailing": {
+                "kind": "money",
+                "amount_minor": -260000,
+                "currency": "VND"
+              },
+              "toneBySign": true
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/transactions/01JGX3"
+            }
+          },
+          {
+            "id": "tx-01JGX4",
+            "type": "ListRow",
+            "props": {
+              "title": "Đổ xăng và gửi xe tháng cho xe máy ở chung cư Sunrise City",
+              "subtitle": "Đi lại · Tiền mặt",
+              "leading": {
+                "icon": "tag"
+              },
+              "tone": "neutral",
+              "trailing": {
+                "kind": "money",
+                "amount_minor": -450000,
+                "currency": "VND"
+              },
+              "toneBySign": true
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/finance/transactions/01JGX4"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "to": "/finance/transactions"
+        }
+      },
+      {
+        "id": "subs",
+        "type": "Section",
+        "props": {
+          "title": "Sắp đến hạn"
+        },
+        "children": [
+          {
+            "id": "sub-spotify",
+            "type": "ListRow",
+            "props": {
+              "title": "Spotify Family",
+              "subtitle": "Gia hạn 31/12",
+              "leading": {
+                "emoji": "🎧"
+              },
+              "trailing": {
+                "kind": "badge",
+                "text": "2 ngày",
+                "tone": "warning"
+              }
+            }
+          },
+          {
+            "id": "sub-icloud",
+            "type": "ListRow",
+            "props": {
+              "title": "iCloud+ 200 GB",
+              "leading": {
+                "emoji": "☁️"
+              },
+              "trailing": {
+                "kind": "date",
+                "iso": "2027-01-08"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "type": "ButtonRow",
+        "props": {
+          "align": "stretch"
+        },
+        "children": [
+          {
+            "id": "export",
+            "type": "Button",
+            "props": {
+              "label": "Xuất CSV",
+              "variant": "secondary",
+              "icon": "download"
+            },
+            "action": {
+              "type": "api",
+              "method": "POST",
+              "path": "/v1/finance/exports",
+              "confirm": {
+                "title": "Xuất giao dịch tháng 12?",
+                "message": "Tệp CSV sẽ được lưu vào thư mục Exports trong vault."
+              }
+            }
+          },
+          {
+            "id": "ask",
+            "type": "Button",
+            "props": {
+              "label": "Hỏi trợ lý",
+              "variant": "outline",
+              "icon": "message-circle"
+            },
+            "action": {
+              "type": "chat",
+              "prompt": "Vì sao tháng này mình chi nhiều hơn tháng trước?"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

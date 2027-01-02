@@ -1,5 +1,14 @@
 import type { ReactNode } from 'react';
 
+import { ButtonRow } from '@/components/patterns/button-row';
+import { Callout } from '@/components/patterns/callout';
+import { EmptyState } from '@/components/patterns/empty-state';
+import { ListRow } from '@/components/patterns/list-row';
+import { QuickAdd } from '@/components/patterns/quick-add';
+import { Section } from '@/components/patterns/section';
+import { Stat } from '@/components/patterns/stat';
+import { StreakDots } from '@/components/patterns/streak-dots';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -84,5 +93,26 @@ export const REGISTRY: Record<string, Renderer<never>> = {
       label={p.label}
       size={RING_SIZE[p.size ?? 'md']}
     />
+  )) as Renderer<never>,
+  'ListRow@1': ((p: Spec.ListRowProps, { onAction }) => (
+    <ListRow {...p} onPress={onAction} />
+  )) as Renderer<never>,
+  'Stat@1': ((p: Spec.StatProps) => <Stat {...p} />) as Renderer<never>,
+  'Callout@1': ((p: Spec.CalloutProps) => <Callout {...p} />) as Renderer<never>,
+  'EmptyState@1': ((p: Spec.EmptyStateProps, { onAction }) => (
+    <EmptyState {...p} onAction={onAction} />
+  )) as Renderer<never>,
+  'StreakDots@1': ((p: Spec.StreakDotsProps) => <StreakDots {...p} />) as Renderer<never>,
+  'ButtonRow@1': ((p: Spec.ButtonRowProps, { children }) => (
+    <ButtonRow align={p.align}>{children}</ButtonRow>
+  )) as Renderer<never>,
+  // Without an action there is nothing to add, so it shows disabled.
+  'QuickAdd@1': ((p: Spec.QuickAddProps, { onAction }) => (
+    <QuickAdd {...p} onPress={onAction} disabled={!onAction} />
+  )) as Renderer<never>,
+  'Section@1': ((p: Spec.SectionProps, { children, onAction }) => (
+    <Section {...p} onTrailingPress={onAction}>
+      {children}
+    </Section>
   )) as Renderer<never>,
 };

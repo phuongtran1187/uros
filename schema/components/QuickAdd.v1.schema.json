@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/QuickAdd.v1.schema.json",
+  "title": "QuickAddProps",
+  "description": "A wide add target; its node action (usually open_form) runs on press. Takes no children.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "hint": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "icon": {
+      "$ref": "../view/values.schema.json#/$defs/icon"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "label"
+  ],
+  "x-children": "none"
+}

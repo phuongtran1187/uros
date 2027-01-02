@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Section.v1.schema.json",
+  "title": "SectionProps",
+  "description": "A titled group. With a node action and trailingLabel the title row gets a link (\"See all\"). Takes child nodes.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "subtitle": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "trailingLabel": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "title"
+  ],
+  "x-children": "any"
+}

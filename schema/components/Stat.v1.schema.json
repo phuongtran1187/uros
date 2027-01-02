@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Stat.v1.schema.json",
+  "title": "StatProps",
+  "description": "A labelled headline value with an optional change and caption. Takes no children.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "value": {
+      "$ref": "../view/values.schema.json#/$defs/typedValue"
+    },
+    "delta": {
+      "$ref": "../view/values.schema.json#/$defs/typedValue"
+    },
+    "deltaPolarity": {
+      "enum": [
+        "up-is-good",
+        "up-is-bad"
+      ],
+      "description": "Whether a rise is good news (income) or bad news (spending)."
+    },
+    "tone": {
+      "$ref": "../view/values.schema.json#/$defs/tone"
+    },
+    "caption": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "size": {
+      "enum": [
+        "md",
+        "lg"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "value"
+  ],
+  "x-children": "none"
+}

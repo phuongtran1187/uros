@@ -84,15 +84,15 @@ urOS/
         │   ├── ui/            # atoms: RNR installs here
         │   ├── patterns/      # molecules: FormField, ListRow, Stat
         │   ├── blocks/        # organisms: FeedCard, charts, Quiz
-        │   └── layout/        # screen templates: ScreenShell, SplitView, SpecScreen
-        ├── catalog/           # view-spec validation, registry, renderer (SpecView), action dispatch; generated/ from schema/
+        │   └── layout/        # screen templates: ScreenShell, SplitView, SheetScreen
+        ├── catalog/           # view-spec validation, registry, renderer (SpecView, SpecScreen), action dispatch; generated/ from schema/
         ├── dev/               # component preview: toolbar, demos, registry (dev builds only)
         ├── theme/             # tokens + providers (LEAF: imports nothing from the app)
         ├── lib/
         │   ├── utils.ts       # cn(): RNR's doctor checks this exact path
         │   ├── theme.ts       # NAV_THEME: RNR's doctor checks this exact path
         │   └── format/        # money, number, percent, date, duration (§6)
-        ├── hooks/             # cross-cutting hooks only
+        ├── hooks/             # cross-cutting hooks only (useBreakpoint, read by layouts)
         ├── i18n/              # EN / VI
         ├── types/             # genuinely global types
         └── features/          # home, finance, planner, learning, calendar, you, chat

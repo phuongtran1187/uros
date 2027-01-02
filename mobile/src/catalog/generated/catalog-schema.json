@@ -15,9 +15,24 @@
       "children": "none"
     },
     {
+      "type": "ButtonRow",
+      "v": 1,
+      "children": "any"
+    },
+    {
+      "type": "Callout",
+      "v": 1,
+      "children": "none"
+    },
+    {
       "type": "Card",
       "v": 1,
       "children": "any"
+    },
+    {
+      "type": "EmptyState",
+      "v": 1,
+      "children": "none"
     },
     {
       "type": "Grid",
@@ -26,6 +41,11 @@
     },
     {
       "type": "Image",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "ListRow",
       "v": 1,
       "children": "none"
     },
@@ -40,6 +60,16 @@
       "children": "none"
     },
     {
+      "type": "QuickAdd",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "Section",
+      "v": 1,
+      "children": "any"
+    },
+    {
       "type": "Separator",
       "v": 1,
       "children": "none"
@@ -48,6 +78,16 @@
       "type": "Stack",
       "v": 1,
       "children": "any"
+    },
+    {
+      "type": "Stat",
+      "v": 1,
+      "children": "none"
+    },
+    {
+      "type": "StreakDots",
+      "v": 1,
+      "children": "none"
     },
     {
       "type": "Text",
@@ -663,12 +703,77 @@
         "label"
       ]
     },
+    "props.ButtonRow.v1": {
+      "title": "ButtonRowProps",
+      "description": "Lays Button children side by side, wrapping when they don't fit. Takes child nodes (Buttons).",
+      "type": "object",
+      "properties": {
+        "align": {
+          "enum": [
+            "start",
+            "end",
+            "between",
+            "stretch"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "props.Callout.v1": {
+      "title": "CalloutProps",
+      "description": "A highlighted message inside content; the tone carries the meaning. Takes no children.",
+      "type": "object",
+      "properties": {
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "title": {
+          "$ref": "#/$defs/shortText"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "body"
+      ]
+    },
     "props.Card.v1": {
       "title": "CardProps",
       "description": "A surface for related content. With a node action it becomes pressable. Takes child nodes.",
       "type": "object",
       "properties": {},
       "additionalProperties": false
+    },
+    "props.EmptyState.v1": {
+      "title": "EmptyStateProps",
+      "description": "What a region shows when it has nothing yet. With a node action and actionLabel it shows a button. Takes no children.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/shortText"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "actionLabel": {
+          "$ref": "#/$defs/shortText"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
     },
     "props.Grid.v1": {
       "title": "GridProps",
@@ -721,6 +826,116 @@
       "required": [
         "uri",
         "alt"
+      ]
+    },
+    "props.ListRow.v1": {
+      "title": "ListRowProps",
+      "description": "A row with a title, optional subtitle, leading visual and trailing value. With a node action it is pressable and shows a chevron. Takes no children.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/shortText"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/shortText"
+        },
+        "leading": {
+          "description": "An icon on a tinted square, an emoji, or initials in a circle.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "$ref": "#/$defs/icon"
+                }
+              },
+              "required": [
+                "icon"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "emoji": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "required": [
+                "emoji"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "avatarText": {
+                  "$ref": "#/$defs/shortText"
+                }
+              },
+              "required": [
+                "avatarText"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "trailing": {
+          "description": "A typed value, a badge or plain text.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/typedValue"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "badge"
+                },
+                "text": {
+                  "$ref": "#/$defs/shortText"
+                },
+                "tone": {
+                  "$ref": "#/$defs/tone"
+                }
+              },
+              "required": [
+                "kind",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "text"
+                },
+                "text": {
+                  "$ref": "#/$defs/shortText"
+                }
+              },
+              "required": [
+                "kind",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "toneBySign": {
+          "type": "boolean",
+          "description": "Colour a numeric trailing value by its sign."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
       ]
     },
     "props.ProgressBar.v1": {
@@ -782,6 +997,46 @@
         "value"
       ]
     },
+    "props.QuickAdd.v1": {
+      "title": "QuickAddProps",
+      "description": "A wide add target; its node action (usually open_form) runs on press. Takes no children.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/shortText"
+        },
+        "hint": {
+          "$ref": "#/$defs/shortText"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ]
+    },
+    "props.Section.v1": {
+      "title": "SectionProps",
+      "description": "A titled group. With a node action and trailingLabel the title row gets a link (\"See all\"). Takes child nodes.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/shortText"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/shortText"
+        },
+        "trailingLabel": {
+          "$ref": "#/$defs/shortText"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ]
+    },
     "props.Separator.v1": {
       "title": "SeparatorProps",
       "description": "A thin divider line. Takes no children.",
@@ -840,6 +1095,77 @@
         }
       },
       "additionalProperties": false
+    },
+    "props.Stat.v1": {
+      "title": "StatProps",
+      "description": "A labelled headline value with an optional change and caption. Takes no children.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/shortText"
+        },
+        "value": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "delta": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "deltaPolarity": {
+          "enum": [
+            "up-is-good",
+            "up-is-bad"
+          ],
+          "description": "Whether a rise is good news (income) or bad news (spending)."
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "caption": {
+          "$ref": "#/$defs/shortText"
+        },
+        "size": {
+          "enum": [
+            "md",
+            "lg"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value"
+      ]
+    },
+    "props.StreakDots.v1": {
+      "title": "StreakDotsProps",
+      "description": "A habit streak: flame, the streak in words, one dot per recent day. Takes no children.",
+      "type": "object",
+      "properties": {
+        "current": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastDays": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 30,
+          "description": "Oldest first; the last entry is today."
+        },
+        "label": {
+          "$ref": "#/$defs/shortText"
+        },
+        "caption": {
+          "$ref": "#/$defs/shortText"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "lastDays",
+        "label"
+      ]
     },
     "props.Text.v1": {
       "title": "TextProps",

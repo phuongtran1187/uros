@@ -1,0 +1,313 @@
+{
+  "spec": "uros.view/1",
+  "screen": "planner.today",
+  "title": "Hôm nay",
+  "generated_at": "2026-12-29T07:30:00+07:00",
+  "refresh": {
+    "stale_after_s": 120,
+    "query_keys": [
+      [
+        "tasks"
+      ],
+      [
+        "habits"
+      ]
+    ]
+  },
+  "root": {
+    "id": "root",
+    "type": "Stack",
+    "props": {
+      "gap": "lg"
+    },
+    "children": [
+      {
+        "id": "progress-card",
+        "type": "Card",
+        "children": [
+          {
+            "id": "progress-row",
+            "type": "Stack",
+            "props": {
+              "direction": "row",
+              "gap": "lg",
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "ring",
+                "type": "ProgressRing",
+                "props": {
+                  "value": 3,
+                  "max": 7,
+                  "tone": "brand",
+                  "label": "3 trên 7 việc đã xong",
+                  "size": "md"
+                }
+              },
+              {
+                "id": "progress-text",
+                "type": "Stack",
+                "props": {
+                  "gap": "xs"
+                },
+                "children": [
+                  {
+                    "id": "progress-title",
+                    "type": "Text",
+                    "props": {
+                      "text": "3 / 7 việc đã xong",
+                      "variant": "label"
+                    }
+                  },
+                  {
+                    "id": "progress-sub",
+                    "type": "Text",
+                    "props": {
+                      "text": "Còn 2 việc ưu tiên cao",
+                      "variant": "caption",
+                      "tone": "secondary"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "add-task",
+        "type": "QuickAdd",
+        "props": {
+          "label": "Thêm việc",
+          "hint": "Ghi nhanh một việc cho hôm nay",
+          "icon": "list-checks"
+        },
+        "action": {
+          "type": "open_form",
+          "form": "task.new",
+          "defaults": {
+            "due": "2026-12-29"
+          }
+        }
+      },
+      {
+        "id": "tasks",
+        "type": "Section",
+        "props": {
+          "title": "Việc hôm nay",
+          "trailingLabel": "Tất cả"
+        },
+        "children": [
+          {
+            "id": "task-1",
+            "type": "ListRow",
+            "props": {
+              "title": "Gửi báo cáo chi tiêu quý 4 cho kế toán",
+              "subtitle": "Công việc · 10:00",
+              "leading": {
+                "icon": "target"
+              },
+              "tone": "loss",
+              "trailing": {
+                "kind": "badge",
+                "text": "Cao",
+                "tone": "loss"
+              }
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/planner/tasks/task-1"
+            }
+          },
+          {
+            "id": "task-2",
+            "type": "ListRow",
+            "props": {
+              "title": "Ôn 20 thẻ từ vựng tiếng Anh",
+              "subtitle": "Học · 15 phút",
+              "leading": {
+                "icon": "graduation-cap"
+              },
+              "tone": "info",
+              "trailing": {
+                "kind": "duration",
+                "seconds": 900
+              }
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/planner/tasks/task-2"
+            }
+          },
+          {
+            "id": "task-3",
+            "type": "ListRow",
+            "props": {
+              "title": "Đi chợ mua đồ ăn cho cả tuần",
+              "subtitle": "Cá nhân",
+              "leading": {
+                "icon": "check-circle"
+              },
+              "tone": "gain",
+              "trailing": {
+                "kind": "text",
+                "text": "Xong"
+              }
+            },
+            "action": {
+              "type": "navigate",
+              "to": "/planner/tasks/task-3"
+            }
+          }
+        ],
+        "action": {
+          "type": "navigate",
+          "to": "/planner/tasks"
+        }
+      },
+      {
+        "id": "habits",
+        "type": "Section",
+        "props": {
+          "title": "Thói quen"
+        },
+        "children": [
+          {
+            "id": "habit-run",
+            "type": "Card",
+            "children": [
+              {
+                "id": "habit-run-row",
+                "type": "ListRow",
+                "props": {
+                  "title": "Chạy bộ 5 km",
+                  "leading": {
+                    "icon": "dumbbell"
+                  },
+                  "tone": "brand",
+                  "trailing": {
+                    "kind": "badge",
+                    "text": "Chưa làm",
+                    "tone": "neutral"
+                  }
+                }
+              },
+              {
+                "id": "habit-run-streak",
+                "type": "StreakDots",
+                "props": {
+                  "current": 0,
+                  "lastDays": [
+                    true,
+                    true,
+                    false,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    false,
+                    true,
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "label": "Chưa có chuỗi",
+                  "caption": "Dài nhất: 9 ngày"
+                }
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "to": "/planner/habits/habit-run"
+            }
+          },
+          {
+            "id": "habit-read",
+            "type": "Card",
+            "children": [
+              {
+                "id": "habit-read-row",
+                "type": "ListRow",
+                "props": {
+                  "title": "Đọc sách 20 phút",
+                  "leading": {
+                    "emoji": "📚"
+                  },
+                  "trailing": {
+                    "kind": "badge",
+                    "text": "Đã xong",
+                    "tone": "gain"
+                  }
+                }
+              },
+              {
+                "id": "habit-read-streak",
+                "type": "StreakDots",
+                "props": {
+                  "current": 5,
+                  "lastDays": [
+                    true,
+                    true,
+                    false,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    false,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ],
+                  "label": "5 ngày liên tiếp",
+                  "caption": "Dài nhất: 21 ngày"
+                }
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "to": "/planner/habits/habit-read"
+            }
+          }
+        ]
+      },
+      {
+        "id": "inbox",
+        "type": "Section",
+        "props": {
+          "title": "Hộp thư việc"
+        },
+        "children": [
+          {
+            "id": "inbox-empty",
+            "type": "EmptyState",
+            "props": {
+              "icon": "check",
+              "title": "Không còn việc chưa xếp lịch",
+              "body": "Việc mới ghi nhanh sẽ nằm ở đây cho đến khi bạn đặt ngày.",
+              "actionLabel": "Ghi việc mới"
+            },
+            "action": {
+              "type": "open_form",
+              "form": "task.new"
+            }
+          }
+        ]
+      },
+      {
+        "id": "focus-tip",
+        "type": "Callout",
+        "props": {
+          "tone": "brand",
+          "title": "Gợi ý",
+          "body": "Buổi sáng bạn thường hoàn thành việc ưu tiên cao nhanh hơn. Thử làm báo cáo quý trước 10 giờ."
+        }
+      }
+    ]
+  }
+}

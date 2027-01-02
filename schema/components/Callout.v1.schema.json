@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uros.local/schema/components/Callout.v1.schema.json",
+  "title": "CalloutProps",
+  "description": "A highlighted message inside content; the tone carries the meaning. Takes no children.",
+  "type": "object",
+  "properties": {
+    "tone": {
+      "$ref": "../view/values.schema.json#/$defs/tone"
+    },
+    "title": {
+      "$ref": "../view/values.schema.json#/$defs/shortText"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "icon": {
+      "$ref": "../view/values.schema.json#/$defs/icon"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "body"
+  ],
+  "x-children": "none"
+}

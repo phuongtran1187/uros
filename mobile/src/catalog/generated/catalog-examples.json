@@ -423,6 +423,690 @@
           }
         ]
       }
+    },
+    "finance-overview": {
+      "spec": "uros.view/1",
+      "screen": "finance.overview",
+      "title": "Tài chính",
+      "generated_at": "2026-12-29T08:00:00+07:00",
+      "refresh": {
+        "stale_after_s": 60,
+        "query_keys": [
+          [
+            "finance"
+          ],
+          [
+            "accounts"
+          ]
+        ]
+      },
+      "root": {
+        "id": "root",
+        "type": "Stack",
+        "props": {
+          "gap": "lg"
+        },
+        "children": [
+          {
+            "id": "summary",
+            "type": "Card",
+            "children": [
+              {
+                "id": "net",
+                "type": "Stat",
+                "props": {
+                  "label": "Ròng tháng 12",
+                  "value": {
+                    "kind": "money",
+                    "amount_minor": -1250000,
+                    "currency": "VND"
+                  },
+                  "tone": "loss",
+                  "delta": {
+                    "kind": "money",
+                    "amount_minor": -430000,
+                    "currency": "VND"
+                  },
+                  "deltaPolarity": "up-is-good",
+                  "caption": "so với tháng 11",
+                  "size": "lg"
+                }
+              },
+              {
+                "id": "in-out",
+                "type": "Grid",
+                "props": {
+                  "columns": 2,
+                  "gap": "md"
+                },
+                "children": [
+                  {
+                    "id": "income",
+                    "type": "Stat",
+                    "props": {
+                      "label": "Thu",
+                      "value": {
+                        "kind": "money",
+                        "amount_minor": 32500000,
+                        "currency": "VND"
+                      }
+                    }
+                  },
+                  {
+                    "id": "spend",
+                    "type": "Stat",
+                    "props": {
+                      "label": "Chi",
+                      "value": {
+                        "kind": "money",
+                        "amount_minor": 33750000,
+                        "currency": "VND"
+                      },
+                      "delta": {
+                        "kind": "percent",
+                        "value": 8.4
+                      },
+                      "deltaPolarity": "up-is-bad"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "budget-warning",
+            "type": "Callout",
+            "props": {
+              "tone": "warning",
+              "title": "Ăn uống đã dùng 92% ngân sách",
+              "body": "Còn 2 ngày trong tháng. Xem lại các khoản ăn ngoài trước khi chi thêm."
+            }
+          },
+          {
+            "id": "add",
+            "type": "QuickAdd",
+            "props": {
+              "label": "Thêm giao dịch",
+              "hint": "Ghi một khoản thu hoặc chi"
+            },
+            "action": {
+              "type": "open_form",
+              "form": "transaction.new"
+            }
+          },
+          {
+            "id": "accounts",
+            "type": "Section",
+            "props": {
+              "title": "Tài khoản",
+              "trailingLabel": "Quản lý"
+            },
+            "children": [
+              {
+                "id": "acc-tcb",
+                "type": "ListRow",
+                "props": {
+                  "title": "Techcombank",
+                  "subtitle": "Thanh toán",
+                  "leading": {
+                    "icon": "wallet"
+                  },
+                  "tone": "brand",
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": 48200000,
+                    "currency": "VND"
+                  }
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/accounts/acc-tcb"
+                }
+              },
+              {
+                "id": "acc-cash",
+                "type": "ListRow",
+                "props": {
+                  "title": "Tiền mặt",
+                  "leading": {
+                    "icon": "banknote"
+                  },
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": 1350000,
+                    "currency": "VND"
+                  }
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/accounts/acc-cash"
+                }
+              },
+              {
+                "id": "acc-visa",
+                "type": "ListRow",
+                "props": {
+                  "title": "Thẻ tín dụng Visa",
+                  "subtitle": "Đến hạn 05/01",
+                  "leading": {
+                    "icon": "credit-card"
+                  },
+                  "tone": "warning",
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": -6840000,
+                    "currency": "VND"
+                  },
+                  "toneBySign": true
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/accounts/acc-visa"
+                }
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "to": "/finance/accounts"
+            }
+          },
+          {
+            "id": "recent",
+            "type": "Section",
+            "props": {
+              "title": "Gần đây",
+              "subtitle": "7 ngày qua",
+              "trailingLabel": "Xem tất cả"
+            },
+            "children": [
+              {
+                "id": "tx-01JGX1",
+                "type": "ListRow",
+                "props": {
+                  "title": "Ăn trưa cùng đội thiết kế",
+                  "subtitle": "Ăn uống · Tiền mặt",
+                  "leading": {
+                    "icon": "receipt"
+                  },
+                  "tone": "neutral",
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": -185000,
+                    "currency": "VND"
+                  },
+                  "toneBySign": true
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/transactions/01JGX1"
+                }
+              },
+              {
+                "id": "tx-01JGX2",
+                "type": "ListRow",
+                "props": {
+                  "title": "Lương tháng 12",
+                  "subtitle": "Thu nhập · Techcombank",
+                  "leading": {
+                    "icon": "piggy-bank"
+                  },
+                  "tone": "gain",
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": 32500000,
+                    "currency": "VND"
+                  },
+                  "toneBySign": true
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/transactions/01JGX2"
+                }
+              },
+              {
+                "id": "tx-01JGX3",
+                "type": "ListRow",
+                "props": {
+                  "title": "Netflix",
+                  "subtitle": "Đăng ký · Visa",
+                  "leading": {
+                    "icon": "repeat"
+                  },
+                  "tone": "neutral",
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": -260000,
+                    "currency": "VND"
+                  },
+                  "toneBySign": true
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/transactions/01JGX3"
+                }
+              },
+              {
+                "id": "tx-01JGX4",
+                "type": "ListRow",
+                "props": {
+                  "title": "Đổ xăng và gửi xe tháng cho xe máy ở chung cư Sunrise City",
+                  "subtitle": "Đi lại · Tiền mặt",
+                  "leading": {
+                    "icon": "tag"
+                  },
+                  "tone": "neutral",
+                  "trailing": {
+                    "kind": "money",
+                    "amount_minor": -450000,
+                    "currency": "VND"
+                  },
+                  "toneBySign": true
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/finance/transactions/01JGX4"
+                }
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "to": "/finance/transactions"
+            }
+          },
+          {
+            "id": "subs",
+            "type": "Section",
+            "props": {
+              "title": "Sắp đến hạn"
+            },
+            "children": [
+              {
+                "id": "sub-spotify",
+                "type": "ListRow",
+                "props": {
+                  "title": "Spotify Family",
+                  "subtitle": "Gia hạn 31/12",
+                  "leading": {
+                    "emoji": "🎧"
+                  },
+                  "trailing": {
+                    "kind": "badge",
+                    "text": "2 ngày",
+                    "tone": "warning"
+                  }
+                }
+              },
+              {
+                "id": "sub-icloud",
+                "type": "ListRow",
+                "props": {
+                  "title": "iCloud+ 200 GB",
+                  "leading": {
+                    "emoji": "☁️"
+                  },
+                  "trailing": {
+                    "kind": "date",
+                    "iso": "2027-01-08"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "actions",
+            "type": "ButtonRow",
+            "props": {
+              "align": "stretch"
+            },
+            "children": [
+              {
+                "id": "export",
+                "type": "Button",
+                "props": {
+                  "label": "Xuất CSV",
+                  "variant": "secondary",
+                  "icon": "download"
+                },
+                "action": {
+                  "type": "api",
+                  "method": "POST",
+                  "path": "/v1/finance/exports",
+                  "confirm": {
+                    "title": "Xuất giao dịch tháng 12?",
+                    "message": "Tệp CSV sẽ được lưu vào thư mục Exports trong vault."
+                  }
+                }
+              },
+              {
+                "id": "ask",
+                "type": "Button",
+                "props": {
+                  "label": "Hỏi trợ lý",
+                  "variant": "outline",
+                  "icon": "message-circle"
+                },
+                "action": {
+                  "type": "chat",
+                  "prompt": "Vì sao tháng này mình chi nhiều hơn tháng trước?"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "planner-today": {
+      "spec": "uros.view/1",
+      "screen": "planner.today",
+      "title": "Hôm nay",
+      "generated_at": "2026-12-29T07:30:00+07:00",
+      "refresh": {
+        "stale_after_s": 120,
+        "query_keys": [
+          [
+            "tasks"
+          ],
+          [
+            "habits"
+          ]
+        ]
+      },
+      "root": {
+        "id": "root",
+        "type": "Stack",
+        "props": {
+          "gap": "lg"
+        },
+        "children": [
+          {
+            "id": "progress-card",
+            "type": "Card",
+            "children": [
+              {
+                "id": "progress-row",
+                "type": "Stack",
+                "props": {
+                  "direction": "row",
+                  "gap": "lg",
+                  "align": "center"
+                },
+                "children": [
+                  {
+                    "id": "ring",
+                    "type": "ProgressRing",
+                    "props": {
+                      "value": 3,
+                      "max": 7,
+                      "tone": "brand",
+                      "label": "3 trên 7 việc đã xong",
+                      "size": "md"
+                    }
+                  },
+                  {
+                    "id": "progress-text",
+                    "type": "Stack",
+                    "props": {
+                      "gap": "xs"
+                    },
+                    "children": [
+                      {
+                        "id": "progress-title",
+                        "type": "Text",
+                        "props": {
+                          "text": "3 / 7 việc đã xong",
+                          "variant": "label"
+                        }
+                      },
+                      {
+                        "id": "progress-sub",
+                        "type": "Text",
+                        "props": {
+                          "text": "Còn 2 việc ưu tiên cao",
+                          "variant": "caption",
+                          "tone": "secondary"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "add-task",
+            "type": "QuickAdd",
+            "props": {
+              "label": "Thêm việc",
+              "hint": "Ghi nhanh một việc cho hôm nay",
+              "icon": "list-checks"
+            },
+            "action": {
+              "type": "open_form",
+              "form": "task.new",
+              "defaults": {
+                "due": "2026-12-29"
+              }
+            }
+          },
+          {
+            "id": "tasks",
+            "type": "Section",
+            "props": {
+              "title": "Việc hôm nay",
+              "trailingLabel": "Tất cả"
+            },
+            "children": [
+              {
+                "id": "task-1",
+                "type": "ListRow",
+                "props": {
+                  "title": "Gửi báo cáo chi tiêu quý 4 cho kế toán",
+                  "subtitle": "Công việc · 10:00",
+                  "leading": {
+                    "icon": "target"
+                  },
+                  "tone": "loss",
+                  "trailing": {
+                    "kind": "badge",
+                    "text": "Cao",
+                    "tone": "loss"
+                  }
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/planner/tasks/task-1"
+                }
+              },
+              {
+                "id": "task-2",
+                "type": "ListRow",
+                "props": {
+                  "title": "Ôn 20 thẻ từ vựng tiếng Anh",
+                  "subtitle": "Học · 15 phút",
+                  "leading": {
+                    "icon": "graduation-cap"
+                  },
+                  "tone": "info",
+                  "trailing": {
+                    "kind": "duration",
+                    "seconds": 900
+                  }
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/planner/tasks/task-2"
+                }
+              },
+              {
+                "id": "task-3",
+                "type": "ListRow",
+                "props": {
+                  "title": "Đi chợ mua đồ ăn cho cả tuần",
+                  "subtitle": "Cá nhân",
+                  "leading": {
+                    "icon": "check-circle"
+                  },
+                  "tone": "gain",
+                  "trailing": {
+                    "kind": "text",
+                    "text": "Xong"
+                  }
+                },
+                "action": {
+                  "type": "navigate",
+                  "to": "/planner/tasks/task-3"
+                }
+              }
+            ],
+            "action": {
+              "type": "navigate",
+              "to": "/planner/tasks"
+            }
+          },
+          {
+            "id": "habits",
+            "type": "Section",
+            "props": {
+              "title": "Thói quen"
+            },
+            "children": [
+              {
+                "id": "habit-run",
+                "type": "Card",
+                "children": [
+                  {
+                    "id": "habit-run-row",
+                    "type": "ListRow",
+                    "props": {
+                      "title": "Chạy bộ 5 km",
+                      "leading": {
+                        "icon": "dumbbell"
+                      },
+                      "tone": "brand",
+                      "trailing": {
+                        "kind": "badge",
+                        "text": "Chưa làm",
+                        "tone": "neutral"
+                      }
+                    }
+                  },
+                  {
+                    "id": "habit-run-streak",
+                    "type": "StreakDots",
+                    "props": {
+                      "current": 0,
+                      "lastDays": [
+                        true,
+                        true,
+                        false,
+                        true,
+                        true,
+                        true,
+                        true,
+                        true,
+                        false,
+                        true,
+                        true,
+                        true,
+                        true,
+                        false
+                      ],
+                      "label": "Chưa có chuỗi",
+                      "caption": "Dài nhất: 9 ngày"
+                    }
+                  }
+                ],
+                "action": {
+                  "type": "navigate",
+                  "to": "/planner/habits/habit-run"
+                }
+              },
+              {
+                "id": "habit-read",
+                "type": "Card",
+                "children": [
+                  {
+                    "id": "habit-read-row",
+                    "type": "ListRow",
+                    "props": {
+                      "title": "Đọc sách 20 phút",
+                      "leading": {
+                        "emoji": "📚"
+                      },
+                      "trailing": {
+                        "kind": "badge",
+                        "text": "Đã xong",
+                        "tone": "gain"
+                      }
+                    }
+                  },
+                  {
+                    "id": "habit-read-streak",
+                    "type": "StreakDots",
+                    "props": {
+                      "current": 5,
+                      "lastDays": [
+                        true,
+                        true,
+                        false,
+                        true,
+                        true,
+                        true,
+                        true,
+                        true,
+                        false,
+                        true,
+                        true,
+                        true,
+                        true,
+                        true
+                      ],
+                      "label": "5 ngày liên tiếp",
+                      "caption": "Dài nhất: 21 ngày"
+                    }
+                  }
+                ],
+                "action": {
+                  "type": "navigate",
+                  "to": "/planner/habits/habit-read"
+                }
+              }
+            ]
+          },
+          {
+            "id": "inbox",
+            "type": "Section",
+            "props": {
+              "title": "Hộp thư việc"
+            },
+            "children": [
+              {
+                "id": "inbox-empty",
+                "type": "EmptyState",
+                "props": {
+                  "icon": "check",
+                  "title": "Không còn việc chưa xếp lịch",
+                  "body": "Việc mới ghi nhanh sẽ nằm ở đây cho đến khi bạn đặt ngày.",
+                  "actionLabel": "Ghi việc mới"
+                },
+                "action": {
+                  "type": "open_form",
+                  "form": "task.new"
+                }
+              }
+            ]
+          },
+          {
+            "id": "focus-tip",
+            "type": "Callout",
+            "props": {
+              "tone": "brand",
+              "title": "Gợi ý",
+              "body": "Buổi sáng bạn thường hoàn thành việc ưu tiên cao nhanh hơn. Thử làm báo cáo quý trước 10 giờ."
+            }
+          }
+        ]
+      }
     }
   },
   "invalid": {
