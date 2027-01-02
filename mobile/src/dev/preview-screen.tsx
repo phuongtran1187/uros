@@ -1,8 +1,11 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView as SafeAreaViewImpl } from 'react-native-safe-area-context';
+import { withUniwind } from 'uniwind';
 
+import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { LOCALES, type Locale } from '@/lib/format/locale';
 import { LocaleProvider } from '@/lib/format/locale-context';
@@ -15,6 +18,9 @@ import type { Appearance } from '@/theme/appearance';
 
 import { usePreview, type PreviewWidth } from './preview-context';
 import { PreviewToolbar } from './preview-toolbar';
+
+// Uniwind styles only its own components; third-party ones need wrapping for className.
+const SafeAreaView = withUniwind(SafeAreaViewImpl);
 
 type Params = Partial<Record<keyof Appearance | 'width' | 'locale', string>>;
 
@@ -50,18 +56,46 @@ function useParamsAsSettings() {
   }, [key]);
 }
 
-export function PreviewScreen({ title, children }: { title: string; children: ReactNode }) {
+/** Back to the previous page, or to the index when the page was opened by URL. */
+function goBack() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/dev');
+}
+
+export function PreviewScreen({
+  title,
+  back = false,
+  children,
+}: {
+  title: string;
+  /** Show a back button before the title (every page except the index). */
+  back?: boolean;
+  children: ReactNode;
+}) {
   useParamsAsSettings();
   const { width, locale } = usePreview();
   return (
-    <SafeAreaView className="flex-1 bg-bg" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-bg" edges={['top', 'bottom']}>
       <PreviewToolbar />
       <LocaleProvider locale={locale}>
         <ScrollView contentContainerClassName="pb-16">
           <View
             className={cn('w-full gap-6 p-5', width === 'phone' && 'max-w-[430px] self-center')}
           >
-            <Text variant="title">{title}</Text>
+            <View className="flex-row items-center gap-1">
+              {back && (
+                <IconButton
+                  icon={ChevronLeft}
+                  iconSize={22}
+                  accessibilityLabel="Back to the component list"
+                  onPress={goBack}
+                  className="-ml-2"
+                />
+              )}
+              <Text variant="title" className="min-w-0 flex-1">
+                {title}
+              </Text>
+            </View>
             {children}
           </View>
         </ScrollView>

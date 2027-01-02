@@ -9,13 +9,13 @@ export default function DemoPage() {
   const entry = DEMOS.find((d) => d.name === name);
   if (!entry) {
     return (
-      <PreviewScreen title="Not found">
+      <PreviewScreen title="Not found" back>
         <Text className="text-fg-secondary">No preview named “{name}”.</Text>
       </PreviewScreen>
     );
   }
   return (
-    <PreviewScreen title={entry.title}>
+    <PreviewScreen title={entry.title} back>
       <entry.Demo />
     </PreviewScreen>
   );

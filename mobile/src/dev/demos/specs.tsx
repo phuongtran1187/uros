@@ -1,11 +1,15 @@
 import { useState, type ComponentType } from 'react';
-import { View } from 'react-native';
+import { LogBox, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import { CatalogProvider } from '@/catalog/catalog-context';
 import examples from '@/catalog/generated/catalog-examples.json';
 import type { Action } from '@/catalog/generated/catalog-types';
 import { SpecView } from '@/catalog/spec-view';
+
+// Invalid examples report their SpecError on purpose (the release path). Valid
+// examples render strictly, so a broken one still throws and shows a red screen.
+LogBox.ignoreLogs(['SpecError']);
 
 /**
  * Renders an example spec the way a screen will. The preview's dispatch only
